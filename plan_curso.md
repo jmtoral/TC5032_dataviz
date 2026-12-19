@@ -76,6 +76,6 @@ Fuera del repositorio (`.gitignore`): `bibliografia/libros/`, `bibliografia/arti
 
 Estado (18 de diciembre de 2026): sesión 1 publicada en GitHub Pages. Siguiente: sesión 2.
 
-## Por verificar antes de construir
-- Que los datos de los cinco casos se puedan descargar.
-- La licencia de los skills de data-to-viz (github.com/holtzy/dataviz-skills).
+## Pendientes
+- Hecho: los datos de los cinco casos de la sesión 1 se verificaron y están en `sesiones/01-historia-y-mentiras/datos/` con sus fuentes. Cambios: el mapa usa homicidios por estado (no COVID por municipio) y Playfair interactivo usa sus datos de trigo y salarios de 1821.
+- Por verificar antes de la sesión 8: la licencia de los skills de data-to-viz (github.com/holtzy/dataviz-skills).
