@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genealogía de la visualización</title>
+<meta name="claude:search" content="Una historia de la visualización de datos en español, desde los registros antiguos y la primera gráfica estadística de 1644 hasta la profesión de visualization engineer y los agentes de IA. Abre con una línea de tiempo de tres linajes (estadística, diseño y cómputo) que convergen, sigue por épocas con hitos fechados, notas para la clase y una bibliografía con enlaces. Es como un capítulo de libro de texto o una cronología ilustrada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#121a2e,#e7ebf4);--mut:light-dark(#56607a,#a9b4cc);--rule:light-dark(#dce2ee,#22304d);--g:#0b1f4b;--lime:#f2c14e;--coral:#ff6f59;
+--c0:#f2c14e;--c1:#ff6f59;--c2:#7fd6e6;
+--d0:light-dark(#9a6b00,#f2c14e);--d1:light-dark(#c63a24,#ff8a77);--d2:light-dark(#08788c,#7fd6e6);--a:light-dark(#1d4ed8,#9db8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:var(--a)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--g);color:#fff}
+header h1{font-size:clamp(32px,4.6vw,52px);max-width:20ch}
+header p{max-width:68ch;color:#dbe3f4;margin:18px 0 0}
+header a{color:var(--lime)}
+#tlw{margin-top:28px}
+#tl{display:block;width:100%;height:380px}
+#tl text{font:600 13px Inter,system-ui,sans-serif}
+.cap{font-size:14px;color:#b9c6e4;margin:10px 0 0;max-width:80ch}
+nav.scroll{display:flex;gap:6px 18px;white-space:nowrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px}
+nav a{flex:none;text-decoration:none;font-weight:600;padding:10px 0}
+nav a:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+section{border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(26px,3.2vw,38px);max-width:26ch;margin-top:6px}
+.era{color:var(--mut);font-weight:600;font-size:15px}
+.lede{max-width:70ch;margin:16px 0 22px}
+ol.ms{list-style:none;margin:0;padding:0;display:grid;gap:0}
+ol.ms li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--rule)}
+ol.ms li b.y{font-family:"Inter Tight",Inter,sans-serif;font-size:19px;font-variant-numeric:tabular-nums}
+ol.ms li p{margin:0;max-width:72ch}
+ol.ms li span.ln{display:block;font-size:13px;font-weight:600;margin-top:2px}
+.l0 .ln{color:var(--d0)}.l1 .ln{color:var(--d1)}.l2 .ln{color:var(--d2)}
+.note{max-width:72ch;margin:22px 0 0;padding:16px 18px;background:light-dark(#eef2fb,#141d33);border-radius:6px}
+.note b{color:var(--a)}
+.warn{background:light-dark(#fff0ec,#2a1814)}
+.warn b{color:var(--d1)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:24px}
+.three h3{font-size:22px;margin-bottom:8px}
+.three p{margin:0}
+.k0{color:var(--d0)}.k1{color:var(--d1)}.k2{color:var(--d2)}
+#fuentes ol{padding-left:0;list-style:none;max-width:90ch;font-size:15px}
+#fuentes li{padding:7px 0;border-top:1px solid var(--rule)}
+#fuentes li:target{background:light-dark(#fff6d6,#2c2a12)}
+.qs{max-width:72ch;padding-left:1.2em}
+.qs li{margin:8px 0}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){ol.ms li{grid-template-columns:minmax(0,1fr)}#tl{height:330px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+<h1>Cuatro siglos para pasar de dibujar datos a programarlos</h1>
+<p>La visualización de datos tiene tres linajes que corren en paralelo desde el siglo XVII: <b style="color:var(--c0)">la estadística</b>, que quiere ver qué dicen los números; <b style="color:var(--c1)">el diseño y la prensa</b>, que quieren comunicarlos; y <b style="color:var(--c2)">el cómputo</b>, que quiere automatizarlos. En el siglo XXI se juntan en una sola profesión, el <i>visualization engineer</i>. Desde 2023, con los agentes de IA, hacer la gráfica dejó de ser lo difícil: la pregunta central es si podemos confiar en los datos y en el proceso que la produjo. Cada hito tiene su fuente al final de la página.</p>
+<div id="tlw"><svg id="tl" role="img" aria-label="Línea de tiempo de 1600 a 2026 con tres carriles, estadística, diseño y prensa, y cómputo, que convergen hacia el visualization engineer"></svg></div>
+<p class="cap">Hitos seleccionados, 1600–2026. Las bandas son los periodos de Friendly (2008); las de 1975 en adelante son de cosecha propia. El eje cambia de escala en 1850, 1950 y 2010 (líneas punteadas): el pasado reciente tiene más hitos, y esconder el cambio de escala sería mentir con datos.</p>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+<a href="#prologo">Prólogo</a><a href="#s1600">1600–1799</a><a href="#s1800">1800–1849</a><a href="#oro">Edad de oro</a><a href="#oscura">Edad oscura</a><a href="#renacimiento">Renacimiento</a><a href="#chartjunk">Chartjunk</a><a href="#software">Software</a><a href="#web">La web</a><a href="#agentes">Agentes</a><a href="#engineer">Visualization engineer</a><a href="#preguntas">Preguntas</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<main>
+
+<section id="prologo" class="band"><div class="in">
+<div class="era">Prólogo · antes de 1600</div>
+<h2>Antes de la gráfica ya había cantidades que se veían</h2>
+<p class="lede">Estos registros no son visualizaciones en sentido moderno: no ponen una variable sobre una escala. Pero resuelven el mismo problema, hacer visible una cantidad o un lugar, y algunos anticipan ideas que tardaron siglos en formalizarse.</p>
+<ol class="ms">
+<li class="l0" data-y="150" data-l="0"><b class="y">s. II</b><div><p><b>Ptolomeo</b>, <i>Geografía</i>: coordenadas de latitud y longitud para miles de lugares. El mundo descrito como una tabla de posiciones (<a href="#r-milestones">Friendly y Denis</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l0" data-y="1000" data-l="0"><b class="y">s. X–XI</b><div><p><b>Diagrama anónimo</b> del movimiento de los planetas en un manuscrito de un comentario a Macrobio: líneas que suben y bajan contra el tiempo. Es lo más parecido a una serie de tiempo que conocemos de esa época (<a href="#r-funkhouser">Funkhouser, 1936</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l0" data-y="1350" data-l="0"><b class="y">c. 1350</b><div><p><b>Nicole Oresme</b> representa la intensidad de una cualidad contra su extensión con dos dimensiones, casi tres siglos antes de las coordenadas de Descartes (<a href="#r-clagett">Clagett, 1968</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l2" data-y="1500" data-l="2"><b class="y">s. XV–XVI</b><div><p><b>Khipus incas</b>: cuerdas anudadas que guardaban cantidades en un sistema decimal según la posición y el tipo de nudo. Registro, almacenamiento y lectura de datos sin escritura alfabética (<a href="#r-urton">Urton, 2003</a>).</p><span class="ln">Cómputo y registro</span></div></li>
+<li class="l1" data-y="1541" data-l="1"><b class="y">c. 1541</b><div><p><b>Códice Mendoza</b>: la matrícula de tributos mexica con glifos numéricos. Una bandera vale 20, una pluma 400 y una bolsa 8,000; la cantidad se lee contando marcas (<a href="#r-berdan">Berdan y Anawalt, 1992</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+</ol>
+<p class="note"><b>Para la clase:</b> codificar una cantidad en una marca es más viejo que la estadística. Lo que llega después es la escala: que la distancia o el tamaño de la marca sea proporcional al dato.</p>
+</div></section>
+
+<section id="s1600" class="band"><div class="in">
+<div class="era">1600–1799 · Medición y teoría, nuevas formas</div>
+<h2>Alguien decide poner datos sobre un eje</h2>
+<p class="lede">El siglo XVII aporta las condiciones: geometría analítica, astronomía de precisión y los primeros datos de población. El XVIII inventa casi todas las formas que seguimos usando.</p>
+<ol class="ms">
+<li class="l0" data-y="1637" data-l="0"><b class="y">1637</b><div><p><b>René Descartes</b>, <i>La Géométrie</i>: las coordenadas convierten un punto en un par de números y un par de números en un punto (<a href="#r-milestones">Friendly y Denis</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l0" data-y="1644" data-l="0" data-s="Van Langren" data-k><b class="y">1644</b><div><p><b>Michael Florent van Langren</b> pone en una sola línea doce estimaciones de la distancia en longitud entre Toledo y Roma. Es la primera gráfica conocida de datos estadísticos: muestra la dispersión entre medidas y que todas sobreestiman la distancia real. Hay versiones desde 1628 (<a href="#r-langren">Friendly, Valero-Mora y Ulargui, 2010</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l0" data-y="1662" data-l="0"><b class="y">1662</b><div><p><b>John Graunt</b> analiza los registros de defunciones de Londres (<i>Bills of Mortality</i>) y construye la primera tabla de vida. En 1669 <b>Christiaan Huygens</b> la convierte en una curva (<a href="#r-milestones">Friendly y Denis</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l0" data-y="1686" data-l="0" data-s="Halley"><b class="y">1686</b><div><p><b>Edmond Halley</b> publica un mapa de los vientos alisios y en 1701 un mapa con isolíneas de declinación magnética: la primera vez que una línea en un mapa une puntos con el mismo valor (<a href="#r-halley">Halley, 1686</a>; <a href="#r-milestones">Friendly y Denis</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l1" data-y="1765" data-l="1" data-s="Priestley"><b class="y">1765</b><div><p><b>Joseph Priestley</b>, <i>A Chart of Biography</i>: unas 2,000 vidas como barras horizontales sobre una línea de tiempo. La duración se vuelve longitud (<a href="#r-friendlywainer">Friendly y Wainer, 2021</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l1" data-y="1786" data-l="1" data-s="Playfair" data-k><b class="y">1786</b><div><p><b>William Playfair</b>, <i>The Commercial and Political Atlas</i>: gráficas de líneas de comercio y deuda inglesa, y la primera gráfica de barras, que usó para Escocia porque solo tenía datos de un año. En 1801, en el <i>Statistical Breviary</i>, agrega la gráfica de pastel. Playfair era dibujante técnico (trabajó para Boulton y Watt) y polemista: sus gráficas eran argumentos (<a href="#r-friendlywainer">Friendly y Wainer, 2021</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+</ol>
+<p class="note"><b>Para la clase:</b> la primera gráfica estadística ya muestra incertidumbre, la dispersión de doce medidas. Esa es la parte que las gráficas modernas suelen omitir.</p>
+</div></section>
+
+<section id="s1800" class="band"><div class="in">
+<div class="era">1800–1849 · Comienzos de la gráfica moderna</div>
+<h2>El Estado empieza a contarse y a dibujarse</h2>
+<p class="lede">Los gobiernos publican estadísticas oficiales de población, crimen, educación y salud. Aparece la necesidad de mostrar esos números sobre el territorio.</p>
+<ol class="ms">
+<li class="l1" data-y="1826" data-l="1" data-s="Dupin"><b class="y">1826</b><div><p><b>Charles Dupin</b> sombrea los departamentos de Francia según su nivel de instrucción: el primer mapa coroplético (<a href="#r-milestones">Friendly y Denis</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l0" data-y="1833" data-l="0" data-s="Guerry"><b class="y">1833</b><div><p><b>André-Michel Guerry</b>, <i>Essai sur la statistique morale de la France</i>: mapas de crimen, suicidio e instrucción puestos lado a lado para buscar relaciones entre ellos (<a href="#r-friendly2008">Friendly, 2008</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l1" data-y="1844" data-l="1"><b class="y">1844</b><div><p><b>Charles Joseph Minard</b> publica sus <i>tableaux figuratifs</i>: barras cuyo ancho es proporcional a la carga transportada (<a href="#r-milestones">Friendly y Denis</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+</ol>
+<p class="note"><b>Para la clase:</b> el mapa coroplético nace con el defecto que todavía tiene: un departamento grande y despoblado pesa más a la vista que uno pequeño y lleno de gente. Es el primer caso de "mentir con mapas" del curso.</p>
+</div></section>
+
+<section id="oro" class="band"><div class="in">
+<div class="era">1850–1899 · Edad de oro</div>
+<h2>La gráfica se vuelve un argumento de gobierno</h2>
+<p class="lede">Michael Friendly llama a esta época la edad de oro de la gráfica estadística: había oficinas de estadística, datos abundantes, litografía a color y la confianza de que mostrar los números convencía (<a href="#r-friendly2008">Friendly, 2008</a>).</p>
+<ol class="ms">
+<li class="l0" data-y="1855" data-l="0" data-s="Snow" data-k><b class="y">1855</b><div><p><b>John Snow</b> publica el mapa de las muertes por cólera de 1854 alrededor de la bomba de Broad Street, en la segunda edición de <i>On the Mode of Communication of Cholera</i>. Snow ya sostenía que el cólera se transmitía por el agua: el mapa no fue el descubrimiento, sino su mejor argumento (<a href="#r-snow">Snow, 1855</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l1" data-y="1858" data-l="1" data-s="Nightingale" data-k><b class="y">1858</b><div><p><b>Florence Nightingale</b> usa diagramas de área polar para mostrar que en la guerra de Crimea morían más soldados por enfermedades evitables que por heridas. Eran gráficas para convencer al gobierno de reformar la sanidad militar (<a href="#r-nightingale">Nightingale, 1858</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l1" data-y="1869" data-l="1" data-s="Minard" data-k><b class="y">1869</b><div><p><b>Minard</b> dibuja la campaña de Napoleón en Rusia (1812): el tamaño del ejército como ancho de una banda, la ruta, la retirada y la temperatura en una sola imagen. Tufte la convertiría en el ejemplo canónico de densidad de información (<a href="#r-tufte">Tufte, 1983</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l0" data-y="1874" data-l="0"><b class="y">1874</b><div><p><b>Francis A. Walker</b> dirige el <i>Statistical Atlas of the United States</i> con los datos del censo de 1870: el Estado publica sus números como atlas (<a href="#r-friendly2008">Friendly, 2008</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l0" data-y="1875" data-l="0"><b class="y">1875</b><div><p><b>Francis Galton</b> publica el primer mapa del clima en un periódico, <i>The Times</i>. En 1886 sus gráficas de estatura de padres e hijos llevan a la idea de regresión y, después, de correlación (<a href="#r-milestones">Friendly y Denis</a>; <a href="#r-galton">Galton, 1886</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l1" data-y="1879" data-l="1"><b class="y">1879–1899</b><div><p><b>Album de statistique graphique</b>: el Ministerio de Obras Públicas de Francia, bajo Émile Cheysson, publica cada año un álbum de gráficas oficiales, muchas en la línea de Minard (<a href="#r-friendly2008">Friendly, 2008</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l1" data-y="1885" data-l="1" data-s="García Cubas"><b class="y">1885</b><div><p><b>Antonio García Cubas</b>, <i>Atlas pintoresco e histórico de los Estados Unidos Mexicanos</i>: láminas que combinan mapa, ilustración y gráficas de población, acompañadas de un cuadro estadístico. Es el gran antecedente mexicano (<a href="#r-loc">Biblioteca del Congreso, 2024</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l2" data-y="1890" data-l="2" data-s="Hollerith"><b class="y">1890</b><div><p><b>Herman Hollerith</b> procesa el censo de Estados Unidos con tarjetas perforadas y máquinas tabuladoras. Los datos empiezan a ser algo que se procesa con máquinas (<a href="#r-heide">Heide, 2009</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l0" data-y="1895" data-l="0"><b class="y">1895</b><div><p><b>Karl Pearson</b> pone en circulación la palabra <i>histograma</i>, que usaba en sus clases desde 1891 (<a href="#r-pearson">Pearson, 1895</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l1" data-y="1900" data-l="1" data-s="Du Bois" data-k><b class="y">1900</b><div><p><b>W. E. B. Du Bois</b> y sus estudiantes de Atlanta University presentan en la Exposición de París una serie de gráficas a mano sobre la vida de la población afroamericana. Son rigurosas, audaces en color y forma, y abiertamente políticas (<a href="#r-dubois">Battle-Baptiste y Rusert, 2018</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+</ol>
+<p class="note"><b>Para la clase:</b> Snow, Nightingale y Du Bois hicieron gráficas para persuadir. Persuadir y mentir usan las mismas herramientas; lo que cambia es si los datos aguantan la revisión.</p>
+</div></section>
+
+<section id="oscura" class="band"><div class="in">
+<div class="era">1900–1949 · Edad oscura moderna</div>
+<h2>Los números le ganan a los dibujos</h2>
+<p class="lede">La estadística se vuelve matemática. Con Pearson, Fisher y Neyman, la estimación exacta, el intervalo y la prueba de hipótesis valen más que una imagen que solo sugiere. Las gráficas pasan a los manuales y a las oficinas, y la innovación se detiene (<a href="#r-friendly2008">Friendly, 2008</a>). Pero no fue oscura para todos: fuera de la academia nace el lenguaje visual que después será la infografía.</p>
+<ol class="ms">
+<li class="l1" data-y="1914" data-l="1"><b class="y">1914</b><div><p><b>Willard C. Brinton</b>, <i>Graphic Methods for Presenting Facts</i>: uno de los primeros manuales de gráficas para negocios e ingeniería, lleno de ejemplos de qué no hacer (<a href="#r-brinton">Brinton, 1914</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l0" data-y="1925" data-l="0" data-s="Fisher"><b class="y">1925</b><div><p><b>Ronald A. Fisher</b>, <i>Statistical Methods for Research Workers</i>: la inferencia formal se vuelve el método de la ciencia (<a href="#r-fisher">Fisher, 1925</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l1" data-y="1925" data-l="1" data-s="Neurath" data-k><b class="y">1925</b><div><p><b>Otto Neurath</b>, con <b>Marie Reidemeister</b> y <b>Gerd Arntz</b>, desarrolla en el Museo Social y Económico de Viena el método que después llamarán Isotype: pictogramas repetidos donde cada figura vale una cantidad fija. Es el abuelo de la infografía (<a href="#r-neurath">Neurath, 1936</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l1" data-y="1933" data-l="1" data-s="Beck"><b class="y">1933</b><div><p><b>Harry Beck</b> publica el mapa del metro de Londres: un diagrama que sacrifica la geografía para mostrar conexiones. Una distorsión deliberada que hace el mapa más útil (<a href="#r-garland">Garland, 1994</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+</ol>
+<p class="note warn"><b>¿La era oscura no eran los setenta?</b> En la periodización de Friendly, la edad oscura moderna es 1900–1950. Los setenta fueron el renacimiento, con Bertin y Tukey. Lo que vino en los ochenta fue otra cosa: la infografía de prensa y la guerra del <i>chartjunk</i>.</p>
+</div></section>
+
+<section id="renacimiento" class="band"><div class="in">
+<div class="era">1950–1974 · Renacimiento</div>
+<h2>Mirar los datos vuelve a ser ciencia</h2>
+<p class="lede">La estadística redescubre la gráfica como herramienta para pensar, no solo para ilustrar. Aparecen la teoría del signo gráfico y las primeras computadoras dedicadas al análisis de datos.</p>
+<ol class="ms">
+<li class="l0" data-y="1954" data-l="0" data-s="Huff"><b class="y">1954</b><div><p><b>Darrell Huff</b>, <i>How to Lie with Statistics</i>: el manual popular de cómo engañar con promedios, muestras y ejes. Es el texto fundador del tema "mentir con datos" (<a href="#r-huff">Huff, 1954</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l0" data-y="1962" data-l="0"><b class="y">1962</b><div><p><b>John W. Tukey</b>, "The Future of Data Analysis": el análisis de datos como una disciplina propia, más cercana a la ciencia empírica que a las matemáticas (<a href="#r-tukey1962">Tukey, 1962</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l1" data-y="1967" data-l="1" data-s="Bertin" data-k><b class="y">1967</b><div><p><b>Jacques Bertin</b>, <i>Sémiologie graphique</i>: la primera teoría de las variables visuales (posición, tamaño, valor, textura, color, orientación y forma) y de qué tipo de dato puede mostrar cada una (<a href="#r-bertin">Bertin, 1967</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l0" data-y="1973" data-l="0" data-s="Anscombe"><b class="y">1973</b><div><p><b>Francis Anscombe</b> publica cuatro conjuntos de datos con la misma media, varianza, correlación y recta de regresión, y dibujos completamente distintos. Es el argumento definitivo para graficar antes de concluir (<a href="#r-anscombe">Anscombe, 1973</a>). Ese mismo año Herman Chernoff propone representar datos multivariados como caras (<a href="#r-chernoff">Chernoff, 1973</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+</ol>
+<p class="note"><b>Para la clase:</b> Bertin es la base de "teoría de la forma y la escala" del programa oficial. Anscombe es la mejor primera clase posible: los resúmenes numéricos también ocultan.</p>
+</div></section>
+
+<section id="chartjunk" class="band"><div class="in">
+<div class="era">1975–1989 · Infografía de prensa y la guerra del chartjunk</div>
+<h2>La gráfica llega a todos lados, y con ella los adornos</h2>
+<p class="lede">La computadora personal, la hoja de cálculo y la prensa a color multiplican las gráficas. Unos las llenan de ilustración y otros responden con una ética de la austeridad. En paralelo, la percepción visual se mide en laboratorio y nace la idea de diseñar gráficas automáticamente.</p>
+<ol class="ms">
+<li class="l2" data-y="1976" data-l="2" data-s="S"><b class="y">1976</b><div><p><b>Richard Becker y John Chambers</b> empiezan en Bell Labs el lenguaje S para el análisis interactivo de datos y gráficas. Es el antecesor directo de R (<a href="#r-becker">Becker y Chambers, 1984</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l0" data-y="1977" data-l="0" data-s="Tukey" data-k><b class="y">1977</b><div><p><b>Tukey</b>, <i>Exploratory Data Analysis</i>: el diagrama de caja y el de tallo y hojas, y una filosofía de explorar antes de confirmar (<a href="#r-tukey1977">Tukey, 1977</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l1" data-y="1978" data-l="1" data-s="Holmes"><b class="y">c. 1978</b><div><p><b>Nigel Holmes</b> se vuelve director gráfico de <i>Time</i>, donde pasará años haciendo gráficas ilustradas en las que el dibujo forma parte del dato. Será el blanco favorito de Tufte (<a href="#r-holmes">Wikipedia, Nigel Holmes</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l1" data-y="1982" data-l="1" data-s="USA Today"><b class="y">1982</b><div><p><b><i>USA Today</i></b> nace con gráficas a color en portada y en cada sección. La infografía de periódico se vuelve estándar en la industria (<a href="#r-usatoday">Wikipedia, USA Today</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l2" data-y="1983" data-l="2" data-s="Lotus 1-2-3"><b class="y">1983</b><div><p><b>Lotus 1-2-3</b>: la hoja de cálculo con gráficas integradas llega a cada oficina. Cualquiera puede hacer una gráfica, incluso una mala (<a href="#r-lotus">Wikipedia, Lotus 1-2-3</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l1" data-y="1983" data-l="1" data-s="Tufte" data-k><b class="y">1983</b><div><p><b>Edward Tufte</b> autoedita <i>The Visual Display of Quantitative Information</i>. Propone la razón datos-tinta, bautiza el <i>chartjunk</i> y define el <i>lie factor</i>: el tamaño del efecto en la gráfica dividido entre el tamaño del efecto en los datos (<a href="#r-tufte">Tufte, 1983</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l0" data-y="1984" data-l="0" data-s="Cleveland y McGill"><b class="y">1984</b><div><p><b>William Cleveland y Robert McGill</b> miden en experimentos qué tan bien juzgamos cada codificación. La posición sobre una escala común gana; la longitud, el ángulo, el área y la saturación del color quedan cada vez más abajo (<a href="#r-cleveland1984">Cleveland y McGill, 1984</a>). En 1985 Cleveland lo convierte en manual con <i>The Elements of Graphing Data</i>.</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l2" data-y="1986" data-l="2" data-s="Mackinlay" data-k><b class="y">1986</b><div><p><b>Jock Mackinlay</b> presenta APT, un sistema que elige automáticamente la gráfica a partir de los datos con criterios de expresividad y eficacia perceptual. Es el antepasado de "Show Me" en Tableau y de las gráficas que hoy genera un modelo de lenguaje (<a href="#r-mackinlay">Mackinlay, 1986</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l2" data-y="1987" data-l="2"><b class="y">1987</b><div><p>El reporte <b>Visualization in Scientific Computing</b> de la NSF de Estados Unidos convierte la "visualización" en un campo de investigación de la computación (<a href="#r-visc">McCormick, DeFanti y Brown, 1987</a>).</p><span class="ln">Cómputo</span></div></li>
+</ol>
+<p class="note"><b>Para la clase:</b> Tufte contra Holmes no está resuelto. En 2010 un experimento encontró que las gráficas ilustradas de Holmes se recordaban mejor a largo plazo, sin perder exactitud de lectura (<a href="#r-bateman">Bateman et al., 2010</a>). Tufte es una postura para discutir, no una ley.</p>
+</div></section>
+
+<section id="software" class="band"><div class="in">
+<div class="era">1990–2009 · Disciplina y software</div>
+<h2>Una gráfica empieza a escribirse como especificación</h2>
+<p class="lede">La visualización tiene conferencias propias, una teoría de la interacción y, sobre todo, la gramática de gráficas: describir una gráfica como datos más reglas, no como un dibujo. De ahí salen las herramientas que usamos hoy.</p>
+<ol class="ms">
+<li class="l2" data-y="1990" data-l="2"><b class="y">1990</b><div><p>Primera conferencia <b>IEEE Visualization</b>; en 1995 se suma el simposio de <b>InfoVis</b>, dedicado a datos abstractos y no físicos (<a href="#r-ieeevis">IEEE VIS</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l1" data-y="1991" data-l="1" data-s="Monmonier"><b class="y">1991</b><div><p><b>Mark Monmonier</b>, <i>How to Lie with Maps</i>: generalización, proyección, clasificación y color como formas de engañar con la cartografía (<a href="#r-monmonier">Monmonier, 1991</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l2" data-y="1996" data-l="2" data-s="Shneiderman"><b class="y">1996</b><div><p><b>Ben Shneiderman</b> resume la interacción en un mantra: primero el panorama, luego zoom y filtro, y detalles bajo demanda (<a href="#r-shneiderman">Shneiderman, 1996</a>). En 1999 publica con Card y Mackinlay <i>Readings in Information Visualization</i>, que define el campo (<a href="#r-card">Card et al., 1999</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l2" data-y="1999" data-l="2" data-s="Wilkinson" data-k><b class="y">1999</b><div><p><b>Leland Wilkinson</b>, <i>The Grammar of Graphics</i>: toda gráfica se compone de datos, transformaciones, escalas, coordenadas, marcas y guías. Es la segunda gran ola del campo (<a href="#r-wilkinson">Wilkinson, 1999</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l1" data-y="2001" data-l="1"><b class="y">2001</b><div><p><b>Casey Reas y Ben Fry</b> crean Processing: programar como forma de dibujar, pensado para diseñadores (<a href="#r-reas">Reas y Fry, 2007</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l2" data-y="2003" data-l="2" data-s="Tableau"><b class="y">2003</b><div><p>El proyecto <b>Polaris</b> de Stanford (2002) se convierte en <b>Tableau</b>: la gramática de gráficas como interfaz de arrastrar y soltar (<a href="#r-polaris">Stolte, Tang y Hanrahan, 2002</a>). El mismo año, John Hunter publica <b>matplotlib</b> (<a href="#r-hunter">Hunter, 2007</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l1" data-y="2006" data-l="1" data-s="Rosling"><b class="y">2006</b><div><p><b>Hans Rosling</b> presenta en TED las burbujas animadas de Gapminder. La gráfica se vuelve espectáculo y millones de personas la ven en video (<a href="#r-rosling">Rosling, 2006</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l0" data-y="2007" data-l="0" data-s="ggplot2"><b class="y">2007</b><div><p><b>Hadley Wickham</b> publica ggplot2 para R, la implementación más influyente de la gramática de Wilkinson (<a href="#r-wickham">Wickham, 2010</a>). Ese mismo año IBM lanza <b>Many Eyes</b>, de Fernanda Viégas y Martin Wattenberg, para visualizar y comentar datos en público (<a href="#r-manyeyes">Viégas et al., 2007</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l2" data-y="2009" data-l="2"><b class="y">2009</b><div><p><b>Mike Bostock y Jeffrey Heer</b> publican Protovis, un lenguaje declarativo de visualización para el navegador (<a href="#r-protovis">Bostock y Heer, 2009</a>).</p><span class="ln">Cómputo</span></div></li>
+</ol>
+<p class="note"><b>Para la clase:</b> con la gramática de gráficas, una gráfica es una especificación que se puede versionar, probar y revisar. Ahí nace la idea de ingeniería de visualización.</p>
+</div></section>
+
+<section id="web" class="band"><div class="in">
+<div class="era">2010–2022 · La web</div>
+<h2>Nace el visualization engineer</h2>
+<p class="lede">El navegador se vuelve el lienzo, las redacciones y las empresas de tecnología contratan gente que programa gráficas, y la investigación mide lo que antes se discutía por gusto.</p>
+<ol class="ms">
+<li class="l1" data-y="2010" data-l="1"><b class="y">2010</b><div><p><b>Bateman y colegas</b>, "Useful Junk?": el primer experimento que pone a prueba el chartjunk de Tufte con las gráficas de Holmes (<a href="#r-bateman">Bateman et al., 2010</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l2" data-y="2011" data-l="2" data-s="D3" data-k><b class="y">2011</b><div><p><b>Bostock, Ogievetsky y Heer</b> publican D3 (Data-Driven Documents): unir datos directamente a los elementos de una página web. Se vuelve el estándar de la visualización a la medida (<a href="#r-d3">Bostock et al., 2011</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l1" data-y="2013" data-l="1"><b class="y">2013</b><div><p><b>Michelle Borkin y colegas</b>, "What Makes a Visualization Memorable?": mil gráficas reales, medidas por lo que la gente recuerda (<a href="#r-borkin">Borkin et al., 2013</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l2" data-y="2014" data-l="2" data-s="Munzner"><b class="y">2014</b><div><p><b>Tamara Munzner</b>, <i>Visualization Analysis and Design</i>: qué se muestra, por qué y cómo, como marco de diseño sistemático (<a href="#r-munzner">Munzner, 2014</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l0" data-y="2016" data-l="0" data-s="FAIR"><b class="y">2016</b><div><p><b>Mark Wilkinson y colegas</b> publican los principios FAIR: los datos científicos deben ser localizables, accesibles, interoperables y reutilizables. La calidad de una gráfica empieza a depender de algo anterior a ella: cómo se publicaron y documentaron los datos (<a href="#r-fair">Wilkinson et al., 2016</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l0" data-y="2017" data-l="0" data-s="Datasaurus"><b class="y">2017</b><div><p><b>Justin Matejka y George Fitzmaurice</b>, "Same Stats, Different Graphs": el Datasaurus, Anscombe llevado al extremo con un algoritmo (<a href="#r-datasaurus">Matejka y Fitzmaurice, 2017</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l2" data-y="2017" data-l="2" data-s="Vega-Lite"><b class="y">2017</b><div><p><b>Vega-Lite</b>: una gramática de gráficas interactivas en JSON, pensada tanto para personas como para programas que generan gráficas (<a href="#r-vegalite">Satyanarayan et al., 2017</a>). En Python llega como Altair (<a href="#r-altair">VanderPlas et al., 2018</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l1" data-y="2018" data-l="1" data-s="Meeks"><b class="y">2018</b><div><p><b>Elijah Meeks</b>, entonces <i>senior data visualization engineer</i> en Netflix, propone en la conferencia Tapestry la tercera ola: tras la claridad de Tufte y la sistematización de Wilkinson, la convergencia de herramientas, públicos y formas de trabajo. De esas conversaciones sale en 2019 la Data Visualization Society (<a href="#r-meeks">Meeks, 2018</a>; <a href="#r-tableau">Tableau, 2019</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l0" data-y="2018" data-l="0" data-s="Datasheets"><b class="y">2018</b><div><p><b>Timnit Gebru y colegas</b> proponen las <i>datasheets for datasets</i>: cada conjunto de datos debe venir con una ficha de quién lo hizo, para qué, cómo se recolectó y qué limitaciones tiene, como la ficha técnica de un componente electrónico (<a href="#r-gebru">Gebru et al., 2021</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l1" data-y="2019" data-l="1" data-s="Cairo"><b class="y">2019</b><div><p><b>Alberto Cairo</b>, <i>How Charts Lie</i>: gráficas que mienten por datos malos, por diseño engañoso, por incertidumbre ocultada o porque las leemos mal (<a href="#r-cairo">Cairo, 2019</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l0" data-y="2020" data-l="0" data-s="COVID"><b class="y">2020</b><div><p>El tablero de COVID-19 de Johns Hopkins se vuelve una de las páginas más vistas del mundo. La visualización pasa a ser infraestructura pública, con todos sus problemas de denominadores, rezagos y escalas logarítmicas (<a href="#r-covid">Dong, Du y Gardner, 2020</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l1" data-y="2021" data-l="1" data-s="Lee et al."><b class="y">2021</b><div><p><b>Crystal Lee, Arvind Satyanarayan y colegas</b> estudian las gráficas de los escépticos del COVID en redes sociales. No eran gráficas burdas: usaban datos oficiales y métodos ortodoxos para llegar a conclusiones opuestas a las de la ciencia. Las llaman contravisualizaciones. Una gráfica técnicamente correcta no basta para generar confianza (<a href="#r-viral">Lee et al., 2021</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+</ol>
+<p class="note"><b>Para la clase:</b> el título de <i>visualization engineer</i> aparece en empresas de tecnología y redacciones en esta década. No es un diseñador que programa ni un programador que diseña: es quien entiende la gráfica como producto, con datos, código, pruebas y usuarios.</p>
+</div></section>
+
+<section id="agentes" class="band"><div class="in">
+<div class="era">2023 en adelante · La era agéntica</div>
+<h2>El problema ya no es dibujar, es confiar</h2>
+<p class="lede">Desde 2023, un modelo de lenguaje puede leer tus datos, escribir el código de la gráfica, ejecutarlo y entregarla en segundos. Hacer una gráfica dejó de ser lo difícil. Lo difícil ahora es saber si los datos son los correctos, si el agente hizo lo que creemos que hizo y si alguien puede comprobarlo. El problema de Mackinlay (1986), diseñar en automático, quedó prácticamente resuelto. El de Huff (1954), no engañar, se volvió más grande, porque ahora el engaño puede llegar sin que nadie lo haya decidido.</p>
+<ol class="ms">
+<li class="l2" data-y="2023" data-l="2" data-s="Code Interpreter" data-k><b class="y">2023</b><div><p>En julio, <b>ChatGPT Code Interpreter</b> empieza a ejecutar Python sobre los archivos que sube el usuario y a devolver gráficas. Para millones de personas, analizar datos se vuelve una conversación: nadie escribe el código ni lo lee (<a href="#r-fortune">Fortune, 2023</a>). En investigación, <b>LIDA</b> de Microsoft formaliza ese proceso en cuatro pasos: resumir los datos, proponer preguntas, generar el código y estilizar la gráfica (<a href="#r-lida">Dibia, 2023</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l0" data-y="2024" data-l="0" data-s="VisEval" data-k><b class="y">2024</b><div><p><b>Nan Chen y colegas</b> (Microsoft Research) publican VisEval, un banco de pruebas que mide si las gráficas que genera un modelo se pueden ejecutar, responden a la pregunta y se pueden leer. Gana el premio al mejor artículo de IEEE VIS 2024. Comprobar si la IA grafica bien se vuelve un problema de investigación por derecho propio (<a href="#r-viseval">Chen et al., 2025</a>).</p><span class="ln">Estadística y ciencia</span></div></li>
+<li class="l2" data-y="2024.9" data-l="2" data-s="MCP"><b class="y">2024</b><div><p>En noviembre, Anthropic presenta el <b>Model Context Protocol</b>, un estándar abierto para conectar asistentes de IA con los sistemas donde viven los datos: bases de datos, repositorios y documentos. El agente ya no espera a que le den un archivo: va por los datos él mismo. De dónde salen los datos se vuelve un problema de ingeniería (<a href="#r-mcp">Anthropic, 2024</a>).</p><span class="ln">Cómputo</span></div></li>
+<li class="l1" data-y="2024.5" data-l="1"><b class="y">2024–</b><div><p><b>Meeks y Amanda Makulec</b> describen una cuarta ola: cualquier persona puede hacer y compartir visualizaciones, con IA de por medio (<a href="#r-fourth">Makulec y Meeks</a>).</p><span class="ln">Diseño y comunicación</span></div></li>
+<li class="l2" data-y="2025" data-l="2" data-s="Agentes" data-k><b class="y">2025</b><div><p>Se generalizan los <b>agentes de programación</b> que trabajan dentro del proyecto del usuario: leen archivos, ejecutan código, prueban y corrigen en ciclos. Claude Code se presenta en febrero (<a href="#r-claudecode">Anthropic, 2025</a>). Una visualización completa, de los datos crudos a la página publicada, puede salir de una sola instrucción.</p><span class="ln">Cómputo</span></div></li>
+<li class="l0" data-y="2026" data-l="0"><b class="y">Hoy</b><div><p>Las preguntas del <i>visualization engineer</i> cambian: ¿de dónde salieron estos datos?, ¿qué transformaciones les hizo el agente?, ¿puedo reproducir el resultado?, ¿quién lo revisó? El eje truncado, el denominador equivocado o la categoría omitida pueden llegar sin que nadie lo haya decidido. Esta página es un ejemplo: la armó un agente de IA que verificó fechas en la web, y una persona tiene que revisarla.</p><span class="ln">Estadística y ciencia</span></div></li>
+</ol>
+<p class="note"><b>Para la clase:</b> en la era agéntica, la habilidad escasa no es hacer la gráfica, sino poder respaldarla: la ficha de los datos, el código que se puede leer y reproducir, y una revisión humana de cada decisión que importa.</p>
+</div></section>
+
+<section id="engineer" class="band"><div class="in">
+<div class="era">Síntesis</div>
+<h2>Un visualization engineer hereda tres oficios y una obligación nueva</h2>
+<p class="lede">Es quien convierte datos en una visualización que funciona como producto: correcta, honesta, rápida, accesible y mantenible. Cada linaje le deja una pregunta, y la era agéntica le agrega una cuarta.</p>
+<div class="three">
+<div><h3 class="k0">De la estadística</h3><p>Van Langren, Playfair, Tukey, Anscombe, Wickham. <b>¿Qué dicen realmente los datos, y cómo evito engañarme a mí mismo?</b></p></div>
+<div><h3 class="k1">Del diseño y la prensa</h3><p>Nightingale, Neurath, Bertin, Holmes, Tufte, Cairo. <b>¿Cómo lo comunico a esta audiencia sin engañarla?</b></p></div>
+<div><h3 class="k2">Del cómputo</h3><p>Hollerith, Mackinlay, Wilkinson, Bostock, Heer. <b>¿Cómo lo construyo para que sea reproducible, interactivo, escale y se pueda probar?</b></p></div>
+<div><h3>De la era agéntica</h3><p>Graunt y sus registros, FAIR, Gebru, VisEval. <b>¿De dónde vienen estos datos, qué les hizo el agente y cómo lo puede comprobar otra persona?</b></p></div>
+</div>
+</div></section>
+
+<section id="preguntas" class="band"><div class="in">
+<div class="era">Para discutir en clase</div>
+<h2>Tres preguntas que esta historia deja abiertas</h2>
+<ol class="qs">
+<li>Nightingale y Du Bois graficaron para convencer. ¿Dónde termina persuadir y empieza mentir?</li>
+<li>El mapa de Beck distorsiona la geografía a propósito y es más útil por eso. ¿Cuándo una distorsión es honesta?</li>
+<li>Un agente hace en segundos lo que a Minard le tomaba meses. ¿Qué tiene que poder demostrar quien publica esa gráfica, y qué parte del trabajo no se debería delegar?</li>
+</ol>
+</div></section>
+
+<section id="fuentes" class="band"><div class="in">
+<div class="era">Bibliografía</div>
+<h2>Fuentes</h2>
+<ol>
+<li id="r-anscombe">Anscombe, F. J. (1973). Graphs in statistical analysis. <i>The American Statistician</i>, 27(1), 17–21.</li>
+<li id="r-mcp">Anthropic (2024, 25 de noviembre). Introducing the Model Context Protocol. <a href="https://www.anthropic.com/news/model-context-protocol">anthropic.com</a></li>
+<li id="r-claudecode">Anthropic (2025, 24 de febrero). Claude 3.7 Sonnet and Claude Code. <a href="https://www.anthropic.com/news/claude-3-7-sonnet">anthropic.com</a></li>
+<li id="r-bateman">Bateman, S., Mandryk, R. L., Gutwin, C., Genest, A., McDine, D., y Brooks, C. (2010). Useful junk? The effects of visual embellishment on comprehension and memorability of charts. <i>Proceedings of CHI 2010</i>. <a href="https://vis.csail.mit.edu/classes/6.859/readings/pdfs/Bateman-UsefulJunk.pdf">PDF</a></li>
+<li id="r-dubois">Battle-Baptiste, W., y Rusert, B. (Eds.) (2018). <i>W. E. B. Du Bois's Data Portraits: Visualizing Black America</i>. Princeton Architectural Press.</li>
+<li id="r-becker">Becker, R. A., y Chambers, J. M. (1984). <i>S: An Interactive Environment for Data Analysis and Graphics</i>. Wadsworth.</li>
+<li id="r-berdan">Berdan, F. F., y Anawalt, P. R. (1992). <i>The Codex Mendoza</i>. University of California Press.</li>
+<li id="r-bertin">Bertin, J. (1967). <i>Sémiologie graphique</i>. Gauthier-Villars.</li>
+<li id="r-loc">Biblioteca del Congreso de Estados Unidos (2024). Antonio García Cubas and his remarkable atlas of Mexico. <a href="https://blogs.loc.gov/maps/2024/03/antonio-garcia-cubas-and-his-remarkable-atlas-of-mexico/">blogs.loc.gov</a></li>
+<li id="r-borkin">Borkin, M. A., et al. (2013). What makes a visualization memorable? <i>IEEE Transactions on Visualization and Computer Graphics</i>, 19(12), 2306–2315.</li>
+<li id="r-protovis">Bostock, M., y Heer, J. (2009). Protovis: A graphical toolkit for visualization. <i>IEEE Transactions on Visualization and Computer Graphics</i>, 15(6).</li>
+<li id="r-d3">Bostock, M., Ogievetsky, V., y Heer, J. (2011). D³: Data-Driven Documents. <i>IEEE Transactions on Visualization and Computer Graphics</i>, 17(12), 2301–2309.</li>
+<li id="r-brinton">Brinton, W. C. (1914). <i>Graphic Methods for Presenting Facts</i>. The Engineering Magazine Company.</li>
+<li id="r-cairo">Cairo, A. (2019). <i>How Charts Lie: Getting Smarter about Visual Information</i>. W. W. Norton.</li>
+<li id="r-card">Card, S. K., Mackinlay, J. D., y Shneiderman, B. (1999). <i>Readings in Information Visualization: Using Vision to Think</i>. Morgan Kaufmann.</li>
+<li id="r-viseval">Chen, N., et al. (2025). VisEval: A benchmark for data visualization in the era of large language models. <i>IEEE Transactions on Visualization and Computer Graphics</i>, 31(1). Presentado en IEEE VIS 2024. <a href="https://arxiv.org/abs/2407.00981">arXiv:2407.00981</a></li>
+<li id="r-chernoff">Chernoff, H. (1973). The use of faces to represent points in k-dimensional space graphically. <i>Journal of the American Statistical Association</i>, 68(342), 361–368.</li>
+<li id="r-clagett">Clagett, M. (1968). <i>Nicole Oresme and the Medieval Geometry of Qualities and Motions</i>. University of Wisconsin Press.</li>
+<li id="r-cleveland1984">Cleveland, W. S., y McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. <i>Journal of the American Statistical Association</i>, 79(387), 531–554.</li>
+<li id="r-lida">Dibia, V. (2023). LIDA: A tool for automatic generation of grammar-agnostic visualizations and infographics using large language models. <i>ACL 2023, System Demonstrations</i>. <a href="https://aclanthology.org/2023.acl-demo.11">aclanthology.org</a></li>
+<li id="r-covid">Dong, E., Du, H., y Gardner, L. (2020). An interactive web-based dashboard to track COVID-19 in real time. <i>The Lancet Infectious Diseases</i>, 20(5), 533–534.</li>
+<li id="r-fisher">Fisher, R. A. (1925). <i>Statistical Methods for Research Workers</i>. Oliver and Boyd.</li>
+<li id="r-fortune">Fortune (2023, 8 de julio). Nota sobre el lanzamiento de Code Interpreter para ChatGPT Plus. <a href="https://fortune.com/2023/07/08/chatgpt-code-interpreter-ethan-mollick-wharton-business-professor-openai-ai/">fortune.com</a></li>
+<li id="r-friendly2008">Friendly, M. (2008). The Golden Age of statistical graphics. <i>Statistical Science</i>, 23(4), 502–535. <a href="https://projecteuclid.org/journals/statistical-science/volume-23/issue-4/The-Golden-Age-of-Statistical-Graphics/10.1214/08-STS268.full">projecteuclid.org</a></li>
+<li id="r-milestones">Friendly, M., y Denis, D. J. Milestones in the history of thematic cartography, statistical graphics, and data visualization. <a href="https://www.datavis.ca/papers/MilestonesProject.pdf">datavis.ca</a></li>
+<li id="r-langren">Friendly, M., Valero-Mora, P., e Ibáñez Ulargui, J. (2010). The first (known) statistical graph: Michael Florent van Langren and the "secret" of longitude. <i>The American Statistician</i>, 64(2). <a href="https://datavis.ca/papers/langren-TAS09154.pdf">PDF</a></li>
+<li id="r-friendlywainer">Friendly, M., y Wainer, H. (2021). <i>A History of Data Visualization and Graphic Communication</i>. Harvard University Press. <a href="https://friendly.github.io/HistDataVis/">friendly.github.io/HistDataVis</a></li>
+<li id="r-funkhouser">Funkhouser, H. G. (1936). A note on a tenth century graph. <i>Osiris</i>, 1, 260–262.</li>
+<li id="r-galton">Galton, F. (1886). Regression towards mediocrity in hereditary stature. <i>Journal of the Anthropological Institute</i>, 15, 246–263.</li>
+<li id="r-garland">Garland, K. (1994). <i>Mr Beck's Underground Map</i>. Capital Transport.</li>
+<li id="r-gebru">Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., y Crawford, K. (2021). Datasheets for datasets. <i>Communications of the ACM</i>, 64(12), 86–92. Preprint de 2018: <a href="https://arxiv.org/abs/1803.09010">arXiv:1803.09010</a></li>
+<li id="r-halley">Halley, E. (1686). An historical account of the trade winds, and monsoons. <i>Philosophical Transactions</i>, 16, 153–168.</li>
+<li id="r-heide">Heide, L. (2009). <i>Punched-Card Systems and the Early Information Explosion, 1880–1945</i>. Johns Hopkins University Press.</li>
+<li id="r-huff">Huff, D. (1954). <i>How to Lie with Statistics</i>. W. W. Norton.</li>
+<li id="r-hunter">Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. <i>Computing in Science &amp; Engineering</i>, 9(3), 90–95.</li>
+<li id="r-ieeevis">IEEE VIS. Historia de la conferencia. <a href="https://ieeevis.org/">ieeevis.org</a></li>
+<li id="r-viral">Lee, C., Yang, T., Inchoco, G., Jones, G. M., y Satyanarayan, A. (2021). Viral visualizations: How coronavirus skeptics use orthodox data practices to promote unorthodox science online. <i>Proceedings of CHI 2021</i>. <a href="https://vis.mit.edu/pubs/viral-visualizations/">vis.mit.edu</a></li>
+<li id="r-mackinlay">Mackinlay, J. (1986). Automating the design of graphical presentations of relational information. <i>ACM Transactions on Graphics</i>, 5(2), 110–141.</li>
+<li id="r-fourth">Makulec, A., y Meeks, E. The democratization of data visualization (cuarta ola). <a href="https://vizresponsibly.substack.com/p/fourth-wave-democratization">vizresponsibly.substack.com</a></li>
+<li id="r-datasaurus">Matejka, J., y Fitzmaurice, G. (2017). Same stats, different graphs: Generating datasets with varied appearance and identical statistics through simulated annealing. <i>Proceedings of CHI 2017</i>.</li>
+<li id="r-visc">McCormick, B. H., DeFanti, T. A., y Brown, M. D. (Eds.) (1987). Visualization in scientific computing. <i>Computer Graphics</i>, 21(6).</li>
+<li id="r-meeks">Meeks, E. (2018). 3rd wave data visualization. <i>Nightingale</i>. <a href="https://medium.com/nightingale/3rd-wave-data-visualization-824c5dc84967">medium.com/nightingale</a></li>
+<li id="r-monmonier">Monmonier, M. (1991). <i>How to Lie with Maps</i>. University of Chicago Press.</li>
+<li id="r-munzner">Munzner, T. (2014). <i>Visualization Analysis and Design</i>. CRC Press.</li>
+<li id="r-neurath">Neurath, O. (1936). <i>International Picture Language</i>. Kegan Paul.</li>
+<li id="r-nightingale">Nightingale, F. (1858). <i>Notes on Matters Affecting the Health, Efficiency, and Hospital Administration of the British Army</i>. Harrison and Sons.</li>
+<li id="r-pearson">Pearson, K. (1895). Contributions to the mathematical theory of evolution. II. Skew variation in homogeneous material. <i>Philosophical Transactions of the Royal Society A</i>, 186, 343–414.</li>
+<li id="r-reas">Reas, C., y Fry, B. (2007). <i>Processing: A Programming Handbook for Visual Designers and Artists</i>. MIT Press.</li>
+<li id="r-rosling">Rosling, H. (2006). The best stats you've ever seen. TED. <a href="https://www.ted.com/talks/hans_rosling_the_best_stats_you_ve_ever_seen">ted.com</a></li>
+<li id="r-vegalite">Satyanarayan, A., Moritz, D., Wongsuphasawat, K., y Heer, J. (2017). Vega-Lite: A grammar of interactive graphics. <i>IEEE Transactions on Visualization and Computer Graphics</i>, 23(1), 341–350.</li>
+<li id="r-shneiderman">Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. <i>Proceedings of the IEEE Symposium on Visual Languages</i>, 336–343.</li>
+<li id="r-snow">Snow, J. (1855). <i>On the Mode of Communication of Cholera</i> (2a ed.). John Churchill.</li>
+<li id="r-polaris">Stolte, C., Tang, D., y Hanrahan, P. (2002). Polaris: A system for query, analysis, and visualization of multidimensional relational databases. <i>IEEE Transactions on Visualization and Computer Graphics</i>, 8(1), 52–65.</li>
+<li id="r-tableau">Tableau (2019). The three waves of data visualization: A brief history and predictions for the future. <a href="https://www.tableau.com/blog/three-waves-data-visualization-brief-history-and-predictions-future-100830">tableau.com</a></li>
+<li id="r-tufte">Tufte, E. R. (1983). <i>The Visual Display of Quantitative Information</i>. Graphics Press.</li>
+<li id="r-tukey1962">Tukey, J. W. (1962). The future of data analysis. <i>The Annals of Mathematical Statistics</i>, 33(1), 1–67.</li>
+<li id="r-tukey1977">Tukey, J. W. (1977). <i>Exploratory Data Analysis</i>. Addison-Wesley.</li>
+<li id="r-urton">Urton, G. (2003). <i>Signs of the Inka Khipu</i>. University of Texas Press.</li>
+<li id="r-altair">VanderPlas, J., et al. (2018). Altair: Interactive statistical visualizations for Python. <i>Journal of Open Source Software</i>, 3(32), 1057.</li>
+<li id="r-manyeyes">Viégas, F. B., Wattenberg, M., van Ham, F., Kriss, J., y McKeon, M. (2007). ManyEyes: A site for visualization at internet scale. <i>IEEE Transactions on Visualization and Computer Graphics</i>, 13(6), 1121–1128.</li>
+<li id="r-wickham">Wickham, H. (2010). A layered grammar of graphics. <i>Journal of Computational and Graphical Statistics</i>, 19(1), 3–28.</li>
+<li id="r-holmes">Wikipedia. Nigel Holmes. <a href="https://en.wikipedia.org/wiki/Nigel_Holmes">en.wikipedia.org</a></li>
+<li id="r-lotus">Wikipedia. Lotus 1-2-3. <a href="https://en.wikipedia.org/wiki/Lotus_1-2-3">en.wikipedia.org</a></li>
+<li id="r-usatoday">Wikipedia. USA Today. <a href="https://en.wikipedia.org/wiki/USA_Today">en.wikipedia.org</a></li>
+<li id="r-wilkinson">Wilkinson, L. (1999). <i>The Grammar of Graphics</i>. Springer.</li>
+<li id="r-fair">Wilkinson, M. D., et al. (2016). The FAIR Guiding Principles for scientific data management and stewardship. <i>Scientific Data</i>, 3, 160018.</li>
+</ol>
+<footer><p>Material de la optativa de visualización de datos. Las fechas se verificaron contra las fuentes citadas; las entradas de Wikipedia son de apoyo y conviene sustituirlas por fuentes primarias.</p></footer>
+</div></section>
+
+</main>
+
+<script>
+{
+const svg=document.getElementById('tl');
+const NS='http://www.w3.org/2000/svg';
+const items=[...document.querySelectorAll('li[data-y]')].map(e=>({y:+e.dataset.y,l:+e.dataset.l,s:e.dataset.s||'',k:e.hasAttribute('data-k')})).filter(d=>d.y>=1600&&d.y<=2026);
+const eras=[[1600,1700,'Medición'],[1700,1800,'Nuevas formas'],[1800,1850,'Gráfica moderna'],[1850,1900,'Edad de oro'],[1900,1950,'Edad oscura'],[1950,1975,'Renacimiento'],[1975,1990,'Chartjunk'],[1990,2010,'Software'],[2010,2023,'Web'],[2023,2027,'Agentes']];
+const lanes=['Estadística','Diseño y prensa','Cómputo'];
+const col=['var(--c0)','var(--c1)','var(--c2)'];
+// ponytail: escala por tramos fija; si se agregan siglos, ajustar los cortes aquí
+const cut=[[1600,0],[1850,.2],[1950,.42],[2010,.68],[2026,1]];
+function frac(y){for(let i=1;i<cut.length;i++){const[a,fa]=cut[i-1],[b,fb]=cut[i];if(y<=b)return fa+(y-a)/(b-a)*(fb-fa)}return 1}
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.appendChild(e);return e}
+function draw(){
+  const w=svg.clientWidth,h=svg.clientHeight;if(!w)return;
+  svg.replaceChildren();
+  const L=8,R=30,top=40,bot=34;
+  const X=y=>L+frac(y)*(w-L-R);
+  const nx=w-14,mid=top+(h-top-bot)/2;
+  const ly=i=>top+(i+.5)*(h-top-bot)/3;
+  const bend=2022;
+  const Y=(i,y)=>{if(y<=bend)return ly(i);const t=Math.min(1,(y-bend)/(2026-bend)),s=t*t*(3-2*t);return ly(i)+(mid-ly(i))*s};
+  const XX=y=>y<=2026?X(y):X(2026);
+  eras.forEach(([a,b,n],i)=>{
+    const x0=X(a),x1=X(Math.min(b,2026));
+    el('rect',{x:x0,y:top-28,width:x1-x0,height:h-top-bot+40,fill:'#ffffff',opacity:i%2?.035:.075});
+    if(n.length*6.6+8<x1-x0&&x0+n.length*7.4<nx-175)el('text',{x:x0+5,y:top-12,fill:'#b9c6e4'},n);
+  });
+  [1850,1950,2010].forEach(y=>el('line',{x1:X(y),x2:X(y),y1:top-28,y2:h-bot+12,stroke:'#ffffff','stroke-dasharray':'3 4',opacity:.5}));
+  [1600,1700,1850,1900,1950,1975,2010,2020].forEach(y=>{if(X(y)<w-R-10)el('text',{x:X(y)+(y==1600?0:-14),y:h-bot+28,fill:'#b9c6e4'},y)});
+  lanes.forEach((n,i)=>{
+    let d='';for(let y=1600;y<=2026;y+=y<2010?2:.25)d+=(y==1600?'M':'L')+XX(y).toFixed(1)+' '+Y(i,y).toFixed(1);
+    d+='L'+nx+' '+mid;
+    el('path',{d,fill:'none',stroke:col[i],'stroke-width':2,opacity:.55});
+    el('text',{x:L,y:ly(i)+20,fill:col[i]},n);
+  });
+  el('circle',{cx:nx,cy:mid,r:9,fill:'#ffffff'});
+  el('line',{x1:nx,x2:nx,y1:top-6,y2:mid-9,stroke:'#ffffff',opacity:.6});
+  el('text',{x:nx+6,y:top-12,fill:'#ffffff','text-anchor':'end'},'visualization engineer');
+  const used=lanes.map((n,i)=>[ -1e9, L+n.length*7.4+6 ]);
+  const sorted=[...items].sort((a,b)=>(b.k-a.k)||(a.y-b.y));
+  const boxes=lanes.map(()=>[[],[]]);
+  sorted.forEach(d=>{
+    const x=X(d.y),y=Y(d.l,d.y);
+    el('circle',{cx:x,cy:y,r:d.k?6:4,fill:col[d.l],stroke:'#0b1f4b','stroke-width':1.5});
+    if(!d.s||(d.y>bend&&!d.k))return;
+    const lab=d.s,wd=lab.length*7.4,lx=Math.max(L+wd/2,Math.min(x,w-4-wd/2));
+    for(const side of[0,1]){
+      const x0=lx-wd/2,x1=lx+wd/2;
+      if(side==1&&x0<used[d.l][1])continue;
+      if(boxes[d.l][side].some(([a,b])=>x0<b+6&&x1>a-6))continue;
+      boxes[d.l][side].push([x0,x1]);
+      el('text',{x:lx,y:side?y+22:y-12,fill:col[d.l],'text-anchor':'middle'},lab);
+      break;
+    }
+  });
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>

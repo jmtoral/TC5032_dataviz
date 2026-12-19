@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 1 · Historia y cómo mienten las gráficas · TC5032</title>
+<meta name="description" content="Sesión 1 de Visualización de datos (TC5032): de Playfair, Nightingale, Minard y Du Bois a las cinco formas en que mienten las gráficas según Alberto Cairo, con casos mexicanos reconstruidos con datos de INEGI, SESNSP, PEMEX y la ENCIG.">
+<link rel="stylesheet" href="../../tema/tc5032.css">
+<style>
+/* Propio de esta sesión */
+.voto { display: flex; gap: var(--e-3); flex-wrap: wrap; margin-top: var(--e-5); }
+.voto button { font: 600 var(--t-m) var(--f-texto); padding: 12px 22px; border-radius: 999px; border: 2px solid var(--regla); background: var(--fondo-alt); color: var(--tinta); cursor: pointer; }
+.voto button[aria-pressed=true] { border-color: var(--alerta); background: var(--alerta); color: #fff; }
+.agenda { list-style: none; padding: 0; margin: var(--e-5) 0 0; display: grid; gap: 2px; max-width: 640px; }
+.agenda li { display: grid; grid-template-columns: 7.5em 1fr; gap: var(--e-4); padding: 6px 0; border-top: 1px solid rgb(255 255 255 / .18); }
+.agenda time { font-variant-numeric: tabular-nums; color: var(--banda-acento); font-weight: 600; }
+.lamina { position: relative; margin: var(--e-5) 0 0; }
+.lamina img { display: block; width: 100%; height: auto; border-radius: var(--radio); box-shadow: 0 1px 0 var(--regla); }
+.pin { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; background: var(--coral-600); color: #fff; font: 700 14px var(--f-texto); cursor: pointer; box-shadow: 0 2px 6px rgb(0 0 0 / .35); }
+.pin[aria-expanded=true] { background: var(--tinta-900); }
+.notas-pin { margin-top: var(--e-3); min-height: 3.4em; font-size: var(--t-s); max-width: 70ch; }
+.cinco { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: var(--e-4); margin-top: var(--e-6); counter-reset: c; }
+.cinco a { counter-increment: c; display: block; padding: var(--e-4); border-top: 4px solid var(--alerta); background: var(--fondo-alt); text-decoration: none; color: var(--tinta); border-radius: 0 0 var(--radio) var(--radio); }
+.cinco a::before { content: counter(c); display: block; font: 800 var(--t-xl) var(--f-titulo); color: var(--alerta); }
+.cinco b { display: block; font: 700 var(--t-m)/1.25 var(--f-titulo); }
+.cinco span { font-size: var(--t-s); color: var(--tinta-suave); }
+.casos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--e-5); margin-top: var(--e-5); }
+.caso { border: 1px solid var(--regla); border-radius: var(--radio); padding: var(--e-4); background: var(--fondo-alt); }
+.caso h3 { font-size: var(--t-m); margin-bottom: 2px; }
+.caso p { margin: 4px 0; font-size: var(--t-s); }
+.caso details { margin-top: var(--e-2); font-size: var(--t-s); }
+.caso summary { cursor: pointer; font-weight: 600; color: var(--alerta); }
+.preguntas { counter-reset: q; list-style: none; padding: 0; margin: var(--e-5) 0 0; display: grid; gap: var(--e-3); max-width: 70ch; }
+.preguntas li { counter-increment: q; display: grid; grid-template-columns: 2.2em 1fr; gap: var(--e-3); font-size: var(--t-l); line-height: 1.35; }
+.preguntas li::before { content: counter(q); font: 800 var(--t-l) var(--f-titulo); color: var(--acento); }
+.preguntas small { display: block; font-size: var(--t-s); color: var(--tinta-suave); }
+.ref { font-size: var(--t-s); max-width: 80ch; }
+.ref li { margin: 6px 0; }
+.tip { position: fixed; pointer-events: none; background: var(--tinta); color: var(--fondo); font: 600 13px/1.35 var(--f-texto); padding: 6px 9px; border-radius: 4px; opacity: 0; transition: opacity .12s; z-index: 20; max-width: 260px; }
+</style>
+</head>
+<body>
+<div class="progreso" aria-hidden="true"></div>
+<nav class="indice" aria-label="Secciones de la sesión"></nav>
+<div class="tip" role="status" aria-live="polite"></div>
+
+<main>
+
+<section class="pantalla banda" id="inicio" data-titulo="Inicio"><div class="in">
+  <div class="etiqueta">TC5032 · Visualización de datos · Sesión 1</div>
+  <h1 class="titular">¿Por qué le creemos a una gráfica?</h1>
+  <p class="bajada">Cómo las gráficas ganaron autoridad en dos siglos y medio, y las cinco formas en que esa autoridad se usa para engañar: a veces a propósito, a veces sin querer.</p>
+  <ol class="agenda">
+    <li><time>18:30–18:45</time><span>Una gráfica de campaña: ¿te convence?</span></li>
+    <li><time>18:45–19:35</time><span>Historia corta: Playfair, Nightingale, Minard, Du Bois</span></li>
+    <li><time>19:35–19:45</time><span>Descanso</span></li>
+    <li><time>19:45–21:00</time><span>Las cinco mentiras de Alberto Cairo, y cómo defenderse</span></li>
+    <li><time>21:00–21:25</time><span>Detective: seis gráficas, seis trampas</span></li>
+    <li><time>21:25–21:30</time><span>Tarea</span></li>
+  </ol>
+  <p class="fuente" style="color:var(--banda-suave);margin-top:var(--e-5)">Avanza con las flechas ← → o con la barra espaciadora.</p>
+</div></section>
+
+<section class="pantalla" id="arranque" data-titulo="Arranque"><div class="in">
+  <div class="etiqueta">Para empezar · 7 de abril de 2024, primer debate presidencial</div>
+  <h2>«La satisfacción con el sistema de salud subió diez puntos»</h2>
+  <div class="dos">
+    <div class="prosa">
+      <p>En el primer debate de 2024, Claudia Sheinbaum mostró una gráfica con datos de la Encuesta Nacional de Calidad e Impacto Gubernamental (ENCIG) del INEGI: 57.9% de usuarios satisfechos con IMSS-Bienestar, contra alrededor de 47% con el Seguro Popular.</p>
+      <p>Los dos números existen en las tablas del INEGI. A la derecha está el argumento reconstruido con esos datos (no es la imagen original).</p>
+      <p><b>¿Te convence?</b> Vota con la mano o con una reacción en Zoom. Volvemos a votar al final.</p>
+      <div class="voto" role="group" aria-label="Tu voto">
+        <button type="button" aria-pressed="false" data-voto="si">Me convence</button>
+        <button type="button" aria-pressed="false" data-voto="no">No me convence</button>
+      </div>
+    </div>
+    <figure class="figura" id="g-arranque" aria-label="Barras: Seguro Popular 47.2% contra IMSS-Bienestar 57.9%"></figure>
+  </div>
+</div></section>
+
+<section class="pantalla banda" id="historia" data-titulo="Historia"><div class="in">
+  <div class="etiqueta">Primera parte · 18:45</div>
+  <h2 style="font-size:var(--t-xxl);max-width:16ch">Las gráficas son un invento reciente, y político</h2>
+  <p class="bajada">Durante siglos los números se escribieron en tablas. Las primeras gráficas estadísticas nacieron para convencer a gobiernos y parlamentos: de comercio, de salud pública, de guerra, de raza. Su autoridad viene de ahí, y por eso mismo pueden engañar.</p>
+</div></section>
+
+<section class="pantalla" id="playfair" data-titulo="Playfair"><div class="in">
+  <div class="etiqueta">1786 · 1821 · William Playfair, Inglaterra</div>
+  <h2>Playfair inventa la gráfica de líneas, la de barras y, en 1801, la de pastel</h2>
+  <div class="dos">
+    <div class="prosa">
+      <p>Playfair era ingeniero, especulador y propagandista. En su <i>Atlas comercial y político</i> (1786) dibujó por primera vez series de tiempo para defender una política: la balanza comercial de Inglaterra.</p>
+      <p>En 1821 quiso mostrar que el trigo nunca había sido tan barato para un trabajador. Dibujó el precio del trigo (barras) y el salario semanal (línea) con <b>dos escalas distintas</b> en la misma gráfica.</p>
+      <p><b>Mueve la escala del salario.</b> Con dos ejes, quien dibuja decide si los salarios «alcanzan» al trigo o se quedan atrás.</p>
+    </div>
+    <figure class="lamina"><img src="img/playfair_original.jpg" alt="Gráfica original de Playfair de 1786: exportaciones e importaciones de Inglaterra con Dinamarca y Noruega, 1700 a 1780, con el área entre las dos líneas sombreada como balanza a favor o en contra" loading="lazy"><figcaption class="fuente">Playfair (1786), exportaciones e importaciones con Dinamarca y Noruega. Dominio público, vía Wikimedia Commons.</figcaption></figure>
+  </div>
+  <figure class="figura" id="g-playfair"></figure>
+  <div class="controles">
+    <label for="r-playfair">Escala del salario: el tope del eje derecho vale</label>
+    <input type="range" id="r-playfair" min="10" max="120" value="40" step="1"> <output for="r-playfair" id="o-playfair">40 chelines</output>
+    <div class="conmutador" role="group" aria-label="Vista">
+      <button type="button" aria-pressed="true" data-vista="dos">Dos ejes</button>
+      <button type="button" aria-pressed="false" data-vista="razon">Semanas de salario por trigo</button>
+    </div>
+  </div>
+  <div class="defensa"><b>Lo que enseña</b>Dos ejes permiten fabricar cualquier relación entre dos series. La versión honesta divide una entre otra: cuántas semanas de trabajo costaba un <i>quarter</i> de trigo (unos 220 kg). Ahí sí se ve lo que Playfair afirmaba.</div>
+</div></section>
+
+<section class="pantalla" id="nightingale" data-titulo="Nightingale"><div class="in">
+  <div class="etiqueta">1858 · Florence Nightingale, guerra de Crimea</div>
+  <h2>Nightingale usó una gráfica para cambiar la política sanitaria del ejército</h2>
+  <div class="dos">
+    <div class="prosa">
+      <p>Al volver de Crimea, Nightingale y el estadístico William Farr mostraron a una comisión real que la mayoría de los soldados no morían por heridas, sino por enfermedades que se podían prevenir con higiene.</p>
+      <p>Su «diagrama de rosa» muestra la tasa de mortalidad mensual. Nightingale hizo bien la geometría: el <b>área</b> de cada cuña, no su radio, es proporcional a la tasa.</p>
+      <p><b>Cambia la vista.</b> Si el radio fuera proporcional a la tasa, la exageración sería enorme. Las barras dicen lo mismo con menos drama y más precisión.</p>
+    </div>
+    <figure class="lamina"><img src="img/nightingale_original.jpg" alt="Diagrama de rosa original de Florence Nightingale de 1858 sobre las causas de mortalidad del ejército británico en Oriente" loading="lazy"><figcaption class="fuente">Nightingale (1858). Dominio público, vía Wikimedia Commons.</figcaption></figure>
+  </div>
+  <div class="controles">
+    <div class="conmutador" role="group" aria-label="Vista">
+      <button type="button" aria-pressed="true" data-vista="area">Rosa (área honesta)</button>
+      <button type="button" aria-pressed="false" data-vista="radio">Rosa (radio: exagera)</button>
+      <button type="button" aria-pressed="false" data-vista="barras">Barras</button>
+    </div>
+  </div>
+  <figure class="figura" id="g-nightingale"></figure>
+  <div class="defensa"><b>Lo que enseña</b>Una gráfica bien hecha cambió una política pública. La misma forma, con un detalle geométrico mal resuelto, la habría convertido en propaganda.</div>
+</div></section>
+
+<section class="pantalla" id="minard" data-titulo="Minard"><div class="in">
+  <div class="etiqueta">1869 · Charles Joseph Minard, Francia</div>
+  <h2>Minard dibujó una guerra entera en una sola imagen</h2>
+  <p class="prosa">Ingeniero de caminos retirado, Minard publicó a los 88 años este mapa de la campaña de Napoleón en Rusia (1812). El ancho de la franja es el número de soldados; abajo, la temperatura del regreso. Toca los puntos.</p>
+  <figure class="lamina" id="l-minard">
+    <img src="img/minard.jpg" alt="Mapa de Minard de 1869: una franja beige que se adelgaza de Kowno a Moscú y una franja negra de regreso, con la gráfica de temperatura abajo" loading="lazy">
+    <button type="button" class="pin" style="left:6.5%;top:40%" data-nota="Junio de 1812: 422,000 soldados cruzan el río Niemen. Cada milímetro de ancho son 10,000 hombres.">1</button>
+    <button type="button" class="pin" style="left:93%;top:12%" data-nota="Septiembre: llegan a Moscú 100,000. Más de tres cuartas partes se perdieron antes de pelear la batalla decisiva.">2</button>
+    <button type="button" class="pin" style="left:38%;top:62%" data-nota="Noviembre: el cruce del río Berézina. La franja negra se parte en dos: de 50,000 quedan 28,000.">3</button>
+    <button type="button" class="pin" style="left:27.5%;top:92%" data-nota="La temperatura, en grados Réaumur, cae a −30 °R (unos −38 °C) el 6 de diciembre. Minard une el mapa con la línea de tiempo del frío.">4</button>
+    <button type="button" class="pin" style="left:7%;top:58%" data-nota="Regresan unos 10,000. Minard era pacifista: la gráfica es también un alegato contra la guerra.">5</button>
+  </figure>
+  <p class="notas-pin" id="n-minard" aria-live="polite"></p>
+  <p class="fuente">Minard (1869). Dominio público, vía Wikimedia Commons.</p>
+</div></section>
+
+<section class="pantalla" id="dubois" data-titulo="Du Bois"><div class="in">
+  <div class="etiqueta">1900 · W. E. B. Du Bois, Exposición Universal de París</div>
+  <h2>Du Bois respondió con datos a la ciencia racista de su época</h2>
+  <div class="dos">
+    <div class="prosa">
+      <p>Treinta y cinco años después de la abolición, el sociólogo W. E. B. Du Bois y estudiantes de la Universidad de Atlanta dibujaron a mano unas sesenta láminas para la «Exhibición de los negros estadounidenses» en París.</p>
+      <p>Frente a un público europeo convencido de la inferioridad racial, las láminas mostraban progreso: escuelas, propiedad, oficios, población. Colores planos y formas audaces, décadas antes del diseño moderno.</p>
+      <p><b>Libres y esclavizados (arriba):</b> de 1790 a 1860 solo entre 8% y 14% de la población negra era libre. En 1870, tras la abolición, la franja verde ocupa todo.</p>
+      <p><b>Religión (abajo):</b> la barra más larga no cabía en la lámina y Du Bois la dobló en lugar de cambiar la escala.</p>
+      <div class="defensa"><b>Lo que enseña</b>Una gráfica también es un argumento sobre quién cuenta y quién está contando. Du Bois usó la autoridad de la estadística a favor de quienes solían ser solo su objeto.</div>
+    </div>
+    <div>
+      <figure class="lamina"><img src="img/dubois_libres_esclavos.jpg" alt="Lámina de Du Bois: proporción de libres y esclavizados entre los afroestadounidenses, 1790 a 1870; un área negra enorme con una franja verde arriba" loading="lazy"></figure>
+      <figure class="lamina"><img src="img/dubois_religion.jpg" alt="Lámina de Du Bois: religión de los afroestadounidenses, barras horizontales; la más larga se dobla sobre sí misma" loading="lazy"></figure>
+      <p class="fuente">Du Bois y Universidad de Atlanta (1900). Biblioteca del Congreso de EE. UU., dominio público, vía Wikimedia Commons.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="pantalla banda" id="leccion" data-titulo="Lección"><div class="in">
+  <div class="etiqueta">Lo que deja la historia</div>
+  <h2 style="font-size:var(--t-xxl);max-width:18ch">Las gráficas ganaron autoridad porque sirvieron para gobernar</h2>
+  <p class="bajada">Playfair para defender una política comercial, Nightingale para reformar el ejército, Minard contra la guerra, Du Bois contra el racismo. Esa misma autoridad es la que se aprovecha al mentir.</p>
+  <p class="bajada" style="margin-top:var(--e-6)"><b style="color:var(--banda-acento)">Descanso · 10 minutos</b></p>
+</div></section>
+
+<section class="pantalla" id="cairo" data-titulo="Cairo"><div class="in">
+  <div class="etiqueta">Segunda parte · 19:45 · Alberto Cairo, <i>How Charts Lie</i> (2019)</div>
+  <h2>Cinco formas en que mienten las gráficas</h2>
+  <p class="prosa">Cairo no dice que las gráficas mientan solas. Mentimos quienes las hacemos, por descuido o a propósito, y también quienes las leemos: tendemos a creer la gráfica que confirma lo que ya pensábamos. Su propuesta es leerlas con método.</p>
+  <nav class="cinco" aria-label="Las cinco mentiras">
+    <a href="#m1"><b>Mal diseño</b><span>La forma distorsiona los datos.</span></a>
+    <a href="#m2"><b>Datos dudosos</b><span>El número no mide lo que dice.</span></a>
+    <a href="#m3"><b>Datos insuficientes</b><span>Falta la comparación o el denominador.</span></a>
+    <a href="#m4"><b>Incertidumbre oculta</b><span>Se presenta una estimación como certeza.</span></a>
+    <a href="#m5"><b>Patrones engañosos</b><span>Vemos lo que no está en los datos.</span></a>
+  </nav>
+</div></section>
+
+<section class="pantalla" id="m1" data-titulo="1 · Diseño"><div class="in">
+  <div class="etiqueta">Mentira 1 · Gráficas mal diseñadas</div>
+  <h2>¿La producción de PEMEX se desploma o se recupera?</h2>
+  <p class="prosa">Los mismos 36 años de datos oficiales. Mueve dónde empieza el eje vertical y qué periodo se muestra.</p>
+  <figure class="figura" id="g-pemex"></figure>
+  <div class="controles">
+    <label for="r-pemex-y">El eje empieza en</label>
+    <input type="range" id="r-pemex-y" min="0" max="1600" value="0" step="50"> <output id="o-pemex-y">0</output>
+    <label for="r-pemex-t">Desde el año</label>
+    <input type="range" id="r-pemex-t" min="1990" max="2020" value="1990" step="1"> <output id="o-pemex-t">1990</output>
+  </div>
+  <div class="mentira"><b>La trampa</b>Recortar el eje convierte una variación de 10% en un cambio que llena la pantalla. Escoger el año de inicio decide el relato: desde 2019 parece estabilidad; desde 2004, colapso.</div>
+  <div class="defensa"><b>Pregúntate</b>¿Dónde empieza el eje y por qué? ¿Qué pasaba antes del primer año que me muestran?</div>
+  <details class="codigo" data-caso="pemex"><summary>Código de la versión honesta (R y Python)</summary></details>
+</div></section>
+
+<section class="pantalla" id="m2" data-titulo="2 · Datos dudosos"><div class="in">
+  <div class="etiqueta">Mentira 2 · Gráficas con datos dudosos</div>
+  <h2>¿Cuántos homicidios hubo en México en 2025?</h2>
+  <p class="prosa">Hay al menos tres respuestas oficiales. El INEGI cuenta certificados de defunción (por año en que ocurrió o en que se registró); el SESNSP cuenta víctimas en las carpetas de investigación que abren las fiscalías.</p>
+  <div class="controles">
+    <div class="conmutador" role="group" aria-label="Fuente">
+      <button type="button" aria-pressed="true" data-fuente="sesnsp">Solo SESNSP</button>
+      <button type="button" aria-pressed="false" data-fuente="inegi">Solo INEGI</button>
+      <button type="button" aria-pressed="false" data-fuente="ambas">Ambas</button>
+    </div>
+  </div>
+  <figure class="figura" id="g-fuentes"></figure>
+  <div class="mentira"><b>La trampa</b>Escoger la fuente que da la cifra conveniente sin decir que existe otra. En 2025 el SESNSP baja 21% y el INEGI 14%; además, las cifras del INEGI de los años recientes todavía subirán con los registros tardíos.</div>
+  <div class="defensa"><b>Pregúntate</b>¿Quién contó, cómo y para qué? ¿Hay otra fuente que mida lo mismo? ¿La cifra es definitiva o preliminar?</div>
+  <details class="codigo" data-caso="fuentes"><summary>Código de la versión honesta (R y Python)</summary></details>
+</div></section>
+
+<section class="pantalla" id="m3" data-titulo="3 · Datos insuficientes"><div class="in">
+  <div class="etiqueta">Mentira 3 · Gráficas con datos insuficientes</div>
+  <h2>¿Qué sexenio fue el más violento?</h2>
+  <p class="prosa">Cambia la medida. Cada una es correcta y cada una cuenta otra historia.</p>
+  <div class="controles">
+    <div class="conmutador" role="group" aria-label="Medida">
+      <button type="button" aria-pressed="true" data-medida="total">Total acumulado</button>
+      <button type="button" aria-pressed="false" data-medida="promedio">Promedio por año</button>
+      <button type="button" aria-pressed="false" data-medida="tasa">Tasa por 100 mil</button>
+    </div>
+    <label><input type="checkbox" id="c-incompletos" checked> Incluir sexenios incompletos</label>
+  </div>
+  <figure class="figura" id="g-sexenios"></figure>
+  <div class="mentira"><b>La trampa</b>Comparar totales de periodos de distinta duración, o de un país con 85 millones de habitantes contra uno con 133 millones. El sexenio en curso parece el más pacífico solo porque lleva un año.</div>
+  <div class="defensa"><b>Pregúntate</b>¿Comparado con qué? ¿Los periodos duran lo mismo? ¿Por qué ese denominador y no otro?</div>
+  <details class="codigo" data-caso="sexenios"><summary>Código de la versión honesta (R y Python)</summary></details>
+</div></section>
+
+<section class="pantalla" id="m4" data-titulo="4 · Incertidumbre"><div class="in">
+  <div class="etiqueta">Mentira 4 · Gráficas que ocultan la incertidumbre · regreso al arranque</div>
+  <h2>El 57.9% de IMSS-Bienestar, con todo lo que no se mostró</h2>
+  <p class="prosa">La ENCIG es una encuesta: cada porcentaje es una estimación con margen de error. Agrega capas.</p>
+  <div class="controles">
+    <div class="conmutador" role="group" aria-label="Capas">
+      <button type="button" aria-pressed="true" data-capa="0">Solo el punto</button>
+      <button type="button" aria-pressed="false" data-capa="1">+ intervalo de confianza</button>
+      <button type="button" aria-pressed="false" data-capa="2">+ cuántos usuarios representa</button>
+    </div>
+  </div>
+  <figure class="figura" id="g-encig"></figure>
+  <div class="mentira"><b>La trampa</b>El 57.9% de 2023 corresponde al antiguo IMSS-Prospera, un programa rural, estimado con la ENCIG, que solo cubre ciudades de 100 mil habitantes o más: representa a unos 503 mil usuarios y su intervalo va de 51.5% a 64.3%. Se comparó con otro año, otra institución y otra población. Verificado MX calificó la afirmación como engañosa.</div>
+  <div class="defensa"><b>Pregúntate</b>¿Qué tan seguro es ese número? ¿Cuántos casos hay detrás? ¿Se comparan cosas que se midieron igual?</div>
+  <details class="codigo" data-caso="encig"><summary>Código de la versión honesta (R y Python)</summary></details>
+</div></section>
+
+<section class="pantalla" id="m5" data-titulo="5 · Patrones"><div class="in">
+  <div class="etiqueta">Mentira 5 · Gráficas que sugieren patrones engañosos</div>
+  <h2>¿Dónde está la violencia: dónde hay más homicidios o dónde hay más gente?</h2>
+  <p class="prosa">Homicidios de 2025 por entidad. Cambia entre el conteo y la tasa.</p>
+  <div class="controles">
+    <div class="conmutador" role="group" aria-label="Medida del mapa">
+      <button type="button" aria-pressed="true" data-mapa="conteo">Homicidios (conteo)</button>
+      <button type="button" aria-pressed="false" data-mapa="tasa">Por cada 100 mil habitantes</button>
+    </div>
+  </div>
+  <figure class="figura" id="g-mapa"></figure>
+  <div class="mentira"><b>La trampa</b>Un mapa de conteos casi siempre es un mapa de población. Además, el área engaña: un estado grande y poco poblado domina la vista aunque su tasa sea baja.</div>
+  <div class="defensa"><b>Pregúntate</b>¿Lo que veo es el fenómeno o la población? ¿Qué patrón buscaba quien hizo la gráfica?</div>
+  <details class="codigo" data-caso="mapa"><summary>Código de la versión honesta (R y Python)</summary></details>
+</div></section>
+
+<section class="pantalla" id="defensa" data-titulo="Defensa"><div class="in">
+  <div class="etiqueta">Cómo protegerse</div>
+  <h2>Cinco preguntas antes de creerle a una gráfica</h2>
+  <ol class="preguntas">
+    <li><span>¿Dónde empiezan los ejes y qué periodo se escogió?<small>Mal diseño</small></span></li>
+    <li><span>¿Quién contó, cómo y para qué?<small>Datos dudosos</small></span></li>
+    <li><span>¿Comparado con qué, y por qué ese denominador?<small>Datos insuficientes</small></span></li>
+    <li><span>¿Qué tan seguro es el número y cuántos casos hay detrás?<small>Incertidumbre</small></span></li>
+    <li><span>¿El patrón está en los datos o en mi cabeza?<small>Patrones engañosos</small></span></li>
+  </ol>
+  <p class="prosa" style="margin-top:var(--e-5)">Y una sexta, la más difícil, según Cairo: <b>¿me convence porque es cierta o porque dice lo que yo quería oír?</b></p>
+</div></section>
+
+<section class="pantalla" id="detective" data-titulo="Detective"><div class="in">
+  <div class="etiqueta">Ejercicio · 21:00</div>
+  <h2>Detective: seis gráficas, seis trampas</h2>
+  <p class="prosa">En equipos (en el aula) o en salas (en Zoom): para cada gráfica, ¿qué mentira comete, qué pregunta la detecta y cómo la corregirías? Todas están reconstruidas con los datos de esta sesión. Abre la respuesta solo al final.</p>
+  <div class="casos" id="casos"></div>
+</div></section>
+
+<section class="pantalla" id="cierre" data-titulo="Cierre"><div class="in">
+  <div class="etiqueta">21:25 · Volvemos al principio</div>
+  <h2>Después de todo esto, ¿te convence la gráfica del debate?</h2>
+  <div class="voto" role="group" aria-label="Tu segundo voto">
+    <button type="button" aria-pressed="false" data-voto="si">Me convence</button>
+    <button type="button" aria-pressed="false" data-voto="no">No me convence</button>
+  </div>
+  <p class="notas-pin" id="n-voto" aria-live="polite"></p>
+  <div class="dos">
+    <div class="prosa">
+      <h3>Tarea para la sesión 2</h3>
+      <p>Encuentra una <b>gráfica horrible</b> de política pública mexicana: de un gobierno, un partido, un medio o una ONG.</p>
+      <ol>
+        <li>Diagnóstico: ¿cuál o cuáles de las cinco mentiras comete? Usa las preguntas de defensa.</li>
+        <li>Consigue los datos de la fuente original.</li>
+        <li>Rediséñala en R (ggplot2) o en Python (plotnine) con el tema del curso.</li>
+        <li>Entrega: la original, tu diagnóstico en media cuartilla, tu versión y el código.</li>
+      </ol>
+      <p class="fuente">En la sesión 8 compararás tu diagnóstico con el de una IA.</p>
+    </div>
+    <div class="prosa">
+      <h3>Para leer</h3>
+      <ul>
+        <li>Cairo, A. (2019). <i>How Charts Lie</i>. Introducción y capítulo 1. En español: <i>Cómo mienten los gráficos</i> (Paidós, 2020).</li>
+        <li><a href="../../recursos/genealogia/">Genealogía de la visualización</a>, para la historia completa.</li>
+        <li>Huff, D. (1954). <i>How to Lie with Statistics</i>, si te quedaste con ganas.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="pantalla" id="fuentes" data-titulo="Fuentes" style="min-height:auto"><div class="in">
+  <div class="etiqueta">Datos y fuentes</div>
+  <h2>De dónde sale cada número</h2>
+  <ul class="ref">
+    <li><b>PEMEX.</b> Base de Datos Institucional, cuadro AEPSPEP6: producción de crudo y condensados, 1990–2025 (desde 2018 incluye socios).</li>
+    <li><b>INEGI.</b> Estadísticas de defunciones registradas: defunciones por homicidio por año de ocurrencia y de registro, 1990–2025, y por entidad de ocurrencia, 2025. Las de ocurrencia de 1990–1993 están subestimadas y las de los últimos años aumentarán con registros tardíos.</li>
+    <li><b>SESNSP.</b> Víctimas de homicidio doloso (metodología 2015), corte de octubre de 2026.</li>
+    <li><b>CONAPO.</b> Proyecciones de población a mitad de año, conciliación 2023.</li>
+    <li><b>INEGI, ENCIG</b> 2017–2025: satisfacción con servicios de salud, con intervalos de confianza al 90%. Cobertura urbana (localidades de 100 mil habitantes o más).</li>
+    <li><b>INEGI, Marco Geoestadístico</b> (diciembre de 2025), simplificado.</li>
+    <li><b>Verificado MX</b>, verificación del primer debate presidencial de 2024: <a href="https://verificado.com.mx/claudia-sheinbaum-debate-presidencial/">verificado.com.mx</a>.</li>
+    <li><b>Historia.</b> Nightingale y Playfair (precio del trigo y salarios, 1821): paquete HistData de R. Imágenes de Playfair, Nightingale, Minard y Du Bois: dominio público, vía Wikimedia Commons y la Biblioteca del Congreso de EE. UU.</li>
+    <li>Los archivos, el código y el detalle de cada fuente están en la carpeta <code>datos/</code> de esta sesión (<code>FUENTES_*.md</code>).</li>
+  </ul>
+  <p class="fuente" style="margin-top:var(--e-6)">TC5032 Visualización de datos · Material preparado con ayuda de agentes de IA y revisado por el profesor.</p>
+</div></section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="datos.js"></script>
+<script src="sesion01.js"></script>
+</body>
+</html>

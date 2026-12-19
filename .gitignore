@@ -1,0 +1,9 @@
+# Material con derechos de terceros o privado: se queda solo en la computadora del profesor
+bibliografia/libros/
+bibliografia/articulos/
+presentaciones_previas/
+imagenes/
+plan_curso.md
+.claude/
+__pycache__/
+*.Rhistory

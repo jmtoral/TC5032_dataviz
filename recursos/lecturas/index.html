@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecturas de visualización de datos</title>
+<meta name="claude:search" content="Lecturas para una optativa de maestría de visualización de datos, en español. Abre con una ruta de diez lecturas ordenadas por importancia (Cairo, Tufte, Munzner, Friendly y Wainer, Cleveland y McGill, Bateman, Wickham, Lee, Gebru, VisEval) y sigue con la bibliografía completa del curso: clásicos, percepción, guías prácticas, libros con código, artículos sobre chartjunk, narrativa, color, confianza en los datos y agentes, periodismo de datos, diseñadoras y comunidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#121a2e,#e7ebf4);--mut:light-dark(#56607a,#a9b4cc);--rule:light-dark(#dce2ee,#22304d);--g:#0b1f4b;--gold:#f2c14e;--coral:#ff6f59;--a:light-dark(#1d4ed8,#9db8ff);--d0:light-dark(#9a6b00,#f2c14e);--d1:light-dark(#c63a24,#ff8a77)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--a)}
+a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:980px;margin:0 auto}
+header{background:var(--g);color:#fff}
+header h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+header p{max-width:66ch;color:#dbe3f4;margin:16px 0 0}
+header a{color:var(--gold)}
+section{border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:6px}
+section h3{font-size:20px;margin:30px 0 4px}
+.era{color:var(--mut);font-weight:600;font-size:15px}
+.lede{max-width:68ch;margin:12px 0 18px}
+ol.route{list-style:none;margin:0;padding:0;counter-reset:r}
+ol.route li{counter-increment:r;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:2px 14px;padding:16px 0;border-top:1px solid var(--rule)}
+ol.route li::before{content:counter(r);font:700 26px/1 "Inter Tight",Inter,sans-serif;color:var(--d0);grid-row:span 2}
+ol.route li.bonus::before{content:"+";color:var(--d1)}
+ol.route .ref{font-weight:600}
+ol.route p{margin:0;max-width:70ch;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;background:light-dark(#eef2fb,#141d33);color:var(--a);margin-left:6px;vertical-align:1px}
+ul.bib{list-style:none;padding:0;margin:0;max-width:86ch;font-size:15.5px}
+ul.bib li{padding:8px 0;border-top:1px solid var(--rule)}
+ul.bib li .why{color:var(--mut)}
+ul.bib ul{list-style:none;padding-left:1.2em;margin:4px 0 0}
+ul.bib ul li{border:0;padding:2px 0}
+.note{max-width:70ch;margin:20px 0 0;padding:14px 18px;background:light-dark(#eef2fb,#141d33);border-radius:6px;font-size:15px}
+.note b{color:var(--a)}
+nav.scroll{display:flex;flex-wrap:wrap;gap:4px 18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px}
+nav a{text-decoration:none;font-weight:600;padding:8px 0}
+footer{color:var(--mut);font-size:14px;margin-top:24px}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Qué leer para entender la visualización de datos</h1>
+<p>Primero, una ruta de diez lecturas ordenadas por importancia para los tres ejes del curso: mentir con datos, el diseño a la Tufte y la ingeniería de visualización. Después, la bibliografía completa del curso. Si solo hay tiempo para tres, son las tres primeras.</p>
+</div></header>
+
+<nav class="scroll" aria-label="Secciones">
+<a href="#ruta">Ruta de lectura</a><a href="#libros">Libros</a><a href="#articulos">Artículos</a><a href="#confianza">Confianza y agentes</a><a href="#periodismo">Periodismo de datos</a><a href="#comunidad">Diseñadoras y comunidad</a>
+</nav>
+
+<section id="ruta" class="band"><div class="in">
+<div class="era">Por dónde empezar</div>
+<h2>Ruta de lectura</h2>
+<p class="lede">Cuatro libros y seis artículos. Los libros dan el marco; los artículos dan la evidencia y el peso académico.</p>
+<ol class="route">
+<li><span class="ref">Cairo, A. (2019). <i>How Charts Lie</i>. W. W. Norton. En español: <i>Cómo mienten los gráficos</i> (Paidós, 2020).</span><p>La entrada más rápida y la que cubre de lleno el tema de mentir con datos. Se lee en un fin de semana.</p></li>
+<li><span class="ref">Tufte, E. R. (2001). <i>The Visual Display of Quantitative Information</i> (2.ª ed.). Graphics Press.</span><p>El canon: <i>lie factor</i>, <i>data-ink</i>, <i>chartjunk</i>, <i>small multiples</i> y buena parte de los ejemplos históricos. Se cita en todas las sesiones de diseño.</p></li>
+<li><span class="ref">Munzner, T. (2014). <i>Visualization Analysis and Design</i>. CRC Press / A K Peters. Capítulos 1 a 5.</span><p>La columna de la ingeniería: qué datos, para qué tarea y con qué marcas y canales. Es lo que separa una clase de maestría de un taller de herramientas.</p></li>
+<li><span class="ref">Friendly, M., &amp; Wainer, H. (2021). <i>A History of Data Visualization and Graphic Communication</i>. Harvard University Press.</span><p>La genealogía contada por quienes definieron las épocas, incluida la edad oscura de 1900 a 1950.</p></li>
+<li><span class="ref">Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception. <i>Journal of the American Statistical Association, 79</i>(387), 531–554.</span><p>Los experimentos que ordenan qué codificación se lee mejor: posición, longitud, ángulo, área. La base científica de casi todo lo demás.</p></li>
+<li><span class="ref">Bateman, S., et al. (2010). Useful junk? <i>Proceedings of CHI 2010</i>, 2573–2582. <a href="https://sites.stat.columbia.edu/gelman/communication/Bateman2010.pdf">PDF</a></span><p>El contrapeso a Tufte: el adorno ayudó a recordar la gráfica. Con este se arma el debate.</p></li>
+<li><span class="ref">Wickham, H. (2010). A layered grammar of graphics. <i>Journal of Computational and Graphical Statistics, 19</i>(1), 3–28.</span><p>El puente entre la teoría y el código: por qué una gráfica es un programa.</p></li>
+<li><span class="ref">Lee, C., Yang, T., Inchoco, G., Jones, G. M., &amp; Satyanarayan, A. (2021). Viral visualizations. <i>Proceedings of CHI 2021</i>.</span><p>Una gráfica correcta no garantiza confianza. La puerta a la era actual.</p></li>
+<li><span class="ref">Gebru, T., et al. (2021). Datasheets for datasets. <i>Communications of the ACM, 64</i>(12), 86–92.</span><p>De aquí sale la ficha de datos que cada estudiante hace para su dataset.</p></li>
+<li><span class="ref">Chen, N., et al. (2025). VisEval. <i>IEEE Transactions on Visualization and Computer Graphics, 31</i>(1). IEEE VIS 2024.</span><p>Cómo se evalúa si una gráfica hecha por IA sirve. Base de la actividad de auditar a la IA.</p></li>
+<li class="bonus"><span class="ref">Huff, D. (1954). <i>How to Lie with Statistics</i>. W. W. Norton.</span><p>Corto, y el abuelo del tema.</p></li>
+</ol>
+</div></section>
+
+<section id="libros" class="band"><div class="in">
+<div class="era">Bibliografía</div>
+<h2>Libros</h2>
+
+<h3>Clásicos y fundamentos</h3>
+<ul class="bib">
+<li>Bertin, J. (1983). <i>Semiology of Graphics: Diagrams, Networks, Maps</i> (W. J. Berg, Trad.). University of Wisconsin Press. (Obra original publicada en 1967.) <span class="why">Las variables visuales: el origen de todo.</span></li>
+<li>Tufte, E. R. (2001). <i>The Visual Display of Quantitative Information</i> (2.ª ed.). Graphics Press. <span class="why"><i>Data-ink ratio</i>, <i>chartjunk</i> y <i>small multiples</i>.</span></li>
+<li>Tufte, E. R. (1990). <i>Envisioning Information</i>. Graphics Press.</li>
+<li>Tufte, E. R. (1997). <i>Visual Explanations: Images and Quantities, Evidence and Narrative</i>. Graphics Press.</li>
+<li>Wilkinson, L. (2005). <i>The Grammar of Graphics</i> (2.ª ed.). Springer. <span class="why">Base teórica de ggplot2, Vega-Lite y compañía.</span></li>
+<li>Huff, D. (1954). <i>How to Lie with Statistics</i>. W. W. Norton &amp; Company. <span class="why">El antecesor espiritual de <i>How Charts Lie</i>.</span></li>
+<li>Friendly, M., &amp; Wainer, H. (2021). <i>A History of Data Visualization and Graphic Communication</i>. Harvard University Press. <span class="tag">agregado</span> <span class="why">La historia completa, de los registros antiguos a hoy.</span></li>
+</ul>
+
+<h3>Teoría, percepción y diseño</h3>
+<ul class="bib">
+<li>Munzner, T. (2014). <i>Visualization Analysis and Design</i>. CRC Press / A K Peters. <span class="why">El marco <i>what–why–how</i>; libro de texto de referencia.</span></li>
+<li>Ware, C. (2021). <i>Information Visualization: Perception for Design</i> (4.ª ed.). Morgan Kaufmann.</li>
+<li>Cairo, A. (2012). <i>The Functional Art: An Introduction to Information Graphics and Visualization</i>. New Riders.</li>
+<li>Cairo, A. (2016). <i>The Truthful Art: Data, Charts, and Maps for Communication</i>. New Riders.</li>
+<li>Cairo, A. (2019). <i>How Charts Lie: Getting Smarter about Visual Information</i>. W. W. Norton &amp; Company. En español: <i>Cómo mienten los gráficos</i> (Paidós, 2020).</li>
+<li>Meirelles, I. (2013). <i>Design for Information: An Introduction to the Histories, Theories, and Best Practices Behind Effective Information Visualizations</i>. Rockport Publishers.</li>
+<li>D'Ignazio, C., &amp; Klein, L. F. (2020). <i>Data Feminism</i>. MIT Press. <a href="https://data-feminism.mitpress.mit.edu/">data-feminism.mitpress.mit.edu</a> <span class="why">Poder, ética y quién cuenta en los datos.</span></li>
+</ul>
+
+<h3>Guías prácticas y comunicación</h3>
+<ul class="bib">
+<li>Wong, D. M. (2010). <i>The Wall Street Journal Guide to Information Graphics: The Dos and Don'ts of Presenting Data, Facts, and Figures</i>. W. W. Norton &amp; Company.</li>
+<li>Berinato, S. (2016). <i>Good Charts: The HBR Guide to Making Smarter, More Persuasive Data Visualizations</i>. Harvard Business Review Press.</li>
+<li>Berinato, S. (2019). <i>Good Charts Workbook: Tips, Tools, and Exercises for Making Better Data Visualizations</i>. Harvard Business Review Press.</li>
+<li>Knaflic, C. N. (2015). <i>Storytelling with Data: A Data Visualization Guide for Business Professionals</i>. Wiley.</li>
+<li>Few, S. (2012). <i>Show Me the Numbers: Designing Tables and Graphs to Enlighten</i> (2.ª ed.). Analytics Press.</li>
+<li>Schwabish, J. (2021). <i>Better Data Visualizations: A Guide for Scholars, Researchers, and Wonks</i>. Columbia University Press.</li>
+<li>Kirk, A. (2019). <i>Data Visualisation: A Handbook for Data Driven Design</i> (2.ª ed.). SAGE.</li>
+</ul>
+
+<h3>Con código (gratuitos en línea)</h3>
+<ul class="bib">
+<li>Wilke, C. O. (2019). <i>Fundamentals of Data Visualization</i>. O'Reilly. <a href="https://clauswilke.com/dataviz/">clauswilke.com/dataviz</a></li>
+<li>Healy, K. (2018). <i>Data Visualization: A Practical Introduction</i>. Princeton University Press. <a href="https://socviz.co/">socviz.co</a></li>
+</ul>
+
+<h3>Inspiración</h3>
+<ul class="bib">
+<li>Lupi, G., &amp; Posavec, S. (2016). <i>Dear Data</i>. Princeton Architectural Press. <span class="why">Un año de postales dibujadas a mano con datos personales.</span></li>
+</ul>
+</div></section>
+
+<section id="articulos" class="band"><div class="in">
+<div class="era">Bibliografía</div>
+<h2>Artículos académicos</h2>
+
+<h3>Percepción gráfica</h3>
+<ul class="bib">
+<li>Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. <i>Journal of the American Statistical Association, 79</i>(387), 531–554. <span class="why">El ranking de canales visuales (posición &gt; longitud &gt; ángulo &gt; área…).</span></li>
+<li>Heer, J., &amp; Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design. <i>Proceedings of CHI 2010</i>, 203–212. <span class="why">Replica a Cleveland y McGill con crowdsourcing.</span></li>
+<li>Franconeri, S. L., Padilla, L. M., Shah, P., Zacks, J. M., &amp; Hullman, J. (2021). The science of visual data communication: What works. <i>Psychological Science in the Public Interest, 22</i>(3), 110–161. <span class="why">Revisión moderna y muy completa.</span></li>
+</ul>
+
+<h3>El debate del <i>chartjunk</i> y la memorabilidad</h3>
+<ul class="bib">
+<li>Bateman, S., Mandryk, R. L., Gutwin, C., Genest, A., McDine, D., &amp; Brooks, C. (2010). Useful junk? The effects of visual embellishment on comprehension and memorability of charts. <i>Proceedings of CHI 2010</i>, 2573–2582. <a href="https://sites.stat.columbia.edu/gelman/communication/Bateman2010.pdf">PDF</a></li>
+<li>Borkin, M. A., Vo, A. A., Bylinskii, Z., Isola, P., Sunkavalli, S., Oliva, A., &amp; Pfister, H. (2013). What makes a visualization memorable? <i>IEEE Transactions on Visualization and Computer Graphics, 19</i>(12), 2306–2315.</li>
+<li>Borkin, M. A., Bylinskii, Z., Kim, N. W., Bainbridge, C. M., Yeh, C. S., Borkin, D., Pfister, H., &amp; Oliva, A. (2016). Beyond memorability: Visualization recognition and recall. <i>IEEE Transactions on Visualization and Computer Graphics, 22</i>(1), 519–528.</li>
+<li>Haroz, S., Kosara, R., &amp; Franconeri, S. L. (2015). ISOTYPE visualization: Working memory, performance, and engagement with pictographs. <i>Proceedings of CHI 2015</i>, 1191–1200.</li>
+<li>Gelman, A., &amp; Unwin, A. (2013). Infovis and statistical graphics: Different goals, different looks. <i>Journal of Computational and Graphical Statistics, 22</i>(1), 2–28.</li>
+</ul>
+
+<h3>Narrativa y retórica visual</h3>
+<ul class="bib">
+<li>Segel, E., &amp; Heer, J. (2010). Narrative visualization: Telling stories with data. <i>IEEE Transactions on Visualization and Computer Graphics, 16</i>(6), 1139–1148.</li>
+<li>Hullman, J., &amp; Diakopoulos, N. (2011). Visualization rhetoric: Framing effects in narrative visualization. <i>IEEE Transactions on Visualization and Computer Graphics, 17</i>(12), 2231–2240.</li>
+<li>Kosara, R., &amp; Mackinlay, J. (2013). Storytelling: The next step for visualization. <i>Computer, 46</i>(5), 44–50.</li>
+</ul>
+
+<h3>Teoría y diseño de visualizaciones</h3>
+<ul class="bib">
+<li>Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. <i>Proceedings of the IEEE Symposium on Visual Languages</i>, 336–343. <span class="why"><i>"Overview first, zoom and filter, then details-on-demand."</i></span></li>
+<li>Mackinlay, J. (1986). Automating the design of graphical presentations of relational information. <i>ACM Transactions on Graphics, 5</i>(2), 110–141.</li>
+<li>Munzner, T. (2009). A nested model for visualization design and validation. <i>IEEE Transactions on Visualization and Computer Graphics, 15</i>(6), 921–928.</li>
+<li>Wickham, H. (2010). A layered grammar of graphics. <i>Journal of Computational and Graphical Statistics, 19</i>(1), 3–28. <span class="why">La teoría detrás de ggplot2.</span></li>
+<li>Bostock, M., Ogievetsky, V., &amp; Heer, J. (2011). D³: Data-driven documents. <i>IEEE Transactions on Visualization and Computer Graphics, 17</i>(12), 2301–2309.</li>
+</ul>
+
+<h3>Por qué hay que graficar (y no solo resumir)</h3>
+<ul class="bib">
+<li>Anscombe, F. J. (1973). Graphs in statistical analysis. <i>The American Statistician, 27</i>(1), 17–21. <span class="why">El cuarteto de Anscombe.</span></li>
+<li>Matejka, J., &amp; Fitzmaurice, G. (2017). Same stats, different graphs: Generating datasets with varied appearance and identical statistics through simulated annealing. <i>Proceedings of CHI 2017</i>, 1290–1294. <span class="why">El <i>Datasaurus Dozen</i>.</span></li>
+</ul>
+
+<h3>Color</h3>
+<ul class="bib">
+<li>Rogowitz, B. E., &amp; Treinish, L. A. (1998). Data visualization: The end of the rainbow. <i>IEEE Spectrum, 35</i>(12), 52–59.</li>
+<li>Borland, D., &amp; Taylor, R. M., II. (2007). Rainbow color map (still) considered harmful. <i>IEEE Computer Graphics and Applications, 27</i>(2), 14–17.</li>
+</ul>
+</div></section>
+
+<section id="confianza" class="band"><div class="in">
+<div class="era">Bibliografía · agregado</div>
+<h2>Confianza en los datos y agentes</h2>
+<p class="lede">Esta sección no estaba en la lista original. Sostiene la última época de la genealogía: el problema ya no es dibujar, es confiar.</p>
+<ul class="bib">
+<li>Wilkinson, M. D., et al. (2016). The FAIR guiding principles for scientific data management and stewardship. <i>Scientific Data, 3</i>, 160018. <span class="why">Datos localizables, accesibles, interoperables y reutilizables.</span></li>
+<li>Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., &amp; Crawford, K. (2021). Datasheets for datasets. <i>Communications of the ACM, 64</i>(12), 86–92. <a href="https://arxiv.org/abs/1803.09010">arXiv:1803.09010</a> <span class="why">La ficha de origen, propósito y limitaciones de un dataset.</span></li>
+<li>Lee, C., Yang, T., Inchoco, G., Jones, G. M., &amp; Satyanarayan, A. (2021). Viral visualizations: How coronavirus skeptics use orthodox data practices to promote unorthodox science online. <i>Proceedings of CHI 2021</i>. <span class="why">Datos oficiales y gráficas correctas usados para concluir lo contrario.</span></li>
+<li>Chen, N., et al. (2025). VisEval: A benchmark for data visualization in the era of large language models. <i>IEEE Transactions on Visualization and Computer Graphics, 31</i>(1). <a href="https://arxiv.org/abs/2407.00981">arXiv:2407.00981</a> <span class="why">Mejor artículo de IEEE VIS 2024.</span></li>
+<li>Dibia, V. (2023). LIDA: A tool for automatic generation of grammar-agnostic visualizations and infographics using large language models. <i>Proceedings of ACL 2023 (System Demonstrations)</i>. <a href="https://aclanthology.org/2023.acl-demo.11">aclanthology.org</a> <span class="why">Antecedente de investigación de los agentes que grafican.</span></li>
+</ul>
+</div></section>
+
+<section id="periodismo" class="band"><div class="in">
+<div class="era">Para ver</div>
+<h2>Periodismo de datos</h2>
+<ul class="bib">
+<li>The Pudding — <a href="https://pudding.cool/">pudding.cool</a>
+  <ul><li><i>The Largest Vocabulary in Hip Hop</i> — <a href="https://pudding.cool/2017/02/vocabulary/">pudding.cool/2017/02/vocabulary</a></li></ul></li>
+<li>The New York Times — Graphics: <a href="https://www.nytimes.com/spotlight/graphics">nytimes.com/spotlight/graphics</a>
+  <ul><li>Opinión: IA, arte y creatividad — <a href="https://www.nytimes.com/interactive/2026/09/27/opinion/ai-art-creativity.html">nytimes.com</a></li></ul></li>
+<li>Corriere della Sera — La Lettura, Infografiche / Visual Data: <a href="https://www.corriere.it/la-lettura/infografiche-visual-data/">corriere.it/la-lettura</a></li>
+<li>El Universal — Periodismo de investigación: <a href="https://www.eluniversal.com.mx/periodismo-de-investigacion/">eluniversal.com.mx</a></li>
+<li>AnyChart — DataViz Weekly: <a href="https://www.anychart.com/blog/2026/12/04/charts-and-maps-to-share/"><i>A Few Recent Charts and Maps We Want to Share</i></a> (4 de diciembre de 2026). <span class="why">Resumen semanal; incluye las masacres en México desde 1998 de PIRAH.</span></li>
+</ul>
+</div></section>
+
+<section id="comunidad" class="band"><div class="in">
+<div class="era">Para ver</div>
+<h2>Diseñadoras y comunidad</h2>
+<h3>Diseñadoras / portafolios</h3>
+<ul class="bib">
+<li>Giorgia Lupi — <a href="https://giorgialupi.com/work">giorgialupi.com/work</a></li>
+<li>Federica Fragapane — <a href="https://www.behance.net/FedericaFragapane">behance.net/FedericaFragapane</a></li>
+</ul>
+<h3>Comunidad y herramientas</h3>
+<ul class="bib">
+<li>Data Visualization Society — <a href="https://datavisualizationsociety.org/">datavisualizationsociety.org</a></li>
+<li>From Data to Viz — <a href="https://www.data-to-viz.com/">data-to-viz.com</a>
+  <ul><li>AI Skills — <a href="https://www.data-to-viz.com/ai-skills.html">data-to-viz.com/ai-skills.html</a></li></ul></li>
+</ul>
+<footer><p>Material de la optativa de visualización de datos. La bibliografía base viene de la lista del curso; lo marcado como agregado se sumó para la ruta de lectura y la genealogía.</p></footer>
+</div></section>
+</body>
+</html>

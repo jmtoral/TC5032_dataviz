@@ -1,0 +1,125 @@
+/* TC5032 · Identidad del curso
+   Tres capas: primitivos (valores crudos) → semánticos (para qué sirven) → componentes.
+   Los colores de datos (--serie-*, --seq-*, --div-*) son los mismos que tema/theme_tc5032.R
+   y tema/tc5032_plotnine.py. Si cambias uno, cámbialo en los tres.
+   Paleta categórica validada (daltonismo, contraste) en claro sobre #fbfaf7 y en oscuro sobre #0b1220. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap");
+
+/* ── 1. Primitivos ─────────────────────────────────────────── */
+:root {
+  --tinta-950: #0b1220; --tinta-900: #0b1f4b; --tinta-800: #142a5c; --tinta-700: #22304d;
+  --azul-700: #1a3d94; --azul-600: #2754c5; --azul-500: #3f68d1; --azul-400: #6d8ff0; --azul-300: #9db8ff; --azul-100: #dbe4fb;
+  --coral-600: #e0533d; --coral-500: #f26b55; --coral-400: #ff6f59; --coral-300: #ff8a77; --coral-100: #fff0ec;
+  --oro-700: #a97b00; --oro-600: #c4921c; --oro-400: #f2c14e; --oro-100: #fff6d6;
+  --cian-700: #0e8aa0; --cian-600: #169fb4; --cian-300: #7fd6e6;
+  --papel: #fbfaf7; --gris-100: #eeece6; --gris-200: #dcd9d1; --gris-400: #a7a49b; --gris-600: #6b6a66; --gris-800: #2f2e2b; --negro: #161616;
+  --gris-oscuro-600: #a9b4cc; --gris-oscuro-300: #3a4560;
+
+  --f-titulo: "Inter Tight", Inter, system-ui, sans-serif;
+  --f-texto: Inter, system-ui, sans-serif;
+  --f-codigo: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --t-xs: 0.8125rem; --t-s: 0.9375rem; --t-m: 1.125rem; --t-l: 1.375rem;
+  --t-xl: clamp(1.75rem, 3vw, 2.5rem); --t-xxl: clamp(2.5rem, 5.5vw, 4.5rem);
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 72px;
+  --radio: 6px;
+}
+
+/* ── 2. Semánticos (claro / oscuro) ────────────────────────── */
+:root {
+  color-scheme: light dark;
+  --fondo:        light-dark(var(--papel), var(--tinta-950));
+  --fondo-alt:    light-dark(#ffffff, #111a2e);
+  --tinta:        light-dark(var(--negro), #e7ebf4);
+  --tinta-suave:  light-dark(var(--gris-600), var(--gris-oscuro-600));
+  --regla:        light-dark(var(--gris-200), var(--gris-oscuro-300));
+  --acento:       light-dark(var(--azul-600), var(--azul-300));
+  --alerta:       light-dark(var(--coral-600), var(--coral-300));
+  --banda:        var(--tinta-900);
+  --banda-tinta:  #ffffff;
+  --banda-suave:  #c9d3ea;
+  --banda-acento: var(--oro-400);
+
+  /* datos: categórica en orden fijo */
+  --serie-1: light-dark(var(--azul-600), var(--azul-400));
+  --serie-2: light-dark(var(--coral-600), var(--coral-500));
+  --serie-3: light-dark(var(--cian-700), var(--cian-600));
+  --serie-4: light-dark(var(--oro-700), var(--oro-600));
+  /* datos: énfasis a la Scherer, un color contra gris de contexto */
+  --dato-enfasis:  var(--serie-2);
+  --dato-verdad:   var(--serie-1);
+  --dato-contexto: light-dark(var(--gris-400), #4a5470);
+  --rejilla:       light-dark(var(--gris-100), #1b2540);
+  /* secuencial (azul, claro → oscuro) y divergente (coral ← gris → azul) */
+  /* en oscuro el ancla se invierte: lo bajo se funde con el fondo y lo alto brilla */
+  --seq-1: light-dark(#dbe4fb, #1b2a52); --seq-2: light-dark(#a9bdf2, #24408a); --seq-3: light-dark(#7193e6, #3f68d1);
+  --seq-4: light-dark(#3f68d1, #6d8ff0); --seq-5: light-dark(#2754c5, #9db8ff); --seq-6: light-dark(#1a3d94, #c4d3fb);
+  --seq-7: light-dark(#0b1f4b, #e7ecfb);
+  --div-n3: #b8321f; --div-n2: #e0533d; --div-n1: #f4a291; --div-0: #d9d6cf; --div-p1: #9db8ff; --div-p2: #3f68d1; --div-p3: #1a3d94;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark]  { color-scheme: dark; }
+
+/* ── 3. Componentes ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 var(--t-m)/1.6 var(--f-texto); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.05; margin: 0; letter-spacing: -0.01em; }
+a { color: var(--acento); }
+:focus-visible { outline: 2px solid var(--alerta); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Pantalla: una sección = una pantalla proyectable */
+.pantalla { min-height: 100svh; padding: var(--e-8) max(6vw, var(--e-4)); display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--regla); }
+.pantalla > .in { width: 100%; max-width: 1180px; margin: 0 auto; }
+.pantalla.banda { background: var(--banda); color: var(--banda-tinta); }
+.pantalla.banda .etiqueta, .pantalla.banda .bajada { color: var(--banda-suave); }
+.pantalla.banda a { color: var(--banda-acento); }
+.etiqueta { font: 600 var(--t-s)/1.3 var(--f-texto); color: var(--tinta-suave); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--e-3); }
+.titular { font-size: var(--t-xxl); font-weight: 800; max-width: 18ch; }
+.pantalla h2 { font-size: var(--t-xl); max-width: 24ch; }
+.bajada { font-size: var(--t-l); line-height: 1.45; color: var(--tinta-suave); max-width: 52ch; margin: var(--e-4) 0 0; }
+.prosa { max-width: 62ch; }
+.prosa p { margin: var(--e-3) 0; }
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--e-6); align-items: start; margin-top: var(--e-5); }
+
+/* Figura de datos */
+.figura { margin: var(--e-5) 0 0; }
+.figura svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--f-texto); }
+.figura figcaption { font-size: var(--t-xs); color: var(--tinta-suave); margin-top: var(--e-2); max-width: 80ch; }
+.figura .tit { font: 700 var(--t-l)/1.2 var(--f-titulo); }
+.figura .sub { font-size: var(--t-s); color: var(--tinta-suave); }
+svg .eje text, svg .lbl { fill: var(--tinta-suave); font-size: 13px; }
+svg .eje line, svg .eje path { stroke: var(--regla); }
+svg .rej line { stroke: var(--rejilla); }
+svg .anot { fill: var(--tinta); font-size: 13px; font-weight: 600; }
+
+/* Controles de demostración */
+.controles { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); align-items: center; margin-top: var(--e-4); font-size: var(--t-s); }
+.conmutador { display: inline-flex; border: 1px solid var(--regla); border-radius: 999px; padding: 3px; background: var(--fondo-alt); }
+.conmutador button { font: 600 var(--t-s) var(--f-texto); color: var(--tinta-suave); background: none; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; min-height: 40px; }
+.conmutador button[aria-pressed=true] { background: var(--tinta); color: var(--fondo); }
+input[type=range] { accent-color: var(--alerta); width: min(320px, 100%); }
+
+/* Tarjetas: mentira y defensa */
+.mentira, .defensa { padding: var(--e-4) var(--e-5); border-radius: var(--radio); margin-top: var(--e-4); }
+.mentira { background: light-dark(var(--coral-100), #2a1814); border-left: 4px solid var(--alerta); }
+.defensa { background: light-dark(#eef2fb, #141d33); border-left: 4px solid var(--acento); }
+.mentira b, .defensa b { display: block; font: 700 var(--t-s)/1.3 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.mentira b { color: var(--alerta); } .defensa b { color: var(--acento); }
+
+/* Código en espejo R / Python */
+details.codigo { margin-top: var(--e-4); border: 1px solid var(--regla); border-radius: var(--radio); background: var(--fondo-alt); }
+details.codigo summary { cursor: pointer; padding: var(--e-3) var(--e-4); font: 600 var(--t-s) var(--f-texto); }
+.pestanas { display: flex; gap: 2px; padding: 0 var(--e-4); }
+.pestanas button { font: 600 var(--t-xs) var(--f-codigo); background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 10px; color: var(--tinta-suave); cursor: pointer; }
+.pestanas button[aria-selected=true] { color: var(--tinta); border-color: var(--alerta); }
+pre { margin: 0; padding: var(--e-4); overflow-x: auto; font: 400 14px/1.55 var(--f-codigo); }
+
+/* Navegación por secciones */
+.progreso { position: fixed; top: 0; left: 0; height: 3px; background: var(--alerta); z-index: 10; width: 0; }
+.indice { position: fixed; right: var(--e-3); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 10; }
+.indice a { width: 10px; height: 10px; border-radius: 50%; background: var(--regla); display: block; }
+.indice a[aria-current=true] { background: var(--alerta); }
+@media (max-width: 700px) { .indice { display: none; } .pantalla { min-height: auto; padding-block: var(--e-7); } }
+.fuente { font-size: var(--t-xs); color: var(--tinta-suave); }
