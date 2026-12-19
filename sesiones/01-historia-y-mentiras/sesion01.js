@@ -74,11 +74,13 @@ function playfair() {
     const x = d3.scaleBand().domain(datos.map(d => d.anio)).range([0, w]).padding(0.15);
     ejeX(g, d => x(d) + x.bandwidth() / 2, h, [1565, 1600, 1650, 1700, 1750, 1800, 1821]);
     if (vista === "dos") {
-      titulo(svg, "Precio del trigo (barras) y salario semanal (línea)", "Chelines; cada serie con su propio eje, como en el original de 1821");
+      titulo(svg, "Precio del trigo (barras) y salario semanal (línea)", tope === 100
+        ? "Una sola escala en chelines, como Playfair: chelines por quarter y chelines por semana"
+        : `El salario en otra escala (tope: ${tope} chelines): es como medirlo en otra unidad`);
       const y = d3.scaleLinear().domain([0, 100]).range([h, 0]);
       const y2 = d3.scaleLinear().domain([0, tope]).range([h, 0]);
       ejeY(g, y, w);
-      g.append("g").attr("class", "eje").selectAll("text").data(y2.ticks(5)).join("text")
+      if (tope !== 100) g.append("g").attr("class", "eje").selectAll("text").data(y2.ticks(5)).join("text")
         .attr("x", w + 8).attr("y", y2).attr("dy", "0.32em").style("fill", "var(--dato-enfasis)").text(fmt);
       conTip(g.selectAll("rect").data(datos).join("rect").attr("x", d => x(d.anio)).attr("width", x.bandwidth())
         .attr("y", d => y(d.precio_trigo_chelines_quarter)).attr("height", d => h - y(d.precio_trigo_chelines_quarter))

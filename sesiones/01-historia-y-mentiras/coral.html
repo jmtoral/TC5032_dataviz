@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 1 · Ver para gobernar · TC5032 (edición Coral)</title>
+<meta name="description" content="TC5032 Visualización de datos, sesión 1, edición Coral: historia de las gráficas, qué hace buena una gráfica y cómo mienten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   EDICIÓN CORAL · sesión 1 de TC5032
+   Receta: plantilla Coral (planos de color, Bebas Neue, rayado a 45°),
+   aclarada: papel crema con cuadrícula azul, tinta negra y azul, coral
+   como único acento. Cambia la paleta en :root.
+   ===================================================================== */
+
+/* === TEMA === */
+:root {
+  --crema: #fbf8f2;
+  --crema-2: #f1ebe0;
+  --blanco: #ffffff;
+  --tinta: #141414;
+  --tinta-suave: #57524b;
+  --azul: #1f3b8f;
+  --azul-2: #2f55c6;
+  --coral: #e4574f;
+  --coral-osc: #b23a33;
+  --cuadricula: rgba(31, 59, 143, .07);
+  --cuadricula-mayor: rgba(31, 59, 143, .12);
+  --stage-bg: #e9e2d6;
+  --slide-bg: var(--crema);
+
+  /* tokens que usan las gráficas (coral.js) */
+  --fondo: var(--crema);
+  --dato-enfasis: var(--coral);
+  --dato-verdad: var(--azul-2);
+  --dato-contexto: #bdb5a8;
+  --serie-1: var(--azul-2);
+  --serie-2: var(--coral);
+  --alerta: var(--coral-osc);
+  --acento: var(--azul);
+  --rejilla: rgba(20, 20, 20, .09);
+  --regla: rgba(20, 20, 20, .18);
+  --seq-1: #dce4f7; --seq-2: #afc0ec; --seq-3: #7d97dd; --seq-5: #3a5fc8; --seq-7: #13286b;
+
+  --f-disp: 'Bebas Neue', sans-serif;
+  --f-texto: 'Inter', sans-serif;
+  --f-titulo: 'Inter', sans-serif;
+  --f-mono: 'JetBrains Mono', monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* === ESCENARIO FIJO 16:9 (viewport-base.css de frontend-slides, completo) === */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+  html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+  .deck-viewport { position: static; overflow: visible; background: #fff; }
+  .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+  .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .deck-controls, .cromo { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.2s !important; transition-delay: 0s !important; }
+}
+
+/* === SUPERFICIES === */
+body { font-family: var(--f-texto); color: var(--tinta); }
+.slide { color: var(--tinta); font-family: var(--f-texto); }
+/* papel milimétrico: cuadrícula fina cada 48 px y mayor cada 240 px */
+.papel {
+  background-color: var(--crema);
+  background-image:
+    linear-gradient(var(--cuadricula-mayor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cuadricula-mayor) 1px, transparent 1px),
+    linear-gradient(var(--cuadricula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 240px 240px, 240px 240px, 48px 48px, 48px 48px;
+}
+/* plano coral con el rayado diagonal de la plantilla */
+.plano { background: var(--coral); }
+.plano::after, .panel-coral::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(0,0,0,.06) 20px, rgba(0,0,0,.06) 40px);
+}
+.panel-coral { position: absolute; top: 0; bottom: 0; left: 0; background: var(--coral); overflow: hidden; }
+.numeral { position: absolute; font: 400 900px/0.8 var(--f-disp); color: rgba(0,0,0,.13); pointer-events: none; }
+
+/* === TIPOGRAFÍA (medidas a 1920×1080) === */
+.marco { position: absolute; inset: 92px 120px 84px; }
+.etiqueta { display: flex; align-items: center; gap: 16px; font: 700 20px/1 var(--f-texto); letter-spacing: .22em; text-transform: uppercase; color: var(--coral-osc); margin-bottom: 26px; }
+.etiqueta::before { content: ""; width: 48px; height: 5px; background: var(--coral); flex: none; }
+.plano .etiqueta { color: var(--tinta); }
+.plano .etiqueta::before { background: var(--tinta); }
+h1, h2, h3 { font-weight: 400; }
+.hero { font: 400 236px/.86 var(--f-disp); letter-spacing: 3px; }
+h2 { font: 400 112px/.92 var(--f-disp); letter-spacing: 2px; }
+h2.mediano { font-size: 86px; }
+h2.chico { font-size: 70px; }
+.azul { color: var(--azul); }
+.coral-t { color: var(--coral-osc); }
+.bajada { font: 300 40px/1.3 var(--f-texto); color: var(--azul); max-width: 1400px; margin-top: 30px; }
+.plano .bajada { color: var(--tinta); font-weight: 400; }
+.prosa p { font: 400 28px/1.5 var(--f-texto); margin-top: 22px; }
+.prosa p:first-child { margin-top: 0; }
+.prosa p.azul { color: var(--azul); font-weight: 600; }
+.chico-t { font-size: 21px; line-height: 1.45; color: var(--tinta-suave); }
+.raya { width: 96px; height: 6px; background: var(--coral); margin: 30px 0; }
+em { font-style: italic; }
+b { font-weight: 700; }
+a { color: var(--azul); }
+
+/* === COMPONENTES === */
+.tarjeta { background: var(--blanco); border-top: 6px solid var(--coral); padding: 34px 36px; }
+.tarjeta .kicker { font: 400 60px/1 var(--f-disp); color: var(--coral-osc); letter-spacing: 1px; }
+.tarjeta h3 { font: 700 30px/1.2 var(--f-texto); margin: 14px 0 12px; }
+.tarjeta p { font: 400 24px/1.48 var(--f-texto); color: var(--tinta); }
+.tarjeta.azul-borde { border-top-color: var(--azul); }
+.tarjeta.neutra { border-top-color: var(--tinta); }
+.lamina { background: var(--blanco); padding: 16px; border-top: 6px solid var(--coral); box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+.lamina img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fuente-slide { position: absolute; left: 120px; bottom: 26px; max-width: 1480px; margin: 0; font-size: 16px; line-height: 1.35; color: var(--tinta-suave); }
+.pie { font-size: 18px; line-height: 1.4; color: var(--tinta-suave); margin-top: 12px; }
+.trampa, .preguntate { background: var(--blanco); padding: 22px 28px; font: 400 23px/1.45 var(--f-texto); border-left: 8px solid var(--coral); }
+.preguntate { border-left-color: var(--azul); }
+.trampa b, .preguntate b { display: block; font: 700 17px/1 var(--f-texto); letter-spacing: .2em; text-transform: uppercase; color: var(--coral-osc); margin-bottom: 10px; }
+.preguntate b { color: var(--azul); }
+
+/* controles de las demostraciones */
+.controles { display: flex; flex-direction: column; gap: 18px; font: 600 21px/1.3 var(--f-texto); }
+.conmutador { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--tinta); width: fit-content; }
+.conmutador button, .voto button, .boton, .boton-resp {
+  font: 600 21px/1 var(--f-texto); color: var(--tinta); background: transparent; border: 0; padding: 15px 22px; cursor: pointer;
+}
+.conmutador button + button { border-left: 2px solid var(--tinta); }
+.conmutador button[aria-pressed=true], .voto button[aria-pressed=true] { background: var(--tinta); color: var(--crema); }
+.voto { display: flex; gap: 18px; }
+.voto button, .boton { border: 2px solid var(--tinta); }
+.boton { background: var(--blanco); font-size: 19px; padding: 13px 20px; }
+.boton:hover, .conmutador button:hover, .voto button:hover { outline: 3px solid var(--coral); outline-offset: -3px; }
+button:focus-visible, input:focus-visible { outline: 4px solid var(--coral); outline-offset: 2px; }
+.deslizador { font: 600 21px/1.3 var(--f-texto); display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; }
+.deslizador label { grid-column: 1 / -1; font-weight: 600; }
+.deslizador input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; }
+.deslizador output { font: 400 40px/1 var(--f-disp); color: var(--coral-osc); min-width: 150px; text-align: right; }
+.casilla { display: flex; gap: 12px; align-items: center; font-weight: 600; }
+.casilla input { width: 26px; height: 26px; accent-color: var(--coral); }
+
+/* gráficas d3 */
+.fig { position: relative; }
+.fig svg { display: block; width: 100%; height: 100%; overflow: visible; font-family: var(--f-texto); }
+.fig .tit { font: 700 20px/1.2 var(--f-texto); }
+.fig .sub { font-size: 14px; }
+svg .eje text, svg .lbl { fill: var(--tinta-suave); font-size: 14px; }
+svg .rej line { stroke: var(--rejilla); }
+svg .anot { fill: var(--tinta); font-size: 14px; font-weight: 700; }
+svg .etq { fill: var(--coral-osc); font-size: 15px; font-weight: 700; }
+.tip { position: fixed; z-index: 2000; pointer-events: none; opacity: 0; transition: opacity .15s; max-width: 280px;
+  background: var(--tinta); color: var(--crema); font: 500 15px/1.4 var(--f-texto); padding: 9px 12px; }
+
+/* demostraciones: figura a la izquierda, explicación a la derecha */
+.demo { position: absolute; inset: 84px 110px 72px; display: grid; grid-template-columns: 1130px 1fr; grid-template-rows: auto 1fr; gap: 30px 64px; }
+.demo > header { grid-column: 1 / -1; }
+.demo .fig { width: 1130px; height: 700px; background: var(--blanco); padding: 26px 30px 20px; }
+.demo aside { display: flex; flex-direction: column; gap: 22px; }
+.demo aside .boton { align-self: flex-start; }
+.demo .prosa p { font-size: 25px; }
+
+/* línea de tiempo */
+.tiempo { position: relative; display: grid; margin-top: 90px; }
+.tiempo::before { content: ""; position: absolute; left: 0; right: 0; top: 78px; height: 4px; background: var(--tinta); }
+.tiempo .punto { position: relative; padding-right: 22px; }
+.tiempo .punto::before { content: ""; position: absolute; top: 68px; left: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--coral); border: 5px solid var(--crema); box-sizing: content-box; transform: translate(-2px, -2px); }
+.tiempo .cuando { font: 400 52px/1 var(--f-disp); color: var(--coral-osc); height: 60px; }
+.tiempo .que { margin-top: 56px; font: 600 25px/1.3 var(--f-texto); }
+.tiempo .que small { display: block; font: 400 21px/1.4 var(--f-texto); color: var(--tinta-suave); margin-top: 6px; }
+.tiempo .punto.pausa .cuando { color: var(--tinta-suave); }
+.tiempo .punto.pausa::before { background: var(--crema-2); border-color: var(--tinta); border-width: 3px; }
+
+/* matrices 2×2 */
+.matriz { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
+.matriz > div { background: var(--blanco); padding: 30px 34px; }
+.matriz h3 { font: 400 46px/1 var(--f-disp); letter-spacing: 1px; }
+.matriz p { font: 400 22px/1.45 var(--f-texto); margin-top: 10px; }
+.matriz .gana { background: var(--azul); color: var(--crema); }
+.matriz .gana h3 { color: #fff; }
+.eje-m { position: absolute; font: 700 18px/1 var(--f-texto); letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-suave); white-space: nowrap; }
+
+/* lista numerada grande */
+.lista-num { list-style: none; counter-reset: n; display: grid; gap: 18px 56px; }
+.lista-num li { counter-increment: n; display: grid; grid-template-columns: 70px 1fr; align-items: baseline; font: 400 27px/1.38 var(--f-texto); }
+.lista-num li::before { content: counter(n, decimal-leading-zero); font: 400 46px/1 var(--f-disp); color: var(--coral-osc); }
+.lista-num small { display: block; font-size: 19px; color: var(--tinta-suave); letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
+
+/* cita */
+.cita { font: 300 54px/1.25 var(--f-texto); color: var(--tinta); }
+.cita .marca { font: 400 220px/1 var(--f-disp); color: var(--coral); display: block; height: 120px; margin-bottom: -10px; }
+
+/* Minard: lámina con pines */
+.con-pines { position: relative; }
+.pin { position: absolute; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; border: 4px solid #fff; background: var(--coral); color: #fff; font: 400 30px/1 var(--f-disp); cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
+.pin[aria-expanded=true] { background: var(--tinta); }
+.nota-pin { min-height: 190px; font: 400 26px/1.45 var(--f-texto); background: var(--blanco); border-left: 8px solid var(--azul); padding: 22px 26px; }
+.nota-pin:empty::before { content: "Toca un número sobre la lámina."; color: var(--tinta-suave); }
+
+/* detective */
+#casos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 30px; }
+.caso { position: relative; background: var(--blanco); border-top: 6px solid var(--tinta); padding: 18px 22px 16px; height: 386px; display: flex; flex-direction: column; }
+.caso h3 { font: 700 22px/1.25 var(--f-texto); }
+.caso-fuente { font-size: 16px; color: var(--tinta-suave); margin-top: 4px; }
+.fig-caso { flex: 1; min-height: 0; margin-top: 8px; }
+.fig-caso svg { width: 100%; height: 100%; display: block; }
+.boton-resp { align-self: flex-start; padding: 8px 0; font-size: 18px; color: var(--coral-osc); }
+.respuesta { position: absolute; inset: 86px 22px 52px; background: var(--azul); color: var(--crema); padding: 22px 24px; font: 400 20px/1.45 var(--f-texto); overflow: hidden; }
+.respuesta p + p { margin-top: 12px; }
+
+/* fuentes */
+.refs { columns: 2; column-gap: 72px; font: 400 19px/1.45 var(--f-texto); }
+.refs li { break-inside: avoid; margin: 0 0 12px 1.1em; }
+.refs h3 { font: 700 18px/1 var(--f-texto); letter-spacing: .2em; text-transform: uppercase; color: var(--coral-osc); margin: 0 0 12px; break-after: avoid; }
+.refs h3:not(:first-child) { margin-top: 22px; }
+
+/* === COLOR: simulación de visión === */
+#g-color svg { transition: filter .4s var(--ease); }
+#g-color[data-vision=deuteranopia] svg { filter: url(#deuteranopia); }
+#g-color[data-vision=grises] svg { filter: grayscale(1); }
+
+/* === MOTION DESIGN ===
+   Todo corre al entrar a la diapositiva (.slide.visible). Los índices --i (bloques),
+   --j (piezas de un grupo) y --k (marcas de una gráfica) los pone el script del final.
+   prefers-reduced-motion (arriba) lo reduce casi a nada. */
+.slide { transition: opacity .55s var(--ease), visibility 0s linear .55s; }
+.slide.visible { transition: opacity .55s var(--ease); }
+
+/* bloques que suben, uno tras otro */
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.slide.visible .reveal { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 110ms + 120ms); }
+
+/* titulares: salen de una ranura */
+h2.reveal, .hero.reveal { opacity: 1; transform: translateY(60px); clip-path: inset(0 0 100% 0); transition: transform 1s var(--ease), clip-path 1s var(--ease); }
+.slide.visible h2.reveal, .slide.visible .hero.reveal { transform: none; clip-path: inset(-10% -2% -12% -2%); }
+
+/* la raya de la etiqueta se dibuja */
+.etiqueta::before { transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease) .15s; }
+.slide.visible .etiqueta::before { transform: scaleX(1); }
+
+/* grupos: tarjetas, cuadrantes, listas y puntos de la línea de tiempo, en cascada */
+.escalonar > * { opacity: 0; transform: translateY(46px) scale(.97); transition: opacity .7s var(--ease), transform .8s var(--ease); }
+.slide.visible .escalonar > * { opacity: 1; transform: none; transition-delay: calc(var(--j, 0) * 95ms + 380ms); }
+.tiempo::before { transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease) .3s; }
+.slide.visible .tiempo::before { transform: scaleX(1); }
+
+/* portada y portadillas: el plano coral entra, el número sube, el rayado se desliza */
+.slide.visible .panel-coral { animation: entraPanel 1.1s var(--ease) both; }
+.numeral { opacity: 0; transform: translateY(160px); transition: opacity 1.2s var(--ease) .2s, transform 1.4s var(--ease) .2s; }
+.slide.visible .numeral { opacity: 1; transform: none; }
+.plano::after, .panel-coral::after { inset: 0 -120px; animation: rayas 7s linear infinite; }
+
+/* láminas históricas: se descubren de izquierda a derecha */
+.slide.visible .lamina img { animation: descubrir 1.3s var(--ease) both .25s; }
+.slide.visible .pin { animation: pin .55s var(--ease) both; animation-delay: calc(1.1s + var(--j, 0) * 130ms); }
+
+/* gráficas d3: barras que crecen, líneas que se trazan, puntos que aparecen */
+.slide.visible svg .m-barra { transform-box: fill-box; transform-origin: 50% 100%; animation: crecerY .9s var(--ease) both; animation-delay: calc(var(--k, 0) * 45ms + 250ms); }
+.slide.visible svg .m-barra-h { transform-box: fill-box; transform-origin: 0 50%; animation: crecerX .9s var(--ease) both; animation-delay: calc(var(--k, 0) * 60ms + 250ms); }
+.slide.visible svg .m-linea { stroke-dasharray: 1; animation: trazar 1.8s var(--ease) both .3s; }
+.slide.visible svg .m-punto { transform-box: fill-box; transform-origin: center; animation: pop .5s var(--ease) both; animation-delay: calc(var(--k, 0) * 22ms + 700ms); }
+.slide.visible svg .m-area { animation: aparecer .7s var(--ease) both; animation-delay: calc(var(--k, 0) * 28ms + 200ms); }
+.slide.visible svg .m-texto { animation: aparecer .6s ease both .55s; }
+
+@keyframes entraPanel { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes rayas { to { transform: translateX(56.57px); } }
+@keyframes descubrir { from { clip-path: inset(0 100% 0 0); transform: scale(1.04); } to { clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes pin { from { transform: translate(-50%, -50%) scale(0); } to { transform: translate(-50%, -50%) scale(1); } }
+@keyframes crecerY { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes crecerX { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+/* === CROMO DE PRESENTACIÓN (fuera del escenario) === */
+.cromo { position: fixed; z-index: 1000; font-family: var(--f-texto); }
+.progreso { top: 0; left: 0; height: 5px; background: var(--coral); transition: width .4s var(--ease); }
+.navegador { right: 18px; bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.navegador button { width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(20,20,20,.35); background: rgba(251,248,242,.85); color: var(--tinta); font-size: 18px; cursor: pointer; }
+.navegador button:hover { background: var(--coral); border-color: var(--coral); color: #fff; }
+.contador { font: 400 22px/1 var(--f-disp); letter-spacing: 2px; color: var(--tinta-suave); min-width: 64px; text-align: center; }
+dialog#dlg-codigo { margin: auto; width: min(1100px, 92vw); max-height: 86vh; border: 0; border-top: 6px solid var(--coral); padding: 0; background: var(--crema); color: var(--tinta); }
+dialog#dlg-codigo::backdrop { background: rgba(20,20,20,.55); }
+#dlg-codigo header { display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-bottom: 1px solid var(--regla); }
+#dlg-codigo h2 { font-size: clamp(26px, 3vw, 38px); flex: 1; }
+#dlg-codigo [data-l] { font: 600 15px/1 var(--f-mono); padding: 10px 14px; border: 2px solid var(--tinta); background: transparent; cursor: pointer; }
+#dlg-codigo [data-l][aria-selected=true] { background: var(--tinta); color: var(--crema); }
+#dlg-codigo .cerrar { font-size: 28px; background: none; border: 0; cursor: pointer; padding: 0 6px; }
+#dlg-codigo pre { margin: 0; padding: 20px 22px; overflow: auto; max-height: calc(86vh - 90px); font: 400 15px/1.55 var(--f-mono); background: var(--blanco); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="deuteranopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0"/></filter></svg>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- ============ 01 · PORTADA ============ -->
+<section class="slide papel" data-titulo="Portada">
+  <div class="panel-coral" style="width:640px"><span class="numeral" style="left:-30px;bottom:-110px">01</span></div>
+  <div style="position:absolute;left:760px;top:120px;right:120px">
+    <div class="etiqueta reveal">TC5032 · Visualización de datos · Sesión 1</div>
+    <h1 class="hero reveal">Ver para<br>gobernar</h1>
+    <p class="bajada reveal" style="max-width:1000px">Por qué inventamos las gráficas, qué las hace buenas y cómo nos mienten.</p>
+  </div>
+  <div style="position:absolute;left:760px;right:120px;bottom:84px;display:flex;gap:48px;white-space:nowrap;font:600 21px/1.4 var(--f-texto);border-top:3px solid rgba(20,20,20,.15);padding-top:24px">
+    <span>Maestría en Políticas Públicas y Economía</span><span class="azul">Viernes 15 de enero de 2027</span><span>Mixcoac y Zoom</span>
+  </div>
+</section>
+
+<!-- ============ 02 · ARRANQUE ============ -->
+<section class="slide papel" data-titulo="Arranque">
+  <div class="marco" style="display:grid;grid-template-columns:740px 1fr;gap:80px;align-items:center">
+    <div>
+      <div class="etiqueta reveal">Antes de empezar</div>
+      <h2 class="reveal">¿Te convence<br>esta gráfica?</h2>
+      <div class="prosa reveal" style="margin-top:34px"><p>Primer debate presidencial, 7 de abril de 2024. La satisfacción con los servicios de salud habría subido de 47.2% a 57.9%.</p></div>
+      <div class="voto reveal" style="margin-top:40px" role="group" aria-label="Voto inicial">
+        <button type="button" aria-pressed="false" data-voto="si">Me convence</button>
+        <button type="button" aria-pressed="false" data-voto="no">No me convence</button>
+      </div>
+      <p class="chico-t reveal" style="margin-top:22px">Tu voto se guarda en este navegador. Volvemos a votar al final.</p>
+    </div>
+    <figure class="fig lamina reveal" id="g-arranque" style="width:860px;height:600px;padding:36px 40px" aria-label="Barras: Seguro Popular 47.2%, IMSS-Bienestar 57.9%"></figure>
+  </div>
+  <p class="fuente-slide">Gráfica del primer debate presidencial, 7 de abril de 2024, reconstruida con datos de INEGI, ENCIG 2019 y 2023. Verificación: Verificado MX.</p>
+</section>
+
+<!-- ============ 03 · AGENDA ============ -->
+<section class="slide papel" data-titulo="Agenda">
+  <div class="marco">
+    <div class="etiqueta reveal">Agenda</div>
+    <h2 class="reveal">Cuatro partes</h2>
+    <div class="tiempo reveal escalonar" style="grid-template-columns:repeat(7,1fr)">
+      <div class="punto"><div class="cuando">Arranque</div><div class="que">¿Te convence?<small>Votamos una gráfica del debate de 2024</small></div></div>
+      <div class="punto"><div class="cuando">Parte I</div><div class="que">Ver para gobernar<small>La historia: Playfair, Nightingale, Minard, Du Bois</small></div></div>
+      <div class="punto pausa"><div class="cuando">Pausa</div><div class="que">Descanso<small>10 minutos</small></div></div>
+      <div class="punto"><div class="cuando">Parte II</div><div class="que">Qué hace buena una gráfica<small>Tufte, chartjunk, Berinato, Few y el color</small></div></div>
+      <div class="punto"><div class="cuando">Parte III</div><div class="que">Cómo mienten<small>Las cinco mentiras de Cairo y su vacuna</small></div></div>
+      <div class="punto"><div class="cuando">Parte IV</div><div class="que">Del dibujante al ingeniero<small>Meeks y el oficio hoy</small></div></div>
+      <div class="punto"><div class="cuando">Cierre</div><div class="que">Segundo voto<small>Y la tarea</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 · PARTE I ============ -->
+<section class="slide plano" data-titulo="I. Ver para gobernar">
+  <span class="numeral" style="right:110px;bottom:-130px">1</span>
+  <div class="marco" style="top:250px">
+    <div class="etiqueta reveal">Primera parte</div>
+    <h2 class="reveal" style="font-size:190px">Ver para gobernar</h2>
+    <p class="bajada reveal" style="max-width:1200px">La visualización nace de una necesidad racional: entender lo que ya no cabe en la cabeza de nadie.</p>
+  </div>
+</section>
+
+<!-- ============ 05 · LA AVALANCHA ============ -->
+<section class="slide papel" data-titulo="La avalancha de números">
+  <div class="marco">
+    <div class="etiqueta reveal">El problema · siglos XVIII y XIX</div>
+    <h2 class="reveal">La era industrial produce más números<br>de los que nadie puede leer</h2>
+    <div class="reveal escalonar" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px">
+      <div class="tarjeta"><div class="kicker">1749</div><h3>Estadística viene de Estado</h3><p>Gottfried Achenwall llama <em>Statistik</em> al saber sobre el Estado: población, territorio, comercio e impuestos.</p></div>
+      <div class="tarjeta"><div class="kicker">1820–1840</div><h3>La avalancha de números impresos</h3><p>Así nombra Ian Hacking el alud de censos, registros y tablas que publican los gobiernos europeos.</p></div>
+      <div class="tarjeta"><div class="kicker">1834–1835</div><h3>Una física de la sociedad</h3><p>Nace la Sociedad Estadística de Londres, y Quetelet busca leyes en el crimen y la mortalidad, como Newton en los astros.</p></div>
+    </div>
+    <p class="bajada reveal" style="margin-top:50px">La pregunta cambia: ya no qué pasó en una parroquia, sino qué le pasa a una nación.</p>
+  </div>
+  <p class="fuente-slide">Hacking, I. (1990). <i>The Taming of Chance</i>. Cambridge University Press. Friendly, M. y Wainer, H. (2021). <i>A History of Data Visualization and Graphic Communication</i>. Harvard University Press.</p>
+</section>
+
+<!-- ============ 06 · LA TESIS ============ -->
+<section class="slide papel" data-titulo="La tesis">
+  <div class="marco">
+    <div class="etiqueta reveal">La tesis de hoy</div>
+    <h2 class="reveal" style="font-size:128px">Una gráfica es un instrumento para<br>ver lo que ningún ojo alcanza</h2>
+    <p class="bajada reveal" style="max-width:1560px">Un siglo de comercio, un ejército entero, un pueblo al que no se quería ver. Se inventó para entender y para gobernar. Por eso también sirve para engañar.</p>
+    <div class="reveal escalonar" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px">
+      <div class="tarjeta"><div class="kicker">Escala</div><p>Demasiados datos para una tabla o para la memoria.</p></div>
+      <div class="tarjeta"><div class="kicker">Razón</div><p>Medir para entender un fenómeno, no para adivinarlo.</p></div>
+      <div class="tarjeta azul-borde"><div class="kicker" style="color:var(--azul)">Gobierno</div><p>Decidir con evidencia, y convencer a quien decide.</p></div>
+    </div>
+  </div>
+  <p class="fuente-slide">Síntesis propia a partir de Friendly y Wainer (2021), Hacking (1990) y Morris (2015).</p>
+</section>
+
+<!-- ============ 07 · PLAYFAIR ============ -->
+<section class="slide papel" data-titulo="Playfair">
+  <div class="marco" style="display:grid;grid-template-columns:1010px 1fr;gap:70px;align-items:center">
+    <figure class="reveal">
+      <div class="lamina" style="width:1010px;height:766px"><img src="img/playfair_original.jpg" alt="Gráfica de Playfair de 1786: exportaciones e importaciones de Inglaterra con Dinamarca y Noruega, 1700 a 1780, con el área de la balanza comercial sombreada"></div>
+      <figcaption class="pie">Exportaciones e importaciones de Inglaterra con Dinamarca y Noruega, 1700–1780. <em>The Commercial and Political Atlas</em>, 1786. Dominio público.</figcaption>
+    </figure>
+    <div>
+      <div class="etiqueta reveal">1786 · Londres</div>
+      <h2 class="mediano reveal">William Playfair</h2>
+      <div class="prosa reveal" style="margin-top:30px">
+        <p>Ingeniero, economista político y aventurero. Inventa la gráfica de líneas y la de barras; en 1801, la de pastel.</p>
+        <p>Su pregunta no es la de un negocio sino la de una nación: ¿le conviene a Inglaterra su comercio? ¿Cuánto pesa su deuda?</p>
+        <p class="azul">Su apuesta: el ojo capta de un golpe lo que una tabla esconde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 · PLAYFAIR 1821, EL ORIGINAL ============ -->
+<section class="slide papel" data-titulo="Playfair, 1821">
+  <div class="marco" style="display:grid;grid-template-columns:1100px 1fr;gap:64px;align-items:center">
+    <figure class="reveal">
+      <div class="lamina" style="width:1100px;height:613px"><img src="img/playfair_trigo_1821.jpg" alt="Gráfica de Playfair de 1821: precio del quarter de trigo en barras y salario semanal de un mecánico en línea, de 1565 a 1821, con los reinados de Inglaterra en la parte superior"></div>
+      <figcaption class="pie">«Chart, shewing at one view the price of the quarter of wheat, &amp; wages of labour by the week, from the year 1565 to 1821». Dominio público, vía Wikimedia Commons.</figcaption>
+    </figure>
+    <div>
+      <div class="etiqueta reveal">1821 · Londres</div>
+      <h2 class="mediano reveal">Trigo y salarios</h2>
+      <div class="prosa reveal" style="margin-top:26px">
+        <p>Barras: el precio de un quarter de trigo. Línea: el salario semanal de un buen mecánico. Arriba, los siglos y los reinados.</p>
+        <p>Su pregunta, a lo largo de 250 años: ¿cuánto trabajo cuesta el pan?</p>
+        <p class="azul">Pero pone dos unidades distintas en una sola escala de chelines. Qué tan cerca se ven la línea y las barras depende de la unidad, no de los datos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 · PLAYFAIR INTERACTIVO ============ -->
+<section class="slide papel" id="playfair" data-titulo="Playfair: el eje">
+  <div class="demo">
+    <header><div class="etiqueta reveal">Playfair, 1821 · demostración con sus datos</div><h2 class="mediano reveal">Quien escoge la escala escoge la historia</h2></header>
+    <figure class="fig reveal" id="g-playfair" aria-label="Precio del trigo y salario semanal en Inglaterra, 1565 a 1821"></figure>
+    <aside class="reveal">
+      <div class="controles">
+        <div class="conmutador" role="group" aria-label="Vista">
+          <button type="button" aria-pressed="true" data-vista="dos">Precio y salario</button>
+          <button type="button" aria-pressed="false" data-vista="razon">Semanas de salario</button>
+        </div>
+        <div class="deslizador">
+          <label for="r-playfair">Escala del salario (100 = la de Playfair)</label>
+          <input type="range" id="r-playfair" min="10" max="120" value="100" step="1"><output for="r-playfair" id="o-playfair">100 chelines</output>
+        </div>
+      </div>
+      <div class="prosa"><p>Cambiar la escala del salario equivale a medirlo por quincena o por mes. Muévela: la línea alcanza a las barras donde tú quieras.</p></div>
+      <div class="preguntate"><b>La versión honesta</b>Dividir: ¿cuántas semanas de trabajo cuesta un quarter de trigo? Un solo eje, una sola respuesta.</div>
+    </aside>
+  </div>
+  <p class="fuente-slide">Datos: Playfair (1821), precio del trigo y salarios 1565–1821, vía el paquete HistData de R.</p>
+</section>
+
+<!-- ============ 09 · NIGHTINGALE ============ -->
+<section class="slide papel" data-titulo="Nightingale">
+  <div class="marco" style="display:grid;grid-template-columns:1050px 1fr;gap:70px;align-items:center">
+    <figure class="reveal">
+      <div class="lamina" style="width:1050px;height:606px"><img src="img/nightingale_original.jpg" alt="Diagramas de rosa de Florence Nightingale sobre las causas de mortalidad del ejército británico en Oriente, 1854 a 1856"></div>
+      <figcaption class="pie">«Diagram of the causes of mortality in the army in the East», 1858. Dominio público.</figcaption>
+    </figure>
+    <div>
+      <div class="etiqueta reveal">1858 · Londres</div>
+      <h2 class="mediano reveal">Florence Nightingale</h2>
+      <div class="prosa reveal" style="margin-top:30px">
+        <p>En la guerra de Crimea mueren más soldados de enfermedades prevenibles que de heridas de combate.</p>
+        <p>Con el estadístico William Farr reconstruye las cifras y las dibuja para una Comisión Real y para el público: diagramas hechos para que un ministro no pudiera ignorarlos.</p>
+        <p class="azul">La gráfica como argumento de política pública. A sus diagramas siguió la reforma sanitaria del ejército.</p>
+      </div>
+      <p class="chico-t reveal" style="margin-top:24px">Ese mismo año es la primera mujer admitida en la Sociedad Estadística de Londres.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · NIGHTINGALE INTERACTIVO ============ -->
+<section class="slide papel" id="nightingale" data-titulo="Nightingale: la forma">
+  <div class="demo">
+    <header><div class="etiqueta reveal">Nightingale, abril de 1854 a marzo de 1855 · demostración</div><h2 class="mediano reveal">La forma también argumenta</h2></header>
+    <figure class="fig reveal" id="g-nightingale" aria-label="Mortalidad mensual por causa en el ejército británico"></figure>
+    <aside class="reveal">
+      <div class="controles">
+        <div class="conmutador" role="group" aria-label="Vista">
+          <button type="button" aria-pressed="true" data-vista="area">Área, como ella</button>
+          <button type="button" aria-pressed="false" data-vista="radio">Radio</button>
+          <button type="button" aria-pressed="false" data-vista="barras">Barras</button>
+        </div>
+      </div>
+      <div class="prosa"><p>Nightingale hizo proporcional el <b>área</b> de cada cuña. Si fuera el radio, los peores meses se verían varias veces más grandes de lo que fueron.</p>
+        <p>Las barras son menos bellas, pero comparan mejor.</p></div>
+      <div class="preguntate"><b>Para discutir</b>¿Cuál usarías para convencer a un ministro? ¿Cuál para analizar? ¿Tienen que ser la misma?</div>
+    </aside>
+  </div>
+  <p class="fuente-slide">Datos: Nightingale (1858), mortalidad del ejército en Oriente, vía el paquete HistData de R.</p>
+</section>
+
+<!-- ============ 11 · MINARD ============ -->
+<section class="slide papel" data-titulo="Minard">
+  <div class="marco" style="display:grid;grid-template-columns:1100px 1fr;gap:64px;align-items:center">
+    <figure class="reveal">
+      <div class="lamina con-pines" id="l-minard" style="width:1100px;height:556px">
+        <img src="img/minard.jpg" alt="Mapa figurativo de Minard de 1869: las pérdidas del ejército francés en la campaña de Rusia de 1812 a 1813">
+        <button type="button" class="pin" style="left:6.5%;top:40%" aria-expanded="false" data-nota="Junio de 1812: 422,000 soldados cruzan el río Niemen. El ancho de la franja es el tamaño del ejército: cada milímetro, 10,000 hombres.">1</button>
+        <button type="button" class="pin" style="left:93%;top:12%" aria-expanded="false" data-nota="Septiembre: llegan a Moscú 100,000. Más de tres cuartas partes se perdieron antes de la batalla decisiva.">2</button>
+        <button type="button" class="pin" style="left:38%;top:62%" aria-expanded="false" data-nota="Noviembre: el cruce del río Berézina. De 50,000 quedan 28,000.">3</button>
+        <button type="button" class="pin" style="left:27.5%;top:92%" aria-expanded="false" data-nota="Abajo, la temperatura del regreso: cae a −30 grados Réaumur (unos −38 °C) el 6 de diciembre. El mapa y la línea del frío comparten el eje horizontal.">4</button>
+        <button type="button" class="pin" style="left:7%;top:58%" aria-expanded="false" data-nota="Regresan unos 10,000 de 422,000. Leída hoy, la lámina es un alegato sobre el costo humano de la guerra.">5</button>
+      </div>
+      <figcaption class="pie">«Carte figurative des pertes successives en hommes de l'Armée Française dans la campagne de Russie 1812–1813», 1869. Dominio público.</figcaption>
+    </figure>
+    <div>
+      <div class="etiqueta reveal">1869 · París</div>
+      <h2 class="mediano reveal">Charles Joseph Minard</h2>
+      <div class="prosa reveal" style="margin-top:26px">
+        <p>Ingeniero de puentes y caminos. Dibujó flujos de mercancías y pasajeros para decidir obras públicas.</p>
+        <p class="azul">Ya retirado, sin cliente ni encargo, dibuja un fenómeno complejo: seis variables en una sola imagen.</p>
+      </div>
+      <p class="nota-pin reveal" id="n-minard" aria-live="polite" style="margin-top:26px"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 · DU BOIS ============ -->
+<section class="slide papel" data-titulo="Du Bois">
+  <div class="marco" style="display:grid;grid-template-columns:1100px 1fr;gap:64px;align-items:center">
+    <figure class="reveal">
+      <div style="display:flex;gap:24px;height:740px">
+        <div class="lamina" style="width:560px"><img src="img/dubois_libres_esclavos.jpg" alt="Lámina de Du Bois de 1900: proporción de personas negras libres y esclavizadas en Estados Unidos, 1790 a 1870"></div>
+        <div class="lamina" style="width:516px"><img src="img/dubois_religion.jpg" alt="Lámina de Du Bois de 1900 sobre la afiliación religiosa de la población negra estadounidense"></div>
+      </div>
+      <figcaption class="pie">Láminas de la exposición de 1900. Biblioteca del Congreso de Estados Unidos, dominio público.</figcaption>
+    </figure>
+    <div>
+      <div class="etiqueta reveal">1900 · Exposición de París</div>
+      <h2 class="mediano reveal">W. E. B. Du Bois</h2>
+      <div class="prosa reveal" style="margin-top:26px">
+        <p>Con estudiantes de la Universidad de Atlanta dibuja unas 60 láminas sobre la población negra de Estados Unidos, a una generación de la esclavitud. Recibe una medalla de oro.</p>
+        <p>Ya había publicado <em>The Philadelphia Negro</em> (1899), uno de los primeros estudios sociológicos empíricos del país.</p>
+        <p class="azul">La academia blanca no lo leyó como a un par. Su método y sus láminas quedaron fuera de la conversación científica casi un siglo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 · LA LECCIÓN DE DU BOIS ============ -->
+<section class="slide papel" data-titulo="Quién cuenta">
+  <div class="marco" style="top:200px">
+    <div class="etiqueta reveal">La lección de Du Bois</div>
+    <h2 class="reveal" style="font-size:132px">¿Quién tiene derecho a ser visto<br>como productor de conocimiento?</h2>
+    <p class="bajada reveal" style="max-width:1500px">Visualizar también es decidir quién cuenta y a quién se escucha. El racismo no refutó los datos de Du Bois: impidió que sus pares los vieran.</p>
+    <p class="chico-t reveal" style="margin-top:40px">Aldon Morris, <em>The Scholar Denied: W. E. B. Du Bois and the Birth of Modern Sociology</em> (2015). Pregunta para tu proyecto: ¿a quién deja fuera tu dataset?</p>
+  </div>
+  <p class="fuente-slide">Morris, A. (2015). <i>The Scholar Denied: W. E. B. Du Bois and the Birth of Modern Sociology</i>. University of California Press.</p>
+</section>
+
+<!-- ============ 14 · LOS ESTADOS APRENDEN A VERSE ============ -->
+<section class="slide papel" data-titulo="Los Estados aprenden a verse">
+  <div class="marco">
+    <div class="etiqueta reveal">La edad de oro, 1850–1900</div>
+    <h2 class="reveal">Los Estados aprenden a verse</h2>
+    <div class="reveal escalonar" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px">
+      <div class="tarjeta"><div class="kicker">Francia · 1879–1899</div><h3>Album de statistique graphique</h3><p>El Ministerio de Obras Públicas publica cada año sus datos en gráficas, varias de ellas de Minard y su escuela.</p></div>
+      <div class="tarjeta"><div class="kicker">EE. UU. · 1874</div><h3>Statistical Atlas</h3><p>Francis Walker convierte el censo de 1870 en un atlas: el país, por primera vez, en mapas y diagramas.</p></div>
+      <div class="tarjeta azul-borde"><div class="kicker" style="color:var(--azul)">México · 1885</div><h3>Atlas pintoresco e histórico</h3><p>Antonio García Cubas dibuja un país joven para conocerlo y gobernarlo: población, lenguas, producción, territorio.</p></div>
+    </div>
+    <p class="bajada reveal" style="margin-top:48px">Después vendrá una «era oscura» (1900–1950, según Friendly): el número exacto en tablas gana prestigio sobre la imagen.</p>
+  </div>
+  <p class="fuente-slide">Friendly y Wainer (2021). <i>Album de statistique graphique</i> (1879–1899); Walker, <i>Statistical Atlas of the United States</i> (1874); García Cubas, <i>Atlas pintoresco e histórico de los Estados Unidos Mexicanos</i> (1885).</p>
+</section>
+
+<!-- ============ 15 · DEL INSTRUMENTO AL CRITERIO ============ -->
+<section class="slide papel" data-titulo="Del instrumento al criterio">
+  <div class="marco">
+    <div class="etiqueta reveal">Siglo XX a hoy</div>
+    <h2 class="reveal">Del instrumento al criterio</h2>
+    <p class="bajada reveal">Ya no basta con saber dibujar: hay que distinguir una gráfica buena de una mala, y una honesta de una tramposa.</p>
+    <div class="tiempo reveal escalonar" style="grid-template-columns:repeat(7,1fr);margin-top:70px">
+      <div class="punto pausa"><div class="cuando">1900–1950</div><div class="que">Era oscura<small>Tablas y precisión</small></div></div>
+      <div class="punto"><div class="cuando">1967</div><div class="que">Bertin<small><em>Sémiologie graphique</em>: las variables visuales</small></div></div>
+      <div class="punto"><div class="cuando">1977</div><div class="que">Tukey<small>Explorar con gráficas antes de probar</small></div></div>
+      <div class="punto"><div class="cuando">1983</div><div class="que">Tufte<small>Excelencia e integridad</small></div></div>
+      <div class="punto"><div class="cuando">2009–2016</div><div class="que">Few y Berinato<small>Pensamiento y contexto</small></div></div>
+      <div class="punto"><div class="cuando">2018</div><div class="que">Meeks<small>El oficio del ingeniero</small></div></div>
+      <div class="punto"><div class="cuando">2019</div><div class="que">Cairo<small><em>How Charts Lie</em></small></div></div>
+    </div>
+  </div>
+  <p class="fuente-slide">Friendly y Wainer (2021); Bertin (1967); Tukey (1977); Tufte (1983); Few (2009); Berinato (2016); Meeks (2018).</p>
+</section>
+
+<!-- ============ 16 · PARTE II ============ -->
+<section class="slide plano" data-titulo="II. Qué hace buena una gráfica">
+  <span class="numeral" style="right:110px;bottom:-130px">2</span>
+  <div class="marco" style="top:250px">
+    <div class="etiqueta reveal">Segunda parte</div>
+    <h2 class="reveal" style="font-size:180px">¿Qué hace buena<br>una gráfica?</h2>
+    <p class="bajada reveal" style="max-width:1200px">Tres respuestas que vale la pena poner a pelear: Tufte, Berinato y Few.</p>
+  </div>
+</section>
+
+<!-- ============ 17 · TUFTE: EXCELENCIA ============ -->
+<section class="slide papel" data-titulo="Tufte: excelencia">
+  <div class="marco" style="display:grid;grid-template-columns:640px 1fr;gap:90px">
+    <div>
+      <div class="etiqueta reveal">Edward Tufte · 1983</div>
+      <h2 class="mediano reveal">Excelencia gráfica</h2>
+      <blockquote class="cita reveal" style="margin-top:40px"><span class="marca">“</span>Above all else show the data.<span class="chico-t" style="display:block;margin-top:18px;font-weight:400">«Antes que nada, muestra los datos.»<br><em>The Visual Display of Quantitative Information</em></span></blockquote>
+      <p class="bajada reveal" style="font-size:32px;margin-top:46px">Excelencia: el mayor número de ideas, en el menor tiempo, con la menor tinta y en el menor espacio.</p>
+    </div>
+    <ol class="lista-num reveal escalonar" style="grid-template-columns:1fr;gap:14px;align-content:center">
+      <li>Mostrar los datos.</li>
+      <li>Hacer pensar en el contenido, no en el método ni en el diseño.</li>
+      <li>No distorsionar lo que dicen los datos.</li>
+      <li>Presentar muchos números en poco espacio.</li>
+      <li>Dar coherencia a conjuntos grandes.</li>
+      <li>Invitar al ojo a comparar.</li>
+      <li>Revelar los datos en varios niveles de detalle.</li>
+      <li>Servir a un propósito claro: describir, explorar, tabular o decorar.</li>
+      <li>Integrarse con el texto y con el análisis estadístico.</li>
+    </ol>
+  </div>
+  <p class="fuente-slide">Tufte, E. (1983). <i>The Visual Display of Quantitative Information</i>, cap. 1. Graphics Press.</p>
+</section>
+
+<!-- ============ 18 · TUFTE: FACTOR DE MENTIRA ============ -->
+<section class="slide papel" data-titulo="Tufte: factor de mentira">
+  <div class="marco" style="display:grid;grid-template-columns:1fr 640px;gap:80px">
+    <div>
+      <div class="etiqueta reveal">Tufte · integridad gráfica</div>
+      <h2 class="mediano reveal">El factor de mentira</h2>
+      <div class="reveal" style="margin-top:44px;display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center;font:400 34px/1.2 var(--f-texto)">
+        <span style="font:400 64px/1 var(--f-disp);color:var(--coral-osc)">FM =</span>
+        <span><span style="display:block;border-bottom:3px solid var(--tinta);padding-bottom:10px">tamaño del efecto en la gráfica</span><span style="display:block;padding-top:10px">tamaño del efecto en los datos</span></span>
+      </div>
+      <div class="prosa reveal" style="margin-top:44px"><p>Entre 0.95 y 1.05 la gráfica es fiel. Lejos de ahí, la forma dice otra cosa que los números.</p>
+        <p>PEMEX produjo 1,701 mil barriles diarios en 2019 y 1,875 en 2023: <b>+10.3%</b>. Recorta el eje y mira crecer la mentira.</p></div>
+      <div class="deslizador reveal" style="margin-top:34px;max-width:760px">
+        <label for="r-fm">El eje empieza en (miles de barriles diarios)</label>
+        <input type="range" id="r-fm" min="0" max="1650" value="0" step="50"><output id="o-fm-y">0</output>
+      </div>
+    </div>
+    <div class="reveal" style="display:flex;flex-direction:column;gap:20px">
+      <figure class="fig lamina" id="g-fm" style="width:640px;height:520px" aria-label="Barras de producción de PEMEX en 2019 y 2023"></figure>
+      <div class="tarjeta" style="display:flex;align-items:baseline;gap:20px;padding:24px 30px"><span style="font:700 20px/1 var(--f-texto);letter-spacing:.2em;text-transform:uppercase">Factor de mentira</span><output id="o-fm" style="font:400 96px/1 var(--f-disp);color:var(--azul)">1.0</output></div>
+    </div>
+  </div>
+  <p class="fuente-slide">Tufte (1983), cap. 2. Datos: PEMEX, Base de Datos Institucional (AEPSPEP6).</p>
+</section>
+
+<!-- ============ 19 · TUFTE: TINTA ============ -->
+<section class="slide papel" id="tinta" data-titulo="Tufte: tinta de datos">
+  <div class="demo">
+    <header><div class="etiqueta reveal">Tufte · proporción datos-tinta · demostración</div><h2 class="mediano reveal">Borra la tinta que no es dato</h2></header>
+    <figure class="fig reveal" id="g-tinta" aria-label="Tasa de homicidios por sexenio, con y sin adornos"></figure>
+    <aside class="reveal">
+      <div class="prosa"><p><b>Datos-tinta</b> = tinta que muestra datos ÷ tinta total. Tufte pide maximizarla: borrar lo que no informa y lo que repite.</p></div>
+      <div class="deslizador">
+        <label for="r-tinta">Borrar, paso a paso</label>
+        <input type="range" id="r-tinta" min="0" max="4" value="0" step="1">
+      </div>
+      <div class="preguntate"><b>Qué se borró</b><span id="o-tinta"></span></div>
+      <div class="trampa"><b>Ojo</b>El último paso no es neutro: el color coral ya cuenta una historia. Toda gráfica limpia sigue siendo una decisión.</div>
+    </aside>
+  </div>
+  <p class="fuente-slide">Tufte (1983), cap. 4. Datos: INEGI, defunciones por homicidio; CONAPO, proyecciones de población.</p>
+</section>
+
+<!-- ============ 20 · EL DEBATE DEL CHARTJUNK ============ -->
+<section class="slide papel" data-titulo="El debate del chartjunk">
+  <div class="marco">
+    <div class="etiqueta reveal">Un debate de cuarenta años</div>
+    <h2 class="reveal">¿El adorno es basura?</h2>
+    <div class="reveal escalonar" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:46px">
+      <div class="tarjeta neutra">
+        <div class="kicker" style="color:var(--tinta)">Contra el adorno</div>
+        <p style="margin-top:18px"><b>Tufte (1983)</b> bautiza el <em>chartjunk</em>: rellenos que vibran, rejillas pesadas y la decoración que convierte los datos en ornamento.</p>
+        <p style="margin-top:16px"><b>Su blanco favorito:</b> las gráficas ilustradas de Nigel Holmes para la revista <em>Time</em>, como «Monstrous Costs», donde las barras se vuelven un monstruo.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="kicker">La evidencia</div>
+        <p style="margin-top:18px"><b>Bateman y colegas (2010):</b> con gráficas al estilo Holmes, la gente interpretó igual de bien y las recordó mejor dos o tres semanas después.</p>
+        <p style="margin-top:16px"><b>Borkin y colegas (2013):</b> el color y las imágenes reconocibles hacen memorable una gráfica. <b>Few (2011)</b> responde: recordar no es entender.</p>
+      </div>
+    </div>
+    <p class="bajada reveal" style="margin-top:44px">La pregunta no es «adorno sí o no», sino para qué audiencia y con qué fin. El adorno que ayuda a recordar puede estorbar para comparar.</p>
+  </div>
+  <p class="fuente-slide">Tufte (1983); Holmes (1984); Bateman et al. (2010), CHI; Borkin et al. (2013), IEEE TVCG; Few (2011).</p>
+</section>
+
+<!-- ============ 21 · BERINATO: CUATRO TIPOS ============ -->
+<section class="slide papel" data-titulo="Berinato: dos preguntas">
+  <div class="marco" style="display:grid;grid-template-columns:600px 1fr;gap:90px">
+    <div>
+      <div class="etiqueta reveal">Scott Berinato · 2016</div>
+      <h2 class="mediano reveal">Dos preguntas antes de dibujar</h2>
+      <div class="prosa reveal" style="margin-top:36px">
+        <p>¿Lo que quiero mostrar es una <b>idea</b> o son <b>datos</b>?</p>
+        <p>¿Quiero <b>declarar</b> algo o <b>explorar</b>?</p>
+        <p class="azul">Cada cruce pide otras herramientas, otras habilidades y otro tiempo.</p>
+      </div>
+      <p class="chico-t reveal" style="margin-top:36px"><em>Good Charts</em> (HBR Press) y «Visualizations That Really Work», <em>Harvard Business Review</em>, junio de 2016.</p>
+    </div>
+    <div class="reveal" style="position:relative;padding:44px 0 0 54px">
+      <span class="eje-m" style="top:0;left:54px">Declarativa</span><span class="eje-m" style="top:0;right:0">Exploratoria</span>
+      <span class="eje-m" style="left:0;top:220px;transform:rotate(-90deg) translateX(-50%);transform-origin:left top">Conceptual</span>
+      <span class="eje-m" style="left:0;top:640px;transform:rotate(-90deg) translateX(-50%);transform-origin:left top">Basada en datos</span>
+      <div class="matriz escalonar" style="height:820px">
+        <div><h3>Ilustración de ideas</h3><p>Explicar un proceso o una estructura. Diagramas, metáforas visuales. Aquí manda el diseño.</p></div>
+        <div><h3>Generación de ideas</h3><p>Pizarrón y lluvia de ideas: dibujar para pensar en equipo.</p></div>
+        <div class="gana"><h3>Visualización cotidiana</h3><p>Afirmar algo con datos ante quien decide: la gráfica del informe, la del debate. Sencilla, clara, honesta.</p></div>
+        <div><h3>Descubrimiento visual</h3><p>Explorar datos para encontrar patrones o probar hipótesis. Aquí manda el análisis.</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="fuente-slide">Berinato, S. (2016). <i>Good Charts</i>. HBR Press; «Visualizations That Really Work», <i>Harvard Business Review</i>, junio de 2016.</p>
+</section>
+
+<!-- ============ 22 · BERINATO: LA MATRIZ ============ -->
+<section class="slide papel" data-titulo="Berinato: contexto y ejecución">
+  <div class="marco" style="display:grid;grid-template-columns:1fr 1000px;gap:90px">
+    <div>
+      <div class="etiqueta reveal">Berinato · la buena gráfica</div>
+      <h2 class="mediano reveal">Contexto más ejecución</h2>
+      <div class="prosa reveal" style="margin-top:36px">
+        <p>Una gráfica bien hecha puede fracasar si no sabe para quién es, dónde se verá y qué decisión debe ayudar a tomar.</p>
+        <p class="azul">Para Berinato, el contexto pesa tanto como el diseño.</p>
+      </div>
+    </div>
+    <div class="reveal" style="position:relative;padding:0 0 54px 54px">
+      <span class="eje-m" style="left:54px;bottom:0">Conciencia del contexto →</span>
+      <span class="eje-m" style="left:0;bottom:54px;transform:rotate(-90deg);transform-origin:left top;top:auto">Ejecución del diseño →</span>
+      <div class="matriz escalonar" style="height:840px">
+        <div><h3>Bonita, para nadie</h3><p>Buen diseño que no responde a la pregunta de quien la verá.</p></div>
+        <div class="gana"><h3>Buena gráfica</h3><p>Sabe su contexto y lo ejecuta bien.</p></div>
+        <div><h3>Ni una ni otra</h3><p>Ni el contexto ni la ejecución.</p></div>
+        <div><h3>Útil, mal hecha</h3><p>La idea correcta, ahogada en un mal diseño: ejes ilegibles, dos escalas.</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="fuente-slide">Berinato (2016), <i>Good Charts</i>. Los nombres de los cuadrantes, salvo «buena gráfica», son descripción propia.</p>
+</section>
+
+<!-- ============ 23 · FEW ============ -->
+<section class="slide papel" data-titulo="Few: ocho principios">
+  <div class="marco">
+    <div class="etiqueta reveal">Stephen Few · «Perceptual Zen», conferencia de Tableau, 2009</div>
+    <h2 class="reveal">Ocho principios de Stephen Few</h2>
+    <p class="bajada reveal" style="margin-top:20px">La buena visualización pasa el esfuerzo del cerebro a los ojos.</p>
+    <div class="reveal escalonar" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px">
+      <div class="tarjeta"><div class="kicker" style="font-size:48px">Simplificar</div><p style="margin-top:10px">Capturar la esencia de los datos, sin simplificar de más.</p></div>
+      <div class="tarjeta"><div class="kicker" style="font-size:48px">Comparar</div><p style="margin-top:10px">Lado a lado: la memoria no alcanza para comparar.</p></div>
+      <div class="tarjeta"><div class="kicker" style="font-size:48px">Atender</div><p style="margin-top:10px">Llevar la atención a lo que importa, no a lo accesorio.</p></div>
+      <div class="tarjeta"><div class="kicker" style="font-size:48px">Explorar</div><p style="margin-top:10px">Mirar sin una pregunta fija, para descubrir.</p></div>
+      <div class="tarjeta azul-borde"><div class="kicker" style="font-size:48px;color:var(--azul)">Ver de varias formas</div><p style="margin-top:10px">Los mismos datos desde varias vistas a la vez.</p></div>
+      <div class="tarjeta azul-borde"><div class="kicker" style="font-size:48px;color:var(--azul)">Preguntar por qué</div><p style="margin-top:10px">No solo qué pasa: por qué pasa. De ahí sale la acción.</p></div>
+      <div class="tarjeta azul-borde"><div class="kicker" style="font-size:48px;color:var(--azul)">Ser escéptico</div><p style="margin-top:10px">No quedarse con la primera respuesta.</p></div>
+      <div class="tarjeta azul-borde"><div class="kicker" style="font-size:48px;color:var(--azul)">Responder</div><p style="margin-top:10px">Compartir lo que se ve, para que otros actúen.</p></div>
+    </div>
+    <p class="chico-t reveal" style="margin-top:28px">Few los propuso para las herramientas de análisis; sirven igual para juzgar una gráfica. Fuente: blog de Tableau, 22 de julio de 2009.</p>
+  </div>
+</section>
+
+<!-- ============ COLOR · TEORÍA ============ -->
+<section class="slide papel" data-titulo="El color tiene un trabajo">
+  <div class="marco">
+    <div class="etiqueta reveal">El color · Claus Wilke y Scott Berinato</div>
+    <h2 class="reveal">El color tiene un trabajo</h2>
+    <p class="bajada reveal" style="margin-top:18px">Para Wilke, el color debe servir a un propósito, ser claro y no distraer. Tiene tres trabajos:</p>
+    <div class="reveal escalonar" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px">
+      <div class="tarjeta"><div class="kicker">Distinguir</div><h3>Grupos sin orden</h3><p>Un color por categoría. Funciona con tres a cinco; con ocho o diez, nadie empata colores y leyenda.</p></div>
+      <div class="tarjeta"><div class="kicker">Representar</div><h3>Valores</h3><p>Secuencial, de claro a oscuro, para magnitudes. Divergente, dos colores y un centro neutro, para lo que se aleja de un punto.</p></div>
+      <div class="tarjeta"><div class="kicker">Resaltar</div><h3>Lo que importa</h3><p>Gris para el contexto y un solo color de acento para el elemento que cuenta la historia.</p></div>
+    </div>
+    <div class="tarjeta azul-borde reveal" style="margin-top:32px;display:grid;grid-template-columns:330px 1fr 1fr;gap:44px;align-items:start;padding:28px 36px">
+      <div><div class="kicker" style="color:var(--azul)">Berinato</div><h3 style="margin-bottom:0">El color es énfasis</h3></div>
+      <p>Usa color intenso para que la idea principal pase al frente y atenúa lo demás. Cada elemento con color propio compite con esa idea, y el software, por defecto, pinta todo.</p>
+      <p>Si quieres contrastar, usa colores que contrasten: tonos claros y oscuros del mismo color se leen como un grupo, no como una comparación.</p>
+    </div>
+  </div>
+  <p class="fuente-slide">Wilke, C. O. (2019). <i>Fundamentals of Data Visualization</i>, cap. 4. O'Reilly; libre en clauswilke.com/dataviz. Berinato, S. (2016). <i>Good Charts</i>, HBR Press; extracto en <i>Computerworld</i>, junio de 2016.</p>
+</section>
+
+<!-- ============ COLOR · DEMOSTRACIÓN ============ -->
+<section class="slide papel" id="color" data-titulo="El color: demostración">
+  <div class="demo">
+    <header><div class="etiqueta reveal">El color · demostración con el mapa de homicidios</div><h2 class="mediano reveal">Los mismos datos, tres trabajos</h2></header>
+    <figure class="fig reveal" id="g-color" data-vision="normal" aria-label="Mapa de tasas de homicidio por entidad en 2025 con tres esquemas de color y simulación de daltonismo"></figure>
+    <aside class="reveal">
+      <div class="controles">
+        <div class="conmutador" role="group" aria-label="Esquema de color">
+          <button type="button" aria-pressed="true" data-color="arcoiris">Arcoíris</button>
+          <button type="button" aria-pressed="false" data-color="secuencial">Secuencial</button>
+          <button type="button" aria-pressed="false" data-color="resaltar">Resaltar</button>
+        </div>
+        <div class="conmutador" role="group" aria-label="Cómo lo ve" style="margin-top:14px">
+          <button type="button" aria-pressed="true" data-vision="normal">Visión normal</button>
+          <button type="button" aria-pressed="false" data-vision="deuteranopia">Deuteranopía</button>
+          <button type="button" aria-pressed="false" data-vision="grises">Grises</button>
+        </div>
+      </div>
+      <div class="trampa"><b>La trampa</b>El arcoíris no tiene orden: su luminosidad sube y baja, y en escala de grises tramos distintos se ven iguales. Wilke lo llama una escala no monótona.</div>
+      <div class="preguntate"><b>Pregúntate</b>¿Lo leería alguien con daltonismo? Cerca de 8% de los hombres y 0.5% de las mujeres tienen alguna deficiencia de color.</div>
+    </aside>
+  </div>
+  <p class="fuente-slide">Datos: INEGI, defunciones por homicidio por entidad de ocurrencia; CONAPO, población. Wilke (2019), cap. 19. Deuteranopía simulada con la matriz de Machado, Oliveira y Fernandes (2009).</p>
+</section>
+
+<!-- ============ 24 · PARTE III ============ -->
+<section class="slide plano" data-titulo="III. Cómo mienten">
+  <span class="numeral" style="right:110px;bottom:-130px">3</span>
+  <div class="marco" style="top:250px">
+    <div class="etiqueta reveal">Tercera parte</div>
+    <h2 class="reveal" style="font-size:180px">Cómo mienten<br>las gráficas</h2>
+    <p class="bajada reveal" style="max-width:1300px">Few pide ser escépticos. Alberto Cairo nos dice de qué: <em>How Charts Lie</em> (2019).</p>
+  </div>
+</section>
+
+<!-- ============ 25 · LAS CINCO MENTIRAS ============ -->
+<section class="slide papel" data-titulo="Las cinco mentiras">
+  <div class="marco">
+    <div class="etiqueta reveal">Alberto Cairo · How Charts Lie</div>
+    <h2 class="reveal">Cinco formas de mentir sin un solo número falso</h2>
+    <div class="reveal escalonar" style="display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:60px">
+      <div class="tarjeta"><div class="kicker">01</div><h3>Mal diseño</h3><p>Ejes recortados, ventanas escogidas, áreas que exageran.</p><p class="chico-t" style="margin-top:14px">Caso: PEMEX</p></div>
+      <div class="tarjeta"><div class="kicker">02</div><h3>Datos dudosos</h3><p>Una fuente conveniente, cifras preliminares.</p><p class="chico-t" style="margin-top:14px">Caso: homicidios, SESNSP contra INEGI</p></div>
+      <div class="tarjeta"><div class="kicker">03</div><h3>Datos insuficientes</h3><p>Totales sin denominador, periodos desiguales.</p><p class="chico-t" style="margin-top:14px">Caso: sexenios</p></div>
+      <div class="tarjeta"><div class="kicker">04</div><h3>Incertidumbre oculta</h3><p>Un punto sin su margen de error.</p><p class="chico-t" style="margin-top:14px">Caso: ENCIG y el debate</p></div>
+      <div class="tarjeta"><div class="kicker">05</div><h3>Patrones engañosos</h3><p>Ver lo que se quería ver.</p><p class="chico-t" style="margin-top:14px">Caso: el mapa de homicidios</p></div>
+    </div>
+    <p class="bajada reveal" style="margin-top:56px">Cada mentira trae su defensa, y al final, la vacuna: aprender a leer una gráfica antes de creerle.</p>
+  </div>
+  <p class="fuente-slide">Cairo, A. (2019). <i>How Charts Lie</i>. W. W. Norton.</p>
+</section>
+
+<!-- ============ 26 · MENTIRA 1: PEMEX ============ -->
+<section class="slide papel" id="m1" data-titulo="1 · Mal diseño">
+  <div class="demo">
+    <header><div class="etiqueta reveal">Mentira 1 · Mal diseño</div><h2 class="mediano reveal">¿PEMEX se desploma o se recupera?</h2></header>
+    <figure class="fig reveal" id="g-pemex" aria-label="Producción de crudo y condensados de PEMEX, 1990 a 2025"></figure>
+    <aside class="reveal">
+      <div class="controles">
+        <div class="deslizador"><label for="r-pemex-y">El eje empieza en</label><input type="range" id="r-pemex-y" min="0" max="1600" value="0" step="50"><output id="o-pemex-y">0</output></div>
+        <div class="deslizador"><label for="r-pemex-t">Desde el año</label><input type="range" id="r-pemex-t" min="1990" max="2020" value="1990" step="1"><output id="o-pemex-t">1990</output></div>
+      </div>
+      <div class="trampa"><b>La trampa</b>Recortar el eje vuelve una variación de 10% un cambio que llena la pantalla. Desde 2019 parece recuperación; desde 2004, colapso.</div>
+      <div class="preguntate"><b>Pregúntate</b>¿Dónde empieza el eje y por qué? ¿Qué pasaba antes del primer año que me muestran?</div>
+      <button type="button" class="boton ver-codigo" data-caso="pemex" data-titulo="PEMEX: la versión honesta">Código R · Python</button>
+    </aside>
+  </div>
+  <p class="fuente-slide">Datos: PEMEX, Base de Datos Institucional (AEPSPEP6). Marco: Cairo (2019), <i>How Charts Lie</i>, cap. 2.</p>
+</section>
+
+<!-- ============ 27 · MENTIRA 2: FUENTES ============ -->
+<section class="slide papel" id="m2" data-titulo="2 · Datos dudosos">
+  <div class="demo">
+    <header><div class="etiqueta reveal">Mentira 2 · Datos dudosos</div><h2 class="mediano reveal">¿Cuántos homicidios hubo en 2025?</h2></header>
+    <figure class="fig reveal" id="g-fuentes" aria-label="Homicidios en México 2015 a 2025 según INEGI y SESNSP"></figure>
+    <aside class="reveal">
+      <div class="controles"><div class="conmutador" role="group" aria-label="Fuente">
+        <button type="button" aria-pressed="true" data-fuente="sesnsp">SESNSP</button>
+        <button type="button" aria-pressed="false" data-fuente="inegi">INEGI</button>
+        <button type="button" aria-pressed="false" data-fuente="ambas">Ambas</button>
+      </div></div>
+      <div class="prosa"><p>El INEGI cuenta certificados de defunción; el SESNSP, víctimas en las carpetas que abren las fiscalías.</p></div>
+      <div class="trampa"><b>La trampa</b>Escoger la fuente conveniente sin decir que hay otra. En 2025 el SESNSP baja 21% y el INEGI 14%, y el INEGI aún subirá con registros tardíos.</div>
+      <div class="preguntate"><b>Pregúntate</b>¿Quién contó, cómo y para qué? ¿Hay otra fuente? ¿La cifra es definitiva?</div>
+      <button type="button" class="boton ver-codigo" data-caso="fuentes" data-titulo="Dos fuentes: la versión honesta">Código R · Python</button>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 28 · MENTIRA 3: SEXENIOS ============ -->
+<section class="slide papel" id="m3" data-titulo="3 · Datos insuficientes">
+  <div class="demo">
+    <header><div class="etiqueta reveal">Mentira 3 · Datos insuficientes</div><h2 class="mediano reveal">¿Qué sexenio fue el más violento?</h2></header>
+    <figure class="fig reveal" id="g-sexenios" aria-label="Homicidios por sexenio: total, promedio anual y tasa"></figure>
+    <aside class="reveal">
+      <div class="controles">
+        <div class="conmutador" role="group" aria-label="Medida">
+          <button type="button" aria-pressed="true" data-medida="total">Total</button>
+          <button type="button" aria-pressed="false" data-medida="promedio">Por año</button>
+          <button type="button" aria-pressed="false" data-medida="tasa">Tasa</button>
+        </div>
+        <label class="casilla"><input type="checkbox" id="c-incompletos" checked> Incluir sexenios incompletos</label>
+      </div>
+      <div class="trampa"><b>La trampa</b>Comparar totales de periodos de distinta duración, o un país de 85 millones con uno de 133. El sexenio en curso parece el más pacífico porque lleva un año.</div>
+      <div class="preguntate"><b>Pregúntate</b>¿Comparado con qué? ¿Los periodos duran lo mismo? ¿Por qué ese denominador?</div>
+      <button type="button" class="boton ver-codigo" data-caso="sexenios" data-titulo="Sexenios: la versión honesta">Código R · Python</button>
+    </aside>
+  </div>
+  <p class="fuente-slide">Datos: INEGI, defunciones por homicidio por año de registro; CONAPO, proyecciones de población. Marco: Cairo (2019), cap. 4.</p>
+</section>
+
+<!-- ============ 29 · MENTIRA 4: ENCIG ============ -->
+<section class="slide papel" id="m4" data-titulo="4 · Incertidumbre">
+  <div class="demo">
+    <header><div class="etiqueta reveal">Mentira 4 · Incertidumbre oculta · regreso al arranque</div><h2 class="mediano reveal">El 57.9%, con todo lo que no se mostró</h2></header>
+    <figure class="fig reveal" id="g-encig" aria-label="Satisfacción con servicios de salud por institución, con intervalos de confianza"></figure>
+    <aside class="reveal">
+      <div class="controles"><div class="conmutador" role="group" aria-label="Capas">
+        <button type="button" aria-pressed="true" data-capa="0">Punto</button>
+        <button type="button" aria-pressed="false" data-capa="1">+ intervalo</button>
+        <button type="button" aria-pressed="false" data-capa="2">+ usuarios</button>
+      </div></div>
+      <div class="trampa"><b>La trampa</b>El 57.9% es del antiguo IMSS-Prospera, un programa rural, medido con una encuesta urbana: unos 503 mil usuarios, intervalo de 51.5% a 64.3%. Otro año, otra institución, otra población. Verificado MX la calificó de engañosa.</div>
+      <div class="preguntate"><b>Pregúntate</b>¿Qué tan seguro es el número? ¿Cuántos casos hay detrás? ¿Se midió igual?</div>
+      <button type="button" class="boton ver-codigo" data-caso="encig" data-titulo="ENCIG: la versión honesta">Código R · Python</button>
+    </aside>
+  </div>
+  <p class="fuente-slide">Datos: INEGI, ENCIG 2019 y 2023, intervalos al 90%. Verificado MX. Marco: Cairo (2019), cap. 5.</p>
+</section>
+
+<!-- ============ 30 · MENTIRA 5: MAPA ============ -->
+<section class="slide papel" id="m5" data-titulo="5 · Patrones engañosos">
+  <div class="demo">
+    <header><div class="etiqueta reveal">Mentira 5 · Patrones engañosos</div><h2 class="mediano reveal">¿Dónde hay violencia o dónde hay gente?</h2></header>
+    <figure class="fig reveal" id="g-mapa" aria-label="Mapa de homicidios por entidad en 2025, en conteo o en tasa"></figure>
+    <aside class="reveal">
+      <div class="controles"><div class="conmutador" role="group" aria-label="Medida del mapa">
+        <button type="button" aria-pressed="true" data-mapa="conteo">Conteo</button>
+        <button type="button" aria-pressed="false" data-mapa="tasa">Por 100 mil habitantes</button>
+      </div></div>
+      <div class="trampa"><b>La trampa</b>Un mapa de conteos casi siempre es un mapa de población. Y el área engaña: un estado grande y poco poblado domina la vista aunque su tasa sea baja.</div>
+      <div class="preguntate"><b>Pregúntate</b>¿Lo que veo es el fenómeno o la población? ¿Qué patrón buscaba quien hizo la gráfica?</div>
+      <button type="button" class="boton ver-codigo" data-caso="mapa" data-titulo="Mapa: la versión honesta">Código R · Python</button>
+    </aside>
+  </div>
+  <p class="fuente-slide">Datos: INEGI, defunciones por homicidio por entidad de ocurrencia; CONAPO, población. Marco: Cairo (2019), cap. 6.</p>
+</section>
+
+<!-- ============ 31a · CAIRO: ANDAMIAJE Y CODIFICACIÓN ============ -->
+<section class="slide papel" id="andamiaje" data-titulo="Andamiaje y codificación">
+  <div class="demo">
+    <header><div class="etiqueta reveal">La vacuna de Cairo · How Charts Lie, capítulo 1</div><h2 class="mediano reveal">Primero el andamiaje, luego los datos</h2></header>
+    <figure class="fig reveal" id="g-andamiaje" aria-label="Producción de PEMEX: el andamiaje de la gráfica separado de la codificación de los datos"></figure>
+    <aside class="reveal">
+      <div class="controles"><div class="conmutador" role="group" aria-label="Capa">
+        <button type="button" aria-pressed="true" data-modo="andamiaje">Andamiaje</button>
+        <button type="button" aria-pressed="false" data-modo="codificacion">Codificación</button>
+        <button type="button" aria-pressed="false" data-modo="ambas">Las dos</button>
+      </div></div>
+      <div class="tarjeta" style="padding:22px 28px"><h3 style="margin:0 0 8px">Andamiaje</h3><p>Título, descripción, ejes, escalas, unidades, leyenda, fuente y notas. Dice <b>cómo</b> leer.</p></div>
+      <div class="tarjeta azul-borde" style="padding:22px 28px"><h3 style="margin:0 0 8px">Codificación visual</h3><p>Las marcas y sus propiedades: posición, longitud, área, ángulo, color. Son <b>los datos</b>.</p></div>
+      <div class="preguntate"><b>La regla</b>No mires el dibujo hasta leer el andamiaje. Casi todas las mentiras de hoy se escondían ahí.</div>
+    </aside>
+  </div>
+  <p class="fuente-slide">Cairo (2019), <i>How Charts Lie</i>, cap. 1. Datos: PEMEX, Base de Datos Institucional (AEPSPEP6).</p>
+</section>
+
+<!-- ============ 31b · CAIRO: CÓMO INOCULARSE ============ -->
+<section class="slide papel" data-titulo="Cómo inocularse">
+  <div class="marco">
+    <div class="etiqueta reveal">La vacuna de Cairo</div>
+    <h2 class="reveal">Cómo inocularse</h2>
+    <p class="bajada reveal" style="margin-top:20px">Cairo no pide desconfiar de toda gráfica, sino leerla con cuidado. Cuatro hábitos:</p>
+    <div class="reveal escalonar" style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:50px">
+      <div class="tarjeta"><div class="kicker">Leer</div><h3>Antes de ver</h3><p>Título, escalas, unidades, leyenda y fuente, antes que el patrón.</p></div>
+      <div class="tarjeta"><div class="kicker">Decodificar</div><h3>Qué es cada marca</h3><p>¿Qué variable va en la posición, cuál en el tamaño, cuál en el color? ¿La forma respeta la proporción?</p></div>
+      <div class="tarjeta"><div class="kicker">Rastrear</div><h3>De dónde vienen</h3><p>Quién produjo los datos, cómo y para qué. Sin fuente no hay gráfica.</p></div>
+      <div class="tarjeta azul-borde"><div class="kicker" style="color:var(--azul)">Dudar de ti</div><h3>Tu primera impresión</h3><p>Sospecha más de la gráfica que confirma lo que ya creías. Antes de compartirla, verifícala.</p></div>
+    </div>
+    <p class="bajada reveal" style="margin-top:46px">Una gráfica no cierra una discusión: la abre. Bien leída, es de las mejores herramientas para razonar que tenemos.</p>
+  </div>
+  <p class="fuente-slide">Síntesis propia a partir de Cairo (2019), <i>How Charts Lie</i>.</p>
+</section>
+
+<!-- ============ 31 · DEFENSA ============ -->
+<section class="slide papel" data-titulo="Cómo protegerse">
+  <div class="marco">
+    <div class="etiqueta reveal">Cómo protegerse</div>
+    <h2 class="reveal">Seis preguntas antes de creerle a una gráfica</h2>
+    <ol class="lista-num reveal escalonar" style="grid-template-columns:1fr 1fr;margin-top:60px;gap:34px 80px">
+      <li><span>¿Dónde empiezan los ejes y qué periodo se escogió?<small>Mal diseño</small></span></li>
+      <li><span>¿Quién contó, cómo y para qué?<small>Datos dudosos</small></span></li>
+      <li><span>¿Comparado con qué, y por qué ese denominador?<small>Datos insuficientes</small></span></li>
+      <li><span>¿Qué tan seguro es el número y cuántos casos hay detrás?<small>Incertidumbre</small></span></li>
+      <li><span>¿El patrón está en los datos o en mi cabeza?<small>Patrones engañosos</small></span></li>
+      <li><span class="azul"><b>¿Me convence porque es cierta o porque dice lo que quería oír?</b><small>La más difícil, según Cairo</small></span></li>
+    </ol>
+  </div>
+  <p class="fuente-slide">Preguntas de defensa a partir de Cairo (2019), <i>How Charts Lie</i>, caps. 2 a 6.</p>
+</section>
+
+<!-- ============ 32 · DETECTIVE ============ -->
+<section class="slide papel" data-titulo="Detective">
+  <div class="marco" style="top:70px;bottom:60px">
+    <div class="etiqueta">Ejercicio · en equipos o en salas de Zoom</div>
+    <h2 class="chico">Detective: seis gráficas, seis trampas</h2>
+    <div id="casos"></div>
+  </div>
+  <p class="fuente-slide">Gráficas reconstruidas con datos de PEMEX, SESNSP, INEGI (defunciones y ENCIG), y de Playfair y Nightingale vía HistData.</p>
+</section>
+
+<!-- ============ 33 · PARTE IV ============ -->
+<section class="slide plano" data-titulo="IV. Del dibujante al ingeniero">
+  <span class="numeral" style="right:110px;bottom:-130px">4</span>
+  <div class="marco" style="top:250px">
+    <div class="etiqueta reveal">Cuarta parte</div>
+    <h2 class="reveal" style="font-size:180px">Del dibujante<br>al ingeniero</h2>
+    <p class="bajada reveal" style="max-width:1300px">¿Quién hace hoy lo que hicieron Playfair, Nightingale, Minard y Du Bois?</p>
+  </div>
+</section>
+
+<!-- ============ 34 · MEEKS: EL OFICIO ============ -->
+<section class="slide papel" data-titulo="Meeks: el oficio">
+  <div class="marco">
+    <div class="etiqueta reveal">Elijah Meeks · «What is a Senior Data Visualization Engineer?», 2018</div>
+    <h2 class="reveal">El visualization engineer</h2>
+    <p class="bajada reveal" style="margin-top:20px">Construye vistas de datos para quienes deciden. No responde una pregunta: sirve a una audiencia.</p>
+    <div class="reveal escalonar" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:50px">
+      <div class="tarjeta"><div class="kicker">Técnica</div><p style="margin-top:12px">Poder reproducir cualquier método. Las mejores aplicaciones combinan varias formas de visualizar a la vez.</p></div>
+      <div class="tarjeta"><div class="kicker">Teoría</div><p style="margin-top:12px">Entender por qué funciona una codificación (color, tamaño, conexión), no repetir «los pasteles son malos».</p></div>
+      <div class="tarjeta azul-borde"><div class="kicker" style="color:var(--azul)">Práctica</div><p style="margin-top:12px">Pensarse primero como diseñador: descubrir qué necesita de verdad quien va a leer.</p></div>
+    </div>
+    <blockquote class="reveal" style="margin-top:46px;font:300 40px/1.3 var(--f-texto)"><span class="coral-t" style="font:400 60px/1 var(--f-disp)">“</span>Data visualization is fundamentally combinatorial. <span class="chico-t">«La visualización es, en el fondo, combinatoria.» Meeks, 2018.</span></blockquote>
+  </div>
+  <p class="fuente-slide">Meeks, E. (2018). «What is a Senior Data Visualization Engineer?». Medium, 13 de febrero de 2018.</p>
+</section>
+
+<!-- ============ 35 · MEEKS: CUÁNDO HACE FALTA ============ -->
+<section class="slide papel" data-titulo="Meeks: cuándo hace falta">
+  <div class="marco">
+    <div class="etiqueta reveal">Meeks · ¿cuándo hace falta uno?</div>
+    <h2 class="reveal">Tres situaciones</h2>
+    <div class="reveal escalonar" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:50px">
+      <div class="tarjeta"><div class="kicker">01</div><h3>Muchas audiencias</h3><p>Aplicaciones grandes para públicos que no comparten contexto ni conocimiento del tema.</p></div>
+      <div class="tarjeta"><div class="kicker">02</div><h3>Confiar en algoritmos</h3><p>Ver sistemas complejos y modelos de aprendizaje automático, para que quien decide pueda confiar en ellos. En 2018 lo vio como la gran área de crecimiento.</p></div>
+      <div class="tarjeta"><div class="kicker">03</div><h3>Prototipos</h3><p>Piezas a la medida, donde hay que saber qué reglas se pueden doblar.</p></div>
+    </div>
+    <p class="bajada reveal" style="margin-top:56px;max-width:1600px">Del Estado que aprendía a verse en el siglo XIX al que hoy necesita auditar sus algoritmos: el mismo oficio, a otra escala.</p>
+  </div>
+  <p class="fuente-slide">Meeks, E. (2018). «What is a Senior Data Visualization Engineer?». Medium, 13 de febrero de 2018.</p>
+</section>
+
+<!-- ============ 36 · CIERRE: SEGUNDO VOTO ============ -->
+<section class="slide plano" data-titulo="Cierre: segundo voto">
+  <div class="marco" style="top:200px">
+    <div class="etiqueta reveal">Volvemos al principio</div>
+    <h2 class="reveal" style="font-size:150px">¿Y ahora? ¿Te convence<br>la gráfica del debate?</h2>
+    <div class="voto reveal" style="margin-top:56px" role="group" aria-label="Voto final">
+      <button type="button" aria-pressed="false" data-voto="si" style="background:var(--crema)">Me convence</button>
+      <button type="button" aria-pressed="false" data-voto="no" style="background:var(--crema)">No me convence</button>
+    </div>
+    <p class="bajada reveal" id="n-voto" aria-live="polite" style="min-height:60px"></p>
+  </div>
+</section>
+
+<!-- ============ 37 · TAREA Y LECTURAS ============ -->
+<section class="slide papel" data-titulo="Tarea">
+  <div class="marco" style="display:grid;grid-template-columns:1fr 640px;gap:90px">
+    <div>
+      <div class="etiqueta reveal">Para la sesión 2</div>
+      <h2 class="mediano reveal">Tarea: una gráfica horrible</h2>
+      <p class="bajada reveal" style="font-size:34px;margin-top:20px">De política pública mexicana: un gobierno, un partido, un medio o una ONG.</p>
+      <ol class="lista-num reveal escalonar" style="margin-top:40px">
+        <li>Diagnóstico: ¿cuál de las cinco mentiras comete? Usa las preguntas de defensa.</li>
+        <li>Consigue los datos de la fuente original.</li>
+        <li>Rediséñala en R (ggplot2) o en Python (plotnine) con el tema del curso.</li>
+        <li>Entrega: la original, tu diagnóstico en media cuartilla, tu versión y el código.</li>
+      </ol>
+      <p class="chico-t reveal" style="margin-top:26px">En la sesión 8 compararás tu diagnóstico con el de una IA.</p>
+    </div>
+    <div class="tarjeta azul-borde reveal" style="align-self:center">
+      <div class="kicker" style="color:var(--azul)">Para leer</div>
+      <ul style="list-style:none;margin-top:20px;display:grid;gap:18px;font:400 24px/1.45 var(--f-texto)">
+        <li>Cairo, <em>How Charts Lie</em> (2019): introducción y capítulo 1. En español: <em>Cómo mienten los gráficos</em>.</li>
+        <li>Morris, <em>The Scholar Denied</em> (2015): introducción, para la discusión sobre Du Bois.</li>
+        <li><a href="../../recursos/genealogia/">Genealogía de la visualización</a>, para la historia completa.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 38 · FUENTES ============ -->
+<section class="slide papel" data-titulo="Fuentes">
+  <div class="marco" style="top:72px;bottom:56px">
+    <div class="etiqueta">Fuentes</div>
+    <h2 class="chico">De dónde sale cada cosa</h2>
+    <div class="refs" style="margin-top:26px">
+      <h3>Datos</h3>
+      <ul>
+        <li><b>PEMEX</b>, Base de Datos Institucional (AEPSPEP6): crudo y condensados, 1990–2025.</li>
+        <li><b>INEGI</b>, defunciones por homicidio por año de ocurrencia y de registro, 1990–2025, y por entidad, 2025. <b>SESNSP</b>, víctimas de homicidio doloso, corte de octubre de 2026. <b>CONAPO</b>, proyecciones de población.</li>
+        <li><b>INEGI, ENCIG</b> 2019–2023, con intervalos al 90% (solo localidades de 100 mil habitantes o más). <b>Verificado MX</b>, primer debate presidencial de 2024.</li>
+        <li><b>Playfair</b> (trigo y salarios, 1821) y <b>Nightingale</b>: paquete HistData de R. Láminas de dominio público vía Wikimedia Commons y la Biblioteca del Congreso de EE. UU.</li>
+      </ul>
+      <h3>Historia</h3>
+      <ul>
+        <li>Hacking, I. (1990). <em>The Taming of Chance</em>. Cambridge University Press.</li>
+        <li>Friendly, M. y Wainer, H. (2021). <em>A History of Data Visualization and Graphic Communication</em>. Harvard University Press.</li>
+        <li>Morris, A. (2015). <em>The Scholar Denied</em>. University of California Press.</li>
+        <li>Battle-Baptiste, W. y Rusert, B. (2018). <em>W. E. B. Du Bois's Data Portraits</em>. Princeton Architectural Press.</li>
+      </ul>
+      <h3>Criterio</h3>
+      <ul>
+        <li>Tufte, E. (1983). <em>The Visual Display of Quantitative Information</em>. Graphics Press.</li>
+        <li>Holmes, N. (1984). <em>Designer's Guide to Creating Charts and Diagrams</em>. Watson-Guptill.</li>
+        <li>Bateman, S. et al. (2010). «Useful Junk?». <em>CHI 2010</em>. Borkin, M. et al. (2013). «What Makes a Visualization Memorable?». <em>IEEE TVCG</em>.</li>
+        <li>Berinato, S. (2016). <em>Good Charts</em>. HBR Press; «Visualizations That Really Work», <em>HBR</em>, junio de 2016.</li>
+        <li>Few, S. (2009). «Perceptual Zen», reseñada en el blog de Tableau: <a href="https://www.tableau.com/blog/stephen-few-data-visualization">tableau.com/blog</a>.</li>
+        <li>Wilke, C. O. (2019). <em>Fundamentals of Data Visualization</em>. O'Reilly. <a href="https://clauswilke.com/dataviz/">clauswilke.com/dataviz</a>.</li>
+        <li>Machado, G., Oliveira, M. y Fernandes, L. (2009). «A Physiologically-based Model for Simulation of Color Vision Deficiency». <em>IEEE TVCG</em>.</li>
+        <li>Cairo, A. (2019). <em>How Charts Lie</em>. W. W. Norton.</li>
+        <li>Meeks, E. (2018). «What is a Senior Data Visualization Engineer?». <a href="https://medium.com/@Elijah_Meeks/what-is-a-senior-data-visualization-engineer-eb032996297">Medium</a>.</li>
+      </ul>
+    </div>
+    <p class="chico-t" style="position:absolute;bottom:0;font-size:17px">TC5032 · Edición Coral de la sesión 1 · Material preparado con ayuda de agentes de IA y revisado por el profesor. <a href="index.html">Ver la versión de página larga</a>.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- cromo: fuera del escenario, no escala con las diapositivas -->
+<div class="cromo progreso" aria-hidden="true"></div>
+<nav class="cromo navegador" aria-label="Navegación">
+  <button type="button" id="anterior" aria-label="Diapositiva anterior">←</button>
+  <span class="contador" id="contador" aria-live="polite"></span>
+  <button type="button" id="siguiente" aria-label="Diapositiva siguiente">→</button>
+</nav>
+<div class="tip" role="tooltip"></div>
+<dialog id="dlg-codigo" aria-label="Código de la versión honesta">
+  <header><h2></h2><button type="button" data-l="r">R · ggplot2</button><button type="button" data-l="py">Python · plotnine</button><button type="button" class="cerrar" aria-label="Cerrar">×</button></header>
+  <pre><code></code></pre>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="datos.js"></script>
+<script src="coral.js"></script>
+<script>
+/* === CONTROLADOR DE DIAPOSITIVAS ===
+   Escala el escenario de 1920×1080 a la ventana, y navega con teclado, botones,
+   rueda y gestos. La dirección #/n permite volver a una diapositiva al recargar. */
+class Presentacion {
+  constructor() {
+    this.slides = [...document.querySelectorAll(".slide")];
+    this.stage = document.getElementById("deckStage");
+    this.actual = 0;
+    this.escalar();
+    addEventListener("resize", () => this.escalar());
+    this.teclado(); this.gestos();
+    document.getElementById("anterior").addEventListener("click", () => this.ir(this.actual - 1));
+    document.getElementById("siguiente").addEventListener("click", () => this.ir(this.actual + 1));
+    addEventListener("hashchange", () => this.ir(this.desdeHash(), false));
+    this.ir(this.desdeHash(), false);
+  }
+  escalar() {
+    const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+    this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+  }
+  desdeHash() { const n = parseInt(location.hash.replace("#/", ""), 10); return Number.isFinite(n) ? n - 1 : 0; }
+  ir(i, conHash = true) {
+    i = Math.max(0, Math.min(this.slides.length - 1, i));
+    this.actual = i;
+    this.slides[i].querySelectorAll("svg").forEach(marcar);  // al entrar, la gráfica actual sí se anima
+    this.slides.forEach((s, j) => { s.classList.toggle("active", j === i); s.classList.toggle("visible", j === i); s.setAttribute("aria-hidden", String(j !== i)); });
+    document.getElementById("contador").textContent = `${String(i + 1).padStart(2, "0")} / ${this.slides.length}`;
+    document.querySelector(".progreso").style.width = ((i + 1) / this.slides.length * 100) + "%";
+    document.title = `${this.slides[i].dataset.titulo} · Sesión 1 · TC5032`;
+    if (conHash && location.hash !== `#/${i + 1}`) history.replaceState(null, "", `#/${i + 1}`);
+    d3.select(".tip").style("opacity", 0);
+  }
+  ocupado(ev) {
+    return document.querySelector("dialog[open]") || ev.target.closest?.("input, textarea, select");
+  }
+  teclado() {
+    addEventListener("keydown", ev => {
+      if (this.ocupado(ev) || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      if (ev.key === " " && ev.target.closest?.("button")) return;
+      const sig = ["ArrowRight", "ArrowDown", "PageDown", " "].includes(ev.key);
+      const ant = ["ArrowLeft", "ArrowUp", "PageUp"].includes(ev.key);
+      if (ev.key === "Home") this.ir(0);
+      else if (ev.key === "End") this.ir(this.slides.length - 1);
+      else if (sig || ant) this.ir(this.actual + (sig ? 1 : -1));
+      else return;
+      ev.preventDefault();
+    });
+  }
+  gestos() {
+    let x0 = null, espera = 0;
+    addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    addEventListener("touchend", e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 60 && !e.target.closest("input")) this.ir(this.actual + (dx < 0 ? 1 : -1));
+    });
+    addEventListener("wheel", e => {
+      if (document.querySelector("dialog[open]") || Math.abs(e.deltaY) < 30 || Date.now() < espera) return;
+      espera = Date.now() + 800;
+      this.ir(this.actual + (e.deltaY > 0 ? 1 : -1));
+    }, { passive: true });
+  }
+}
+
+/* === MOTION: índices de escalonado y animación de las gráficas ===
+   --i numera los bloques .reveal de cada diapositiva; --j, las piezas de cada grupo.
+   Un MutationObserver marca cada gráfica que d3 dibuja (o redibuja) para animarla;
+   lo que se redibuja en la diapositiva visible (por un control) no se anima. */
+function indices() {
+  document.querySelectorAll(".slide").forEach(sl => {
+    sl.querySelectorAll(".reveal").forEach((el, i) => el.style.setProperty("--i", i));
+    sl.querySelectorAll(".escalonar, #casos, .con-pines").forEach(gr =>
+      [...gr.children].filter(c => c.tagName !== "IMG").forEach((c, j) => c.style.setProperty("--j", j)));
+  });
+}
+function marcar(svg) {
+  const vb = svg.viewBox.baseVal, cuenta = {};
+  const k = (el, clase) => { cuenta[clase] = (cuenta[clase] ?? -1) + 1; el.classList.add(clase); el.style.setProperty("--k", cuenta[clase]); };
+  svg.querySelectorAll("rect").forEach(r => {
+    const w = r.width.baseVal.value, h = r.height.baseVal.value;
+    if (w > vb.width * 0.8) k(r, "m-area");
+    else if (r.x.baseVal.value === 0 && w > h) k(r, "m-barra-h");
+    else k(r, "m-barra");
+  });
+  svg.querySelectorAll("path").forEach(pa => {
+    if (pa.getAttribute("fill") === "none") { pa.setAttribute("pathLength", "1"); k(pa, "m-linea"); }
+    else k(pa, "m-area");
+  });
+  svg.querySelectorAll("circle").forEach(c => k(c, "m-punto"));
+  svg.querySelectorAll("line").forEach(l => k(l, "m-area"));
+  svg.querySelectorAll("text").forEach(t => t.classList.add("m-texto"));
+}
+const observador = new MutationObserver(registros => {
+  registros.forEach(r => r.addedNodes.forEach(n => {
+    if (n.closest?.(".slide")?.classList.contains("visible")) return;  // redibujo por un control: sin animación
+    if (n.nodeName === "svg") marcar(n);
+    else n.querySelectorAll?.("svg").forEach(marcar);
+  }));
+});
+document.querySelectorAll("#deckStage svg").forEach(marcar);
+observador.observe(document.getElementById("deckStage"), { childList: true, subtree: true });
+indices();
+new Presentacion();
+</script>
+</body>
+</html>

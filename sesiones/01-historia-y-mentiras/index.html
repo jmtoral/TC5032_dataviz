@@ -90,21 +90,21 @@
   <div class="dos">
     <div class="prosa">
       <p>Playfair era ingeniero, especulador y propagandista. En su <i>Atlas comercial y político</i> (1786) dibujó por primera vez series de tiempo para defender una política: la balanza comercial de Inglaterra.</p>
-      <p>En 1821 quiso mostrar que el trigo nunca había sido tan barato para un trabajador. Dibujó el precio del trigo (barras) y el salario semanal (línea) con <b>dos escalas distintas</b> en la misma gráfica.</p>
-      <p><b>Mueve la escala del salario.</b> Con dos ejes, quien dibuja decide si los salarios «alcanzan» al trigo o se quedan atrás.</p>
+      <p>En 1821 quiso mostrar que el trigo nunca había sido tan barato para un trabajador. Dibujó el precio del trigo (barras) y el salario semanal (línea) en <b>una sola escala en chelines</b>, aunque miden cosas distintas: chelines por <i>quarter</i> y chelines por semana.</p>
+      <p><b>Mueve la escala del salario.</b> Cambiarla equivale a medir el salario por quincena o por mes: quien dibuja decide si los salarios «alcanzan» al trigo o se quedan atrás.</p>
     </div>
     <figure class="lamina"><img src="img/playfair_original.jpg" alt="Gráfica original de Playfair de 1786: exportaciones e importaciones de Inglaterra con Dinamarca y Noruega, 1700 a 1780, con el área entre las dos líneas sombreada como balanza a favor o en contra" loading="lazy"><figcaption class="fuente">Playfair (1786), exportaciones e importaciones con Dinamarca y Noruega. Dominio público, vía Wikimedia Commons.</figcaption></figure>
   </div>
   <figure class="figura" id="g-playfair"></figure>
   <div class="controles">
     <label for="r-playfair">Escala del salario: el tope del eje derecho vale</label>
-    <input type="range" id="r-playfair" min="10" max="120" value="40" step="1"> <output for="r-playfair" id="o-playfair">40 chelines</output>
+    <input type="range" id="r-playfair" min="10" max="120" value="100" step="1"> <output for="r-playfair" id="o-playfair">100 chelines</output>
     <div class="conmutador" role="group" aria-label="Vista">
-      <button type="button" aria-pressed="true" data-vista="dos">Dos ejes</button>
+      <button type="button" aria-pressed="true" data-vista="dos">Precio y salario</button>
       <button type="button" aria-pressed="false" data-vista="razon">Semanas de salario por trigo</button>
     </div>
   </div>
-  <div class="defensa"><b>Lo que enseña</b>Dos ejes permiten fabricar cualquier relación entre dos series. La versión honesta divide una entre otra: cuántas semanas de trabajo costaba un <i>quarter</i> de trigo (unos 220 kg). Ahí sí se ve lo que Playfair afirmaba.</div>
+  <div class="defensa"><b>Lo que enseña</b>Poner dos unidades distintas en una escala, o dar a cada serie su propio eje, permite fabricar cualquier relación entre ellas. La versión honesta divide una entre otra: cuántas semanas de trabajo costaba un <i>quarter</i> de trigo (unos 220 kg). Ahí sí se ve lo que Playfair afirmaba.</div>
 </div></section>
 
 <section class="pantalla" id="nightingale" data-titulo="Nightingale"><div class="in">
