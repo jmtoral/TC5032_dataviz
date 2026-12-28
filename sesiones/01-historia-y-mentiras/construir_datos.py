@@ -1,6 +1,7 @@
 """Convierte los CSV de datos/ en datos.js para que la página funcione sin servidor.
 
 Uso: python construir_datos.py   (desde esta carpeta)
+Solo actualiza lo que sale de datos/; las demás series de datos.js (Snow, Challenger, obesidad...) se conservan.
 """
 import csv
 import json
@@ -37,15 +38,26 @@ datos = {
 for fila in datos["estatal"]:
     fila["cve_ent"] = f"{int(fila['cve_ent']):02d}"
 
+# lo que no viene de un CSV se toma del datos.js actual
+actual = (AQUI / "datos.js").read_text(encoding="utf-8")
+
+
+def leer_js(nombre):
+    marca = f"window.{nombre} = "
+    return json.JSONDecoder().raw_decode(actual, actual.index(marca) + len(marca))[0]
+
+
+datos = {**leer_js("DATOS"), **datos}
+codigo = leer_js("CODIGO")
+
 (AQUI / "datos.js").write_text(
-    "// Generado por construir_datos.py a partir de datos/*.csv. No editar a mano.\n"
+    "// Generado por construir_datos.py: actualiza lo que sale de datos/*.csv y conserva el resto.\n"
     "window.DATOS = " + json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + ";\n",
     encoding="utf-8",
 )
 print("datos.js listo:", {k: len(v) if isinstance(v, list) else "geojson" for k, v in datos.items()})
 
 # Código espejo: cada caso en R y Python, leído de codigo/ para que la página no lo duplique
-codigo = {}
 for r in sorted((AQUI / "codigo").glob("0[1-9]_*.R")):
     caso = r.stem.split("_", 1)[1]
     codigo[caso] = {"r": r.read_text(encoding="utf-8").strip(),

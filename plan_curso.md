@@ -66,10 +66,11 @@ Sistema de diseño de tres capas (base, uso, componentes) a partir de la paleta 
 
 ```
 index.html                          portada: temario y calendario
-sesiones/01-historia-y-mentiras/    página, código R y Python, datos
+sesiones/01-historia-y-mentiras/    presentación, código R y Python, datos
 recursos/genealogia/  recursos/lecturas/
 tema/                               CSS, tema ggplot, estilo plotnine/matplotlib
 bibliografia/referencias.md
+legacy/                             versiones anteriores
 ```
 
 Fuera del repositorio (`.gitignore`): `bibliografia/libros/`, `bibliografia/articulos/`, `presentaciones_previas/`, `imagenes/`.
