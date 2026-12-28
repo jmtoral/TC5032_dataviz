@@ -165,49 +165,69 @@ function nightingale(id = "#g-nightingale", vistaInicial = "area", chico = false
   dibujar(vistaInicial);
 }
 
-/* ── Nightingale: soldados en tiempo de paz contra civiles ── */
-function lineas() {
-  const datos = D.nightingale_lineas;
-  function dibujar(vista) {
-    const { svg, g, w, h } = lienzo("#g-lineas", 460, { t: 84, r: 60, b: 10, l: 110 });
-    const y = d3.scaleBand().domain(datos.map(d => d.edad)).range([0, h]).padding(0.28);
-    g.append("g").selectAll("text").data(datos).join("text").attr("class", "anot").attr("x", -14)
-      .attr("y", d => y(d.edad) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").style("font-size", "16px").text(d => d.edad + " años");
-    if (vista === "razon") {
-      titulo(svg, "Cuántas veces la mortalidad de un civil", "Mortalidad del ejército en Inglaterra ÷ la de los hombres civiles de la misma edad");
-      const x = d3.scaleLinear().domain([0, 2.2]).range([0, w]);
-      conTip(g.append("g").selectAll("rect").data(datos).join("rect").attr("x", 0).attr("y", d => y(d.edad)).attr("height", y.bandwidth())
-        .attr("width", d => x(d.ejercito / d.civiles)).style("fill", "var(--serie-2)"), d => `${d.edad} años: ${fmt1(d.ejercito / d.civiles)} veces`);
-      g.append("g").selectAll("text").data(datos).join("text").attr("class", "anot").attr("x", d => x(d.ejercito / d.civiles) + 8)
-        .attr("y", d => y(d.edad) + y.bandwidth() / 2).attr("dy", "0.35em").style("font-size", "18px").text(d => fmt1(d.ejercito / d.civiles) + "×");
-      g.append("line").attr("x1", x(1)).attr("x2", x(1)).attr("y1", -4).attr("y2", h).style("stroke", "var(--tinta)").attr("stroke-width", 2).attr("stroke-dasharray", "5 4");
-      g.append("text").attr("class", "anot").attr("x", x(1)).attr("y", -10).attr("text-anchor", "middle").text("1 = igual que un civil");
-      return;
-    }
-    titulo(svg, "Mortalidad en Inglaterra, en tiempo de paz", "Muertes anuales por cada 1,000 hombres, por edad");
-    const x = d3.scaleLinear().domain([0, 20]).range([0, w]);
-    const series = [["civiles", "Civiles", "var(--tinta)"], ["ejercito", "Soldados en sus cuarteles", "var(--serie-2)"]];
-    const b = y.bandwidth() / 2;
-    series.forEach(([k, nombre, color], i) => {
-      conTip(g.append("g").selectAll("rect").data(datos).join("rect").attr("x", 0).attr("y", d => y(d.edad) + i * b).attr("height", b - 3)
-        .attr("width", d => x(d[k])).style("fill", color), d => `${nombre}, ${d.edad} años: ${fmt1(d[k])} por 1,000`);
-      g.append("g").selectAll("text").data(datos).join("text").attr("class", "anot").attr("x", d => x(d[k]) + 8)
-        .attr("y", d => y(d.edad) + i * b + b / 2).attr("dy", "0.32em").style("font-size", "16px").text(d => fmt1(d[k]));
-      g.append("text").attr("class", "anot").attr("x", i * 90).attr("y", -10).style("font-size", "16px").style("fill", i ? "var(--coral-osc)" : color).text(nombre);
-    });
-  }
-  conmutador("#lineas", "vista", dibujar);
-  dibujar("tasa");
-}
-
-/* ── Minard: pines con notas ───────────────────────────── */
-function minard() {
-  const nota = document.getElementById("n-minard");
-  const pines = document.querySelectorAll("#l-minard .pin");
-  pines.forEach(p => p.addEventListener("click", () => {
-    pines.forEach(o => o.setAttribute("aria-expanded", String(o === p)));
+/* ── láminas con pines y notas (Playfair, Minard) ──────── */
+function pines(id) {
+  const nota = document.getElementById("n-" + id);
+  const botones = document.querySelectorAll(`#l-${id} .pin`);
+  botones.forEach(p => p.addEventListener("click", () => {
+    botones.forEach(o => o.setAttribute("aria-expanded", String(o === p)));
     nota.textContent = p.textContent + ". " + p.dataset.nota;
   }));
+}
+
+/* ── galerías: un botón cambia la lámina grande y su texto ─ */
+function galeria(sel) {
+  const raiz = document.querySelector(sel), grande = raiz.querySelector("[data-grande]");
+  conmutador(sel, "ver", v => {
+    const b = raiz.querySelector(`[data-ver=${v}]`);
+    grande.src = b.dataset.src ?? b.querySelector("img").getAttribute("src");
+    grande.alt = b.dataset.desc;
+    raiz.querySelectorAll("[data-texto]").forEach(t => { t.hidden = t.dataset.texto !== v; });
+  });
+}
+
+/* ── Vidas de los pioneros, al estilo de Priestley ─────── */
+function tumbas() {
+  const vidas = [["John Tukey", 1915, 2000], ["W. E. B. Du Bois", 1868, 1963], ["Francis Walker", 1840, 1897], ["Eadweard Muybridge", 1830, 1904],
+    ["Étienne-Jules Marey", 1830, 1904], ["Francis Galton", 1822, 1911], ["Florence Nightingale", 1820, 1910], ["John Snow", 1813, 1858],
+    ["André-Michel Guerry", 1802, 1866, 1], ["Charles Joseph Minard", 1781, 1870, 1], ["William Playfair", 1759, 1823, 1],
+    ["Joseph Priestley", 1733, 1804], ["Michael van Langren", 1598, 1675, 1]].map(([n, a, b, buscado]) => ({ n, a, b, buscado }));
+  const { svg, g, w, h } = lienzo("#g-tumbas", 376, { t: 54, r: 10, b: 26, l: 6 });
+  titulo(svg, "Cada línea es una vida", "En coral, los cuatro que buscaron");
+  const x = d3.scaleLinear().domain([1590, 2005]).range([0, w]);
+  const y = d3.scalePoint().domain(vidas.map(d => d.n)).range([8, h - 10]);
+  g.append("g").attr("class", "rej").selectAll("line").data(d3.range(1600, 2001, 100)).join("line").attr("x1", x).attr("x2", x).attr("y1", 0).attr("y2", h);
+  ejeX(g, x, h, d3.range(1600, 2001, 100));
+  const color = d => d.buscado ? "var(--coral)" : "var(--dato-contexto)";
+  g.selectAll("rect").data(vidas).join("rect").attr("class", "m-barra-h").attr("x", d => x(d.a)).attr("y", d => y(d.n) - 3)
+    .attr("width", d => x(d.b) - x(d.a)).attr("height", 6).style("fill", color);
+  g.selectAll("circle").data(vidas).join("circle").attr("cx", d => x(d.a)).attr("cy", d => y(d.n)).attr("r", 5.5).style("fill", color);
+  // van Langren nace casi en el borde izquierdo: su nombre va a la derecha
+  const derecha = d => d.a < 1700;
+  g.selectAll(".nombre").data(vidas).join("text").attr("class", "nombre").attr("x", d => derecha(d) ? x(d.b) + 9 : x(d.a) - 11).attr("y", d => y(d.n)).attr("dy", "0.34em")
+    .attr("text-anchor", d => derecha(d) ? "start" : "end").style("font-size", d => d.buscado ? "17px" : "14px").style("font-weight", d => d.buscado ? 700 : 400)
+    .style("fill", d => d.buscado ? "var(--coral-osc)" : "var(--tinta-suave)").text(d => d.n);
+}
+
+/* ── Playfair: del termómetro a la línea (datos inventados) ─ */
+function termometros() {
+  const temp = [9, 11, 10, 13, 16, 15, 18, 17, 14, 15, 19, 21, 20, 17].map((t, i) => ({ dia: i + 1, t }));
+  function dibujar(vista) {
+    const { svg, g, w, h } = lienzo("#g-termometros", 440, { t: 66, r: 16, b: 44, l: 48 });
+    titulo(svg, { tubos: "1. Un termómetro por día", puntos: "2. Queda solo la punta del mercurio", linea: "3. Une los puntos: una serie de tiempo" }[vista], "Temperatura máxima (°C), ejemplo inventado");
+    const x = d3.scalePoint().domain(temp.map(d => d.dia)).range([22, w - 22]), y = d3.scaleLinear().domain([0, 24]).range([h - 16, 0]);
+    ejeY(g, y, w); ejeX(g, x, h, temp.map(d => d.dia));
+    g.append("text").attr("class", "lbl").attr("x", w / 2).attr("y", h + 40).attr("text-anchor", "middle").text("Día");
+    const tenue = vista === "tubos" ? 1 : vista === "puntos" ? 0.16 : 0;
+    const tubo = g.append("g").style("opacity", tenue).selectAll("g").data(temp).join("g").attr("transform", d => `translate(${x(d.dia)},0)`);
+    tubo.append("rect").attr("x", -8).attr("y", -6).attr("width", 16).attr("height", h - 6).attr("rx", 8).style("fill", "var(--blanco)").style("stroke", "var(--tinta)").style("stroke-width", 1.5);
+    tubo.append("rect").attr("class", "m-barra").attr("x", -3.5).attr("y", d => y(d.t)).attr("width", 7).attr("height", d => h - 14 - y(d.t)).style("fill", "var(--coral)");
+    tubo.append("circle").attr("cy", h - 14).attr("r", 12).style("fill", "var(--coral)").style("stroke", "var(--tinta)").style("stroke-width", 1.5);
+    if (vista === "linea") g.append("path").attr("class", "m-linea").attr("pathLength", 1).attr("d", d3.line(d => x(d.dia), d => y(d.t))(temp)).style("fill", "none").style("stroke", "var(--azul-2)").style("stroke-width", 4);
+    if (vista !== "tubos") g.append("g").selectAll("circle").data(temp).join("circle").attr("cx", d => x(d.dia)).attr("cy", d => y(d.t)).attr("r", 6.5).style("fill", "var(--azul-2)");
+  }
+  conmutador("#termometros", "vista", dibujar);
+  dibujar("tubos");
 }
 
 /* ── 1. PEMEX: eje recortado y ventana de tiempo ───────── */
@@ -871,5 +891,5 @@ function bateman() {
   }));
 }
 
-arranque(); playfair(); nightingale(); lineas(); minard(); pemex(); fuentes(); sexenios(); encig(); mapa(); obesidad();
+arranque(); playfair(); nightingale(); tumbas(); termometros(); galeria("#inventos"); galeria("#comparado"); pines("noruega"); pines("minard"); pemex(); fuentes(); sexenios(); encig(); mapa(); obesidad();
 factorMentira(); tinta(); andamiaje(); colorDemo(); codigo(); detective(); votos(); bateman(); oscura(); tufte(); snow(); cubas(); vacunas();

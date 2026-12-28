@@ -230,6 +230,22 @@ svg .etq { fill: var(--coral-osc); font-size: 15px; font-weight: 700; }
 .ficha li { display: grid; grid-template-columns: 140px 1fr; gap: 24px; align-items: baseline; font: 400 28px/1.35 var(--f-texto); }
 .ficha b:first-child { font: 400 36px/1 var(--f-disp); letter-spacing: 1px; color: var(--coral-osc); }
 
+/* tumbas, inventos de Playfair y genealogía de la rosa */
+.tumbas { margin-top: 22px; display: grid; gap: 12px; }
+.tumbas > div { background: var(--blanco); border-left: 8px solid var(--coral); padding: 12px 20px 14px; }
+.tumbas dt { font: 400 34px/1 var(--f-disp); letter-spacing: 1px; color: var(--coral-osc); }
+.tumbas dd { font: 400 21px/1.38 var(--f-texto); margin-top: 4px; }
+.invento .cuando { font: 400 76px/1 var(--f-disp); color: var(--coral-osc); }
+.invento h3 { font: 700 34px/1.2 var(--f-texto); margin: 4px 0 20px; }
+[data-texto][hidden] { display: none; }
+.genealogia { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 34px; }
+.genealogia .lamina { height: 262px; padding: 8px; border-top-color: var(--tinta); }
+.genealogia .ella .lamina { border-top-color: var(--coral); }
+.genealogia .cuando { font: 400 50px/1 var(--f-disp); color: var(--tinta-suave); margin-top: 16px; }
+.genealogia .ella .cuando { color: var(--coral-osc); }
+.genealogia h3 { font: 700 26px/1.2 var(--f-texto); }
+.genealogia p { font: 400 20px/1.4 var(--f-texto); margin-top: 6px; }
+
 /* detective */
 #casos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 30px; }
 .caso { position: relative; background: var(--blanco); border-top: 6px solid var(--tinta); padding: 18px 22px 16px; height: 386px; display: flex; flex-direction: column; }
@@ -439,7 +455,7 @@ dialog#dlg-codigo::backdrop { background: rgba(20,20,20,.55); }
   <div class="marco" style="top:250px">
     <div class="etiqueta reveal">Primera parte</div>
     <h2 class="reveal" style="font-size:190px">Ver para gobernar</h2>
-    <p class="bajada reveal" style="max-width:1200px">La visualización nace de una necesidad racional: entender lo que ya no cabe en la cabeza de nadie.</p>
+    <p class="bajada reveal" style="max-width:1240px">Una gráfica es un instrumento para ver lo que ningún ojo alcanza. Se inventó para entender y para gobernar. Por eso también sirve para engañar.</p>
   </div>
 </section>
 
@@ -458,78 +474,114 @@ dialog#dlg-codigo::backdrop { background: rgba(20,20,20,.55); }
   <p class="fuente-slide">Hacking, I. (1990). <i>The Taming of Chance</i>. Cambridge University Press. Friendly, M. y Wainer, H. (2021). <i>A History of Data Visualization and Graphic Communication</i>. Harvard University Press.</p>
 </section>
 
-<!-- ============ 06 · LA TESIS ============ -->
-<section class="slide papel" data-titulo="La tesis">
+<!-- ============ 09 · LAS TUMBAS PERDIDAS ============ -->
+<section class="slide papel" id="tumbas" data-titulo="En busca de las tumbas perdidas">
   <div class="marco">
-    <div class="etiqueta reveal">La tesis de hoy</div>
-    <h2 class="reveal" style="font-size:128px">Una gráfica es un instrumento para<br>ver lo que ningún ojo alcanza</h2>
-    <p class="bajada reveal" style="max-width:1560px">Un siglo de comercio, un ejército entero, un pueblo al que no se quería ver. Se inventó para entender y para gobernar. Por eso también sirve para engañar.</p>
-    <div class="reveal escalonar" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px">
-      <div class="tarjeta"><div class="kicker">Escala</div><p>Demasiados datos para una tabla o para la memoria.</p></div>
-      <div class="tarjeta"><div class="kicker">Razón</div><p>Medir para entender un fenómeno, no para adivinarlo.</p></div>
-      <div class="tarjeta azul-borde"><div class="kicker" style="color:var(--azul)">Gobierno</div><p>Decidir con evidencia, y convencer a quien decide.</p></div>
-    </div>
-  </div>
-  <p class="fuente-slide">Síntesis propia a partir de Friendly y Wainer (2021), Hacking (1990) y Morris (2015).</p>
-</section>
-
-<!-- ============ 07 · PLAYFAIR ============ -->
-<section class="slide papel" data-titulo="Playfair">
-  <div class="marco" style="display:grid;grid-template-columns:1010px 1fr;gap:70px;align-items:center">
-    <figure class="reveal">
-      <div class="lamina" style="width:1010px;height:766px"><img src="img/playfair_original.jpg" alt="Gráfica de Playfair de 1786: exportaciones e importaciones de Inglaterra con Dinamarca y Noruega, 1700 a 1780, con el área de la balanza comercial sombreada"></div>
-      <figcaption class="pie">Exportaciones e importaciones de Inglaterra con Dinamarca y Noruega, 1700–1780. <em>The Commercial and Political Atlas</em>, 1786. Dominio público.</figcaption>
-    </figure>
-    <div>
-      <div class="etiqueta reveal">1786 · Londres</div>
-      <h2 class="mediano reveal">William Playfair</h2>
-      <div class="prosa reveal" style="margin-top:30px">
-        <p>Ingeniero, economista político y aventurero. Inventa la gráfica de líneas y la de barras; en 1801, la de pastel.</p>
-        <p>Su pregunta no es la de un negocio sino la de una nación: ¿le conviene a Inglaterra su comercio? ¿Cuánto pesa su deuda?</p>
-        <p class="azul">Su apuesta: el ojo capta de un golpe lo que una tabla esconde.</p>
+    <div class="etiqueta reveal">Contexto · los héroes de esta historia</div>
+    <h2 class="mediano reveal">¿Quién está enterrado en la tumba de Playfair?</h2>
+    <div style="display:grid;grid-template-columns:980px 1fr;gap:56px;margin-top:28px">
+      <div>
+        <figure class="fig reveal" id="g-tumbas" style="background:var(--blanco);padding:20px 26px;height:500px" aria-label="Vidas de 13 figuras de la historia de la visualización, de van Langren (1598) a Tukey (2000)"></figure>
+        <figure class="reveal" style="display:grid;grid-template-columns:600px 1fr;gap:24px;align-items:center;margin-top:20px">
+          <div class="lamina" style="width:600px;height:150px;padding:8px"><img src="img/langren_1644.jpg" alt="Gráfica de van Langren de 1644: una línea con doce estimaciones de la distancia en longitud entre Toledo y Roma"></div>
+          <figcaption class="pie" style="margin:0"><b>1644, la primera gráfica estadística conocida.</b> Doce cálculos de la longitud entre Toledo y Roma. Ninguno acertó: son 16.5°.</figcaption>
+        </figure>
+      </div>
+      <div class="reveal">
+        <p style="font:400 25px/1.45 var(--f-texto)">Michael Friendly y sus colegas buscaron durante unos diez años las tumbas de cuatro pioneros sin monumento ni retrato conocido.</p>
+        <dl class="tumbas escalonar">
+          <div><dt>Van Langren</dt><dd>Enterrado en una iglesia de Bruselas. En 1890 ya no quedaba rastro.</dd></div>
+          <div><dt>Playfair</dt><dd>Londres. Hallaron la parcela en 2017, pero el cementerio se vendió. ¿Quién está ahí? <b>Él, otra persona o nadie.</b></dd></div>
+          <div><dt>Minard</dt><dd>Montparnasse, París. <b>Minard</b>, la única respuesta sencilla.</dd></div>
+          <div><dt>Guerry</dt><dd>También Montparnasse. En 1971 movieron sus restos por falta de espacio: hoy ahí está <b>la pintora Nadine Oxnard.</b></dd></div>
+        </dl>
+        <p class="azul" style="margin-top:22px;font:600 25px/1.4 var(--f-texto)">Usamos sus inventos todos los días y casi olvidamos quiénes fueron.</p>
       </div>
     </div>
   </div>
+  <p class="fuente-slide">Friendly, M. y Les Chevaliers des Albums de Statistique Graphique (2020). «Raiders of the Lost Tombs». <i>Nightingale</i>. Gráfica reconstruida a partir de su figura 1, al estilo de Priestley (1765).</p>
 </section>
 
-<!-- ============ PLAYFAIR: EL ATLAS ============ -->
-<section class="slide papel" data-titulo="Playfair: el Atlas">
-  <div class="marco" style="display:grid;grid-template-columns:1010px 1fr;gap:70px;align-items:center">
-    <figure class="reveal">
-      <div class="lamina" style="width:1010px;height:700px"><img src="img/playfair_barras_1786.png" alt="Gráfica de barras de Playfair: exportaciones e importaciones de Escocia con 17 lugares, de la Navidad de 1780 a la de 1781. Irlanda, Rusia, América y las Indias Occidentales tienen las barras más largas"></div>
-      <figcaption class="pie">Exportaciones e importaciones de Escocia, Navidad de 1780 a Navidad de 1781. <em>The Commercial and Political Atlas</em>, 1786. Copia en blanco y negro. Dominio público.</figcaption>
-    </figure>
-    <div>
-      <div class="etiqueta reveal">El Atlas de 1786</div>
-      <h2 class="mediano reveal">La barra nació por falta de datos</h2>
-      <div class="prosa reveal" style="margin-top:26px">
-        <p>El <em>Atlas</em> retrata la economía, no el territorio: 44 gráficas del comercio, los ingresos y la deuda.</p>
-        <p><b>43 siguen el tiempo.</b> Una no: de Escocia solo tenía un año. Sin serie que trazar, dibujó un par de barras por cada uno de 17 lugares.</p>
-        <p class="azul">No le gustó: escribió que era «muy inferior en utilidad» a las que muestran el tiempo.</p>
+<!-- ============ 10 · PLAYFAIR: EL ORIGEN ============ -->
+<section class="slide papel" id="termometros" data-titulo="Playfair: el origen">
+  <div class="demo">
+    <header><div class="etiqueta reveal">William Playfair · Escocia, 1759 – Londres, 1823</div><h2 class="mediano reveal">Todo empezó con un termómetro</h2></header>
+    <figure class="fig reveal" id="g-termometros" aria-label="Ilustración: una fila de termómetros, uno por día, se convierte en puntos y luego en una línea"></figure>
+    <aside class="reveal">
+      <div class="controles"><div class="conmutador" role="group" aria-label="Paso">
+        <button type="button" aria-pressed="true" data-vista="tubos">Termómetros</button><button type="button" aria-pressed="false" data-vista="puntos">Puntos</button><button type="button" aria-pressed="false" data-vista="linea">Línea</button>
+      </div></div>
+      <div class="prosa">
+        <p>Huérfano de padre a los 12 años, lo educa su hermano John, científico. Le pide anotar la temperatura máxima de cada día <b>como si fueran termómetros puestos uno junto a otro.</b></p>
+        <p>Luego aprende el oficio como dibujante de James Watt, y aplica la idea a la economía.</p>
       </div>
-      <p class="chico-t reveal" style="margin-top:26px"><b>Para discutir:</b> ¿qué ves en las barras que una tabla escondería?</p>
-    </div>
+      <div class="preguntate"><b>Su apuesta, 1801</b>«De todos los sentidos, el ojo da la idea más viva y exacta de aquello que se le puede representar».</div>
+      <div class="trampa"><b>Watt desconfiaba</b>Una gráfica le parecía menos seria que una tabla. Creía que nadie inventaría cifras.</div>
+    </aside>
   </div>
-  <p class="fuente-slide">Playfair, W. (1786), <i>The Commercial and Political Atlas</i>, p. 101 (traducción propia). Beniger y Robyn (1978), sobre la falta de datos.</p>
+  <p class="fuente-slide">Friendly, M. y Wainer, H. (2021), cap. 5, «The Big Bang». Cita: Playfair (1801), <i>The Statistical Breviary</i>, p. 14, traducción propia. Ilustración propia con temperaturas inventadas.</p>
 </section>
 
-<!-- ============ 08 · PLAYFAIR 1821, EL ORIGINAL ============ -->
-<section class="slide papel" data-titulo="Playfair, 1821">
-  <div class="marco" style="display:grid;grid-template-columns:1100px 1fr;gap:64px;align-items:center">
-    <figure class="reveal">
-      <div class="lamina" style="width:1100px;height:613px"><img src="img/playfair_trigo_1821.jpg" alt="Gráfica de Playfair de 1821: precio del quarter de trigo en barras y salario semanal de un mecánico en línea, de 1565 a 1821, con los reinados de Inglaterra en la parte superior"></div>
-      <figcaption class="pie">«Chart, shewing at one view the price of the quarter of wheat, &amp; wages of labour by the week, from the year 1565 to 1821». Dominio público, vía Wikimedia Commons.</figcaption>
-    </figure>
-    <div>
-      <div class="etiqueta reveal">1821 · Londres</div>
-      <h2 class="mediano reveal">Trigo y salarios</h2>
-      <div class="prosa reveal" style="margin-top:26px">
-        <p>Barras: el precio de un quarter de trigo. Línea: el salario semanal de un buen mecánico. Arriba, los siglos y los reinados.</p>
-        <p>Su pregunta, a lo largo de 250 años: ¿cuánto trabajo cuesta el pan?</p>
-        <p class="azul">Pero pone dos unidades distintas en una sola escala de chelines. Qué tan cerca se ven la línea y las barras depende de la unidad, no de los datos.</p>
+<!-- ============ 11 · PLAYFAIR: LOS INVENTOS ============ -->
+<section class="slide papel" id="inventos" data-titulo="Playfair: los inventos">
+  <div class="marco">
+    <div class="etiqueta reveal">Playfair · 1786–1801</div>
+    <h2 class="mediano reveal">Cuatro gráficas que seguimos usando</h2>
+    <div style="display:grid;grid-template-columns:1060px 1fr;gap:60px;margin-top:26px">
+      <div class="reveal">
+        <div class="lamina" style="width:1060px;height:566px"><img data-grande src="img/playfair_total_1786.jpg" alt="Gráfica de líneas de Playfair: importaciones y exportaciones totales de Inglaterra, 1700 a 1782"></div>
+        <div class="miniaturas" style="grid-template-columns:repeat(4,1fr);margin-top:18px" role="group" aria-label="Escoge un invento">
+          <button type="button" aria-pressed="true" data-ver="linea" data-desc="Gráfica de líneas de Playfair: importaciones y exportaciones totales de Inglaterra, 1700 a 1782"><img src="img/playfair_total_1786.jpg" alt="">Línea</button>
+          <button type="button" aria-pressed="false" data-ver="contexto" data-desc="Gráfica de Playfair de la deuda nacional de Inglaterra, más alta que ancha, con guerras y reinados rotulados sobre líneas verticales"><img src="img/playfair_deuda_1801.jpg" alt="">Línea con historia</button>
+          <button type="button" aria-pressed="false" data-ver="barras" data-desc="Gráfica de barras de Playfair: exportaciones e importaciones de Escocia con 17 lugares, 1780 a 1781"><img src="img/playfair_barras_1786.png" alt="">Barras</button>
+          <button type="button" aria-pressed="false" data-ver="pastel" data-desc="Lámina del Statistical Breviary en francés: un círculo por país, con área proporcional a su territorio. El segundo, Turquía, está dividido en rebanadas: África, Europa y Asia"><img src="img/playfair_pastel_1801.jpg" alt="">Pastel</button>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="invento" data-texto="linea"><div class="cuando">1786</div><h3>La serie de tiempo</h3><div class="prosa">
+          <p>Casi un siglo de comercio en una sola imagen. Nadie había dibujado así la economía.</p>
+          <p>Repite el mismo diseño país por país: quien aprende a leer una lámina ya sabe leer todas.</p></div></div>
+        <div class="invento" data-texto="contexto" hidden><div class="cuando">1786–1801</div><h3>La gráfica que argumenta</h3><div class="prosa">
+          <p>La deuda de Inglaterra. Las líneas verticales no caen cada diez años, sino en <b>guerras y coronaciones.</b></p>
+          <p>El mensaje se lee solo: las guerras endeudan. La hizo más alta que ancha para que la subida impresione.</p></div></div>
+        <div class="invento" data-texto="barras" hidden><div class="cuando">1786</div><h3>Las barras, por falta de datos</h3><div class="prosa">
+          <p>De Escocia solo tenía un año. Sin serie que trazar, dibujó un par de barras por lugar, ordenadas por tamaño.</p>
+          <p>No le gustó: la llamó «muy inferior en utilidad». Buache ya había dibujado barras, con los niveles del Sena.</p></div></div>
+        <div class="invento" data-texto="pastel" hidden><div class="cuando">1801</div><h3>El pastel</h3><div class="prosa">
+          <p>Es el segundo círculo. Turquía estaba en tres continentes: probó con círculos concéntricos, no lo convencieron y cortó uno en rebanadas.</p>
+          <p>Casi no volvió a usarlo. Abajo, tres círculos que se cruzan: un diagrama de Venn, 80 años antes de Venn.</p></div></div>
+        <div class="preguntate" style="margin-top:30px"><b>También el lenguaje</b>Reunió lo que hoy damos por hecho: marco, título, ejes rotulados, cuadrícula, color con significado y cifras redondeadas.</div>
       </div>
     </div>
   </div>
+  <p class="fuente-slide">Playfair, <i>The Commercial and Political Atlas</i> (1786 y 1801) y <i>The Statistical Breviary</i> (1801, lámina de la edición francesa), dominio público vía Wikimedia Commons. Friendly y Wainer (2021), cap. 5.</p>
+</section>
+
+<!-- ============ 12 · PLAYFAIR: NORUEGA ============ -->
+<section class="slide papel" data-titulo="Playfair: el déficit con Noruega">
+  <div class="marco" style="display:grid;grid-template-columns:1080px 1fr;gap:62px;align-items:center">
+    <figure class="reveal">
+      <div class="lamina con-pines" id="l-noruega" style="width:1080px;height:807px">
+        <img src="img/playfair_original.jpg" alt="Gráfica de Playfair de 1786: exportaciones e importaciones de Inglaterra con Dinamarca y Noruega, 1700 a 1780. Hasta mediados de los 1750 el área entre las líneas es rosa, balanza en contra; después es amarilla, balanza a favor">
+        <button type="button" class="pin" style="left:12.5%;top:61%" aria-expanded="false" data-nota="La zona rosa es el déficit: Inglaterra compra más de lo que vende. «Balance against», balanza en contra.">1</button>
+        <button type="button" class="pin" style="left:61%;top:58.5%" aria-expanded="false" data-nota="Las líneas se cruzan hacia 1754. Cambia el color y cambia la historia: no hay que leer ni una cifra.">2</button>
+        <button type="button" class="pin" style="left:84%;top:27%" aria-expanded="false" data-nota="La zona amarilla es el superávit. En 1780 Inglaterra vende cerca de 187,000 libras y compra unas 92,000: alrededor del doble.">3</button>
+        <button type="button" class="pin" style="left:14%;top:47.3%" aria-expanded="false" data-nota="La raya de 100,000 libras es más gruesa que las demás. Dos niveles de cuadrícula para que el ojo tenga dónde apoyarse.">4</button>
+        <button type="button" class="pin" style="left:78.5%;top:58%" aria-expanded="false" data-nota="Los nombres van sobre las propias líneas, sin leyenda aparte. Es un consejo que se sigue dando hoy.">5</button>
+      </div>
+      <figcaption class="pie">«Exports and Imports to and from Denmark &amp; Norway from 1700 to 1780». <em>The Commercial and Political Atlas</em>, 1786. Dominio público.</figcaption>
+    </figure>
+    <div>
+      <div class="etiqueta reveal">1786 · su lámina clásica</div>
+      <h2 class="mediano reveal">El déficit con Noruega</h2>
+      <div class="prosa reveal" style="margin-top:24px">
+        <p>Dos líneas: lo que Inglaterra compra a Dinamarca y Noruega, y lo que les vende. El invento está <b>entre</b> las dos: la balanza comercial se vuelve un área de color.</p>
+      </div>
+      <p class="nota-pin reveal" id="n-noruega" aria-live="polite" style="margin-top:24px"></p>
+      <div class="trampa reveal" style="margin-top:22px"><b>Su punto débil</b>El ojo mide mal la distancia vertical entre dos curvas. Si lo que importa es la diferencia, grafica la diferencia.</div>
+    </div>
+  </div>
+  <p class="fuente-slide">Valores leídos de la gráfica. Sobre la distancia entre curvas: Cleveland y McGill (1984), en Friendly y Wainer (2021), cap. 5.</p>
 </section>
 
 <!-- ============ 08 · PLAYFAIR INTERACTIVO ============ -->
@@ -576,39 +628,70 @@ dialog#dlg-codigo::backdrop { background: rgba(20,20,20,.55); }
 <section class="slide papel" data-titulo="Nightingale: quién fue">
   <div class="marco">
     <div class="etiqueta reveal">Florence Nightingale · 1820–1910</div>
-    <h2 class="reveal">Mucho más que la dama de la lámpara</h2>
-    <p class="bajada reveal" style="max-width:1620px">La recordamos por sus rondas nocturnas. Su arma más eficaz fue otra: la estadística, dibujada para quien no sabía leerla.</p>
-    <div class="tiempo reveal escalonar" style="grid-template-columns:repeat(6,1fr);margin-top:64px">
-      <div class="punto"><div class="cuando">1854</div><div class="que">Crimea<small>Llega a Scutari con 38 enfermeras y dirige la enfermería del ejército</small></div></div>
-      <div class="punto"><div class="cuando">1856</div><div class="que">Vuelve furiosa<small>Vio morir a miles en salas inmundas; el mando lo creía inevitable</small></div></div>
-      <div class="punto"><div class="cuando">1857</div><div class="que">Comisión Real<small>Por ser mujer no puede integrarla. Trabaja desde fuera, 20 horas al día</small></div></div>
-      <div class="punto"><div class="cuando">1858</div><div class="que">Los diagramas<small>Van a la reina Victoria, al Parlamento y a la prensa</small></div></div>
-      <div class="punto"><div class="cuando">1863</div><div class="que">El resultado<small>La mortalidad por enfermedad prevenible en el ejército ya es menor que la civil</small></div></div>
-      <div class="punto"><div class="cuando">1875</div><div class="que">La ley<small>La Ley de Salud Pública exige drenaje, agua limpia y normas de construcción</small></div></div>
+    <h2 class="reveal">Su pluma pudo más que su lámpara</h2>
+    <div class="tiempo reveal escalonar" style="grid-template-columns:repeat(5,1fr);margin-top:44px">
+      <div class="punto"><div class="cuando">Joven</div><div class="que">Matemáticas<small>Estudia con James Joseph Sylvester y lee la estadística social de Quetelet</small></div></div>
+      <div class="punto"><div class="cuando">1854</div><div class="que">Crimea<small>Pide a su amigo Sidney Herbert, secretario de guerra, ir con un equipo de enfermeras</small></div></div>
+      <div class="punto"><div class="cuando">1855</div><div class="que">Comisión Sanitaria<small>Insiste hasta que Londres manda investigar por qué mueren los soldados</small></div></div>
+      <div class="punto"><div class="cuando">1856</div><div class="que">Un informe ignorado<small>De vuelta, entrega muchas tablas y propuestas concretas. Se hace poco</small></div></div>
+      <div class="punto"><div class="cuando">1858</div><div class="que">Los diagramas<small>Con William Farr, estadístico del registro civil, convierte las tablas en un llamado a actuar</small></div></div>
     </div>
-    <p class="bajada reveal" style="margin-top:56px;font-weight:600;max-width:1620px">La enfermera es también analista, diseñadora, editora y estratega política.</p>
+    <div class="reveal" style="display:grid;grid-template-columns:560px 1fr;gap:36px;margin-top:48px">
+      <div class="tarjeta"><div class="kicker" style="font-size:120px">60%</div><p style="margin-top:8px">mortalidad anual, solo por enfermedad, al ritmo de los primeros siete meses en Crimea. Más que la Gran Peste de Londres.</p></div>
+      <div class="tarjeta azul-borde" style="display:flex;flex-direction:column;justify-content:center"><p style="font:300 34px/1.4 var(--f-texto);color:var(--azul)">«El fin principal de la estadística no debería ser informar al gobierno cuántos hombres han muerto, sino permitir que se tomen medidas inmediatas para evitar que se extiendan la enfermedad y la muerte».</p><p style="margin-top:14px;color:var(--tinta-suave)">Nightingale, 1858</p></div>
+    </div>
   </div>
-  <p class="fuente-slide">Andrews, RJ (2022). «How Florence Nightingale Changed Data Visualization Forever». <i>Scientific American</i>, 327(2), 78–85.</p>
+  <p class="fuente-slide">Friendly, M. y Andrews, RJ (2021). «The radiant diagrams of Florence Nightingale». <i>SORT</i>, 45(1), 3–18. Cita: traducción propia.</p>
 </section>
 
-<!-- ============ 09 · NIGHTINGALE ============ -->
-<section class="slide papel" data-titulo="Nightingale">
-  <div class="marco" style="display:grid;grid-template-columns:1050px 1fr;gap:70px;align-items:center">
+<!-- ============ NIGHTINGALE: ¿COMPARADO CON QUÉ? ============ -->
+<section class="slide papel" id="comparado" data-titulo="Nightingale: ¿comparado con qué?">
+  <div class="marco" style="display:grid;grid-template-columns:1080px 1fr;gap:62px;align-items:center">
     <figure class="reveal">
-      <div class="lamina" style="width:1050px;height:606px"><img src="img/nightingale_original.jpg" alt="Diagramas de rosa de Florence Nightingale sobre las causas de mortalidad del ejército británico en Oriente, 1854 a 1856"></div>
-      <figcaption class="pie">«Diagram of the causes of mortality in the army in the East», 1858. Dominio público.</figcaption>
+      <div class="lamina" style="width:1080px;height:680px"><img data-grande src="img/nightingale_original.jpg" alt="Diagramas de rosa de Nightingale sobre las causas de mortalidad del ejército británico en Oriente, 1854 a 1856"></div>
+      <figcaption class="pie">Diagramas de la mortalidad del ejército en Oriente. Nightingale, 1858–1859. Dominio público.</figcaption>
     </figure>
     <div>
-      <div class="etiqueta reveal">1858 · Londres</div>
-      <h2 class="mediano reveal">La rosa de Nightingale</h2>
-      <div class="prosa reveal" style="margin-top:30px">
-        <p>Azul: enfermedades prevenibles. Rojo: heridas. En Crimea mata más la suciedad que el enemigo.</p>
-        <p>Compara también dos años: el primero a la derecha, el segundo a la izquierda, unidos por una línea. El lector se pregunta qué pasó en medio.</p>
-        <p class="azul">Reunió datos de media docena de registros del ejército con el estadístico William Farr. La forma, los datos y el texto los diseñó ella.</p>
+      <div class="etiqueta reveal">La rosa · 1858–1859</div>
+      <h2 class="mediano reveal">¿Comparado con qué?</h2>
+      <div class="controles reveal" style="margin-top:26px"><div class="conmutador" role="group" aria-label="Comparación">
+        <button type="button" aria-pressed="true" data-ver="antes" data-src="img/nightingale_original.jpg" data-desc="Diagramas de rosa de Nightingale sobre las causas de mortalidad del ejército británico en Oriente, 1854 a 1856">Antes y después</button>
+        <button type="button" aria-pressed="false" data-ver="manchester" data-src="img/nightingale_manchester.jpg" data-desc="Diagramas de Nightingale que comparan la mortalidad del ejército con la de Manchester, un pequeño círculo punteado en el centro">Con Manchester</button>
+      </div></div>
+      <div class="prosa reveal" data-texto="antes" style="margin-top:28px">
+        <p>Pudo dibujar 24 meses en un solo círculo. Hizo dos: <b>a la derecha, antes</b> de la Comisión Sanitaria; <b>a la izquierda, después.</b></p>
+        <p>¿Por qué al revés? Para que la línea punteada una marzo con abril de 1855.</p>
+        <p class="azul">Azul: enfermedades prevenibles. Rojo: heridas. La diferencia se ve antes de leer una palabra.</p>
       </div>
-      <p class="chico-t reveal" style="margin-top:24px">En 1858 es la primera mujer admitida en la Sociedad Estadística de Londres.</p>
+      <div class="prosa reveal" data-texto="manchester" style="margin-top:28px" hidden>
+        <p>El círculo punteado del centro es Manchester, «una de las ciudades más insalubres de Inglaterra»: 12.4 muertes al año por cada 1,000 hombres.</p>
+        <p>Todo lo que sale de ese círculo son muertes de más.</p>
+        <p class="azul">Mismos datos, otra vara para medir. Hasta una ciudad insalubre era más segura que el ejército.</p>
+      </div>
     </div>
   </div>
+  <p class="fuente-slide">Friendly y Andrews (2021), figuras 1 y 4.</p>
+</section>
+
+<!-- ============ NIGHTINGALE: EL PRIMER INTENTO ============ -->
+<section class="slide papel" data-titulo="Nightingale: el primer intento">
+  <div class="marco" style="display:grid;grid-template-columns:830px 1fr;gap:80px;align-items:center">
+    <figure class="reveal">
+      <div class="lamina" style="width:830px;height:828px"><img src="img/nightingale_ala_1858.jpg" alt="Primer diseño de Nightingale, 1858: polígonos sobre ejes radiales, donde la distancia al centro es la mortalidad. La figura verde de las enfermedades se sale del círculo"></div>
+      <figcaption class="pie">El «ala de murciélago», 1858. Impreso en privado para el secretario de guerra. Dominio público.</figcaption>
+    </figure>
+    <div>
+      <div class="etiqueta reveal">1858 · el primer intento</div>
+      <h2 class="mediano reveal">Datos correctos,<br>gráfica engañosa</h2>
+      <div class="prosa reveal" style="margin-top:28px">
+        <p>Copia la forma de Farr: la <b>distancia al centro</b> es la mortalidad. Pero el ojo no ve la distancia, ve el <b>área</b>. Si las muertes se duplican, la figura se ve cuatro veces más grande.</p>
+        <p>Ella lo notó y cambió la escala: usó la raíz cuadrada, para que el área de cada cuña fuera el número de muertes.</p>
+      </div>
+      <div class="preguntate reveal" style="margin-top:28px"><b>No cabía en la hoja</b>Abajo va el hospital de Scutari, a otra escala. Con la misma que los demás, dice ella, febrero llegaría a 40 pulgadas del centro: un metro.</div>
+      <p class="azul reveal" style="margin-top:28px;font:600 27px/1.45 var(--f-texto)">Exagerar a favor de una buena causa sigue siendo exagerar. En la siguiente lámina puedes probar las dos versiones.</p>
+    </div>
+  </div>
+  <p class="fuente-slide">Friendly y Andrews (2021), figura 3. Original: Nightingale (1858), diagrama K, p. 47.</p>
 </section>
 
 <!-- ============ 10 · NIGHTINGALE INTERACTIVO ============ -->
@@ -633,47 +716,24 @@ dialog#dlg-codigo::backdrop { background: rgba(20,20,20,.55); }
   <p class="fuente-slide">Datos: Nightingale (1858), mortalidad del ejército en Oriente, vía el paquete HistData de R. Sobre el error corregido: Andrews (2022).</p>
 </section>
 
-<!-- ============ NIGHTINGALE: SOLDADOS Y CIVILES ============ -->
-<section class="slide papel" id="lineas" data-titulo="Nightingale: el cuartel mata">
-  <div class="demo">
-    <header><div class="etiqueta reveal">Nightingale, 1858 · su comparación más incómoda</div><h2 class="mediano reveal">Sin guerra, el cuartel también mata</h2></header>
-    <figure class="fig reveal" id="g-lineas" aria-label="Mortalidad por edad de soldados en Inglaterra y de hombres civiles, por cada 1,000"></figure>
-    <aside class="reveal">
-      <div class="controles">
-        <div class="conmutador" role="group" aria-label="Vista">
-          <button type="button" aria-pressed="true" data-vista="tasa">Por cada 1,000</button>
-          <button type="button" aria-pressed="false" data-vista="razon">Cuántas veces</button>
-        </div>
-      </div>
-      <div class="prosa"><p>Son hombres jóvenes, elegidos por su salud, en Inglaterra y en paz. Mueren casi al doble que los civiles de su edad.</p>
-        <p>La causa: cuarteles hacinados y sin ventilación.</p></div>
-      <div class="preguntate"><b>Por qué funciona</b>Una sola comparación, el denominador correcto y barras horizontales con etiquetas fáciles de leer. No hay nada que descifrar.</div>
-      <div class="trampa"><b>De una carta suya de 1857</b>Tolerar esa mortalidad, dice, es tan criminal como llevar cada año a 1,100 hombres a la llanura de Salisbury y fusilarlos.</div>
-    </aside>
-  </div>
-  <p class="fuente-slide">Datos: Nightingale (1858), <i>Mortality of the British Army</i>; gráfica reconstruida. La frase de la carta es paráfrasis. Andrews (2022).</p>
-</section>
-
-<!-- ============ NIGHTINGALE: LA CAMPAÑA ============ -->
-<section class="slide papel" data-titulo="Nightingale: la campaña">
+<!-- ============ NIGHTINGALE: LA GENEALOGÍA ============ -->
+<section class="slide papel" data-titulo="Nightingale: la genealogía de la forma">
   <div class="marco">
-    <div class="etiqueta reveal">Nightingale · cómo se convence a un gobierno</div>
-    <h2 class="reveal">No hizo una gráfica: hizo una campaña</h2>
-    <div class="reveal escalonar" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px">
-      <div class="tarjeta"><div class="kicker">1 · El problema</div><p style="margin-top:12px">Mueren demasiados. Compara al ejército en guerra con Manchester, una ciudad de malas condiciones de vida y salud.</p></div>
-      <div class="tarjeta"><div class="kicker">2 · La causa</div><p style="margin-top:12px">La rosa: enfermedades que se podían prevenir, muy por encima de las heridas.</p></div>
-      <div class="tarjeta"><div class="kicker">3 · La solución</div><p style="margin-top:12px">La mortalidad cae cuando empiezan las obras sanitarias en su hospital.</p></div>
+    <div class="etiqueta reveal">De dónde salió la rosa, y a dónde llegó</div>
+    <h2 class="reveal">La forma no la inventó ella</h2>
+    <div class="genealogia reveal escalonar">
+      <figure><div class="lamina"><img src="img/guerry_1829.jpg" alt="Diagramas circulares de Guerry: vientos por estación, y nacimientos y muertes por hora"></div><div class="cuando">1829</div><h3>Guerry</h3><p>Vientos por estación; nacimientos y muertes por hora. El primero en decir que lo cíclico se dibuja en círculo.</p></figure>
+      <figure><div class="lamina"><img src="img/lalanne_1843.jpg" alt="Diagrama polar de Lalanne con los vientos de Aigues-Mortes"></div><div class="cuando">1843</div><h3>Lalanne</h3><p>Los vientos de un puerto francés, suavizados en una sola curva.</p></figure>
+      <figure><div class="lamina"><img src="img/farr_1852.jpg" alt="Doce diagramas radiales de Farr con temperatura y mortalidad semanal en Londres"></div><div class="cuando">1852</div><h3>Farr</h3><p>Clima y muertes en Londres, semana a semana. Buscaba la causa del cólera y no la encontró.</p></figure>
+      <figure class="ella"><div class="lamina"><img src="img/nightingale_original.jpg" alt="La rosa de Nightingale"></div><div class="cuando">1858</div><h3>Nightingale</h3><p>Toma la forma de Farr, corrige la escala y la usa para otra cosa: convencer.</p></figure>
+      <figure><div class="lamina"><img src="img/cheysson_1889.jpg" alt="Mapa de París de Cheysson con abanicos rojos y amarillos por teatro"></div><div class="cuando">1889</div><h3>Cheysson</h3><p>Rosas sobre un mapa de París: lo que ganó cada teatro. En amarillo, los años de Exposición Universal.</p></figure>
     </div>
-    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px">
-      <div class="tarjeta azul-borde"><div class="kicker" style="color:var(--azul);font-size:48px">Pensada para quien decide</div>
-        <p style="margin-top:12px">Sabía que pocos leen tablas. Sus rivales enterraban las gráficas en libros gruesos; ella hizo folletos delgados, con prosa filosa, y pagó la impresión y el reparto.</p>
-        <p style="margin-top:12px"><b>En meses</b>, las dos cámaras del Parlamento discutían el hacinamiento de los cuarteles.</p></div>
-      <div class="tarjeta neutra"><div class="kicker" style="color:var(--tinta);font-size:48px">Y también simplificó</div>
-        <p style="margin-top:12px">El tercer diagrama calla otras causas probables de la mejora: menos hacinamiento y el fin de un invierno terrible. Las obras tampoco ocurrieron en un día, sino en meses.</p>
-        <p style="margin-top:12px"><b>Para discutir:</b> ¿es honesto omitir matices por una buena causa?</p></div>
+    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:34px">
+      <div class="trampa"><b>Probable, no probado</b>Que Farr la tomó de Guerry es una hipótesis: se conocían y Farr lo admiraba, pero no hay un documento que lo confirme.</div>
+      <div class="preguntate"><b>¿Rosa, cresta de gallo, cuña?</b>Ella no usó ninguno de esos nombres. En su bicentenario, Friendly y Andrews proponen otro: «diagrama radiante».</div>
     </div>
   </div>
-  <p class="fuente-slide">Andrews, RJ (2022). «How Florence Nightingale Changed Data Visualization Forever». <i>Scientific American</i>, 327(2), 78–85.</p>
+  <p class="fuente-slide">Friendly y Andrews (2021), figuras 1, 2, 5, 6 y 8. El diagrama de Lalanne, en la versión de Marey (1885).</p>
 </section>
 
 <!-- ============ 11 · MINARD ============ -->
@@ -1488,6 +1548,8 @@ dialog#dlg-codigo::backdrop { background: rgba(20,20,20,.55); }
       <ul>
         <li>Hacking, I. (1990). <em>The Taming of Chance</em>. Cambridge University Press.</li>
         <li>Friendly, M. y Wainer, H. (2021). <em>A History of Data Visualization and Graphic Communication</em>. Harvard University Press.</li>
+        <li>Friendly, M. y Les Chevaliers (2020). «Raiders of the Lost Tombs». <a href="https://medium.com/nightingale/raiders-of-the-lost-tombs-the-search-for-some-heroes-of-the-history-of-data-visualization-c4a4b4690d24"><em>Nightingale</em></a>.</li>
+        <li>Friendly, M. y Andrews, RJ (2021). «The radiant diagrams of Florence Nightingale». <a href="https://raco.cat/index.php/SORT/es/article/view/388809"><em>SORT</em>, 45(1)</a>.</li>
         <li>Morris, A. (2015). <em>The Scholar Denied</em>. University of California Press.</li>
         <li>Andrews, RJ (2022). «How Florence Nightingale Changed Data Visualization Forever». <em>Scientific American</em>, <a href="https://www.scientificamerican.com/article/how-florence-nightingale-changed-data-visualization-forever/">327(2)</a>.</li>
         <li>Forrest, J. (2019). «How W. E. B. Du Bois used data visualization to confront prejudice». <a href="https://www.tableau.com/blog/how-web-du-bois-used-data-visualization-confront-prejudice-early-20th-century">Blog de Tableau</a>.</li>
