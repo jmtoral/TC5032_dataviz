@@ -1,5 +1,5 @@
 /* TC5032 · Sesión 1, edición Coral · gráficas interactivas (d3 v7).
-   Adaptado de sesion01.js: mismas gráficas y datos (datos.js), sin la navegación por scroll. */
+   Adaptado de legacy/01-historia-y-mentiras/sesion01.js: mismas gráficas y datos (datos.js), sin la navegación por scroll. */
 const D = window.DATOS;
 const fmt = d3.format(",.0f");
 const fmt1 = d3.format(",.1f");
