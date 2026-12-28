@@ -48,18 +48,18 @@ const poblacion = new Map(D.poblacion.map(d => [d.anio, d.poblacion]));
 /* ── arranque: el argumento del debate ─────────────────── */
 function arranque() {
   const datos = [
-    { k: "Seguro Popular (ENCIG 2019)", v: 47.2, c: "var(--dato-contexto)" },
-    { k: "IMSS-Bienestar (ENCIG 2023)", v: 57.9, c: "var(--dato-enfasis)" },
+    { k: "Seguro Popular (2015)", v: 47, c: "var(--dato-contexto)" },
+    { k: "IMSS-Bienestar (2023)", v: 57.9, c: "var(--dato-enfasis)" },
   ];
   const { svg, g, w, h } = lienzo("#g-arranque", 340, { t: 70, r: 80, b: 10, l: 4 }, 520);
-  titulo(svg, "+10.7 puntos de satisfacción", "Usuarios satisfechos con el servicio de salud (%)");
+  titulo(svg, "+10.9 puntos de satisfacción", "Usuarios satisfechos con el servicio de salud (%)");
   const y = d3.scaleBand().domain(datos.map(d => d.k)).range([0, h]).padding(0.35);
   const x = d3.scaleLinear().domain([0, 60]).range([0, w]);
   const fila = g.selectAll("g").data(datos).join("g").attr("transform", d => `translate(0,${y(d.k)})`);
   fila.append("text").attr("class", "lbl").attr("y", -8).text(d => d.k);
   fila.append("rect").attr("height", y.bandwidth()).attr("width", d => x(d.v)).attr("rx", 4).style("fill", d => d.c);
   fila.append("text").attr("x", d => x(d.v) + 8).attr("y", y.bandwidth() / 2).attr("dy", "0.35em")
-    .style("font", "800 28px var(--f-titulo)").style("fill", "var(--tinta)").text(d => pct(d.v));
+    .style("font", "800 28px var(--f-titulo)").style("fill", "var(--tinta)").text(d => d.v + "%");
 }
 
 /* ── Playfair: dos ejes contra razón ───────────────────── */
@@ -163,6 +163,41 @@ function nightingale(id = "#g-nightingale", vistaInicial = "area", chico = false
   }
   if (!chico) conmutador("#nightingale", "vista", dibujar);
   dibujar(vistaInicial);
+}
+
+/* ── Nightingale: soldados en tiempo de paz contra civiles ── */
+function lineas() {
+  const datos = D.nightingale_lineas;
+  function dibujar(vista) {
+    const { svg, g, w, h } = lienzo("#g-lineas", 460, { t: 84, r: 60, b: 10, l: 110 });
+    const y = d3.scaleBand().domain(datos.map(d => d.edad)).range([0, h]).padding(0.28);
+    g.append("g").selectAll("text").data(datos).join("text").attr("class", "anot").attr("x", -14)
+      .attr("y", d => y(d.edad) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").style("font-size", "16px").text(d => d.edad + " años");
+    if (vista === "razon") {
+      titulo(svg, "Cuántas veces la mortalidad de un civil", "Mortalidad del ejército en Inglaterra ÷ la de los hombres civiles de la misma edad");
+      const x = d3.scaleLinear().domain([0, 2.2]).range([0, w]);
+      conTip(g.append("g").selectAll("rect").data(datos).join("rect").attr("x", 0).attr("y", d => y(d.edad)).attr("height", y.bandwidth())
+        .attr("width", d => x(d.ejercito / d.civiles)).style("fill", "var(--serie-2)"), d => `${d.edad} años: ${fmt1(d.ejercito / d.civiles)} veces`);
+      g.append("g").selectAll("text").data(datos).join("text").attr("class", "anot").attr("x", d => x(d.ejercito / d.civiles) + 8)
+        .attr("y", d => y(d.edad) + y.bandwidth() / 2).attr("dy", "0.35em").style("font-size", "18px").text(d => fmt1(d.ejercito / d.civiles) + "×");
+      g.append("line").attr("x1", x(1)).attr("x2", x(1)).attr("y1", -4).attr("y2", h).style("stroke", "var(--tinta)").attr("stroke-width", 2).attr("stroke-dasharray", "5 4");
+      g.append("text").attr("class", "anot").attr("x", x(1)).attr("y", -10).attr("text-anchor", "middle").text("1 = igual que un civil");
+      return;
+    }
+    titulo(svg, "Mortalidad en Inglaterra, en tiempo de paz", "Muertes anuales por cada 1,000 hombres, por edad");
+    const x = d3.scaleLinear().domain([0, 20]).range([0, w]);
+    const series = [["civiles", "Civiles", "var(--tinta)"], ["ejercito", "Soldados en sus cuarteles", "var(--serie-2)"]];
+    const b = y.bandwidth() / 2;
+    series.forEach(([k, nombre, color], i) => {
+      conTip(g.append("g").selectAll("rect").data(datos).join("rect").attr("x", 0).attr("y", d => y(d.edad) + i * b).attr("height", b - 3)
+        .attr("width", d => x(d[k])).style("fill", color), d => `${nombre}, ${d.edad} años: ${fmt1(d[k])} por 1,000`);
+      g.append("g").selectAll("text").data(datos).join("text").attr("class", "anot").attr("x", d => x(d[k]) + 8)
+        .attr("y", d => y(d.edad) + i * b + b / 2).attr("dy", "0.32em").style("font-size", "16px").text(d => fmt1(d[k]));
+      g.append("text").attr("class", "anot").attr("x", i * 90).attr("y", -10).style("font-size", "16px").style("fill", i ? "var(--coral-osc)" : color).text(nombre);
+    });
+  }
+  conmutador("#lineas", "vista", dibujar);
+  dibujar("tasa");
 }
 
 /* ── Minard: pines con notas ───────────────────────────── */
@@ -326,6 +361,50 @@ function mapa() {
   }
   conmutador("#m5", "mapa", dibujar);
   dibujar("conteo");
+}
+
+/* ── Caso: obesidad infantil, conteo, tasa y tendencia ─── */
+function obesidad() {
+  const color = d => d.pais === "México" ? "var(--dato-enfasis)" : "var(--dato-contexto)";
+  function ranking(k, tit, sub, f, pie) {
+    const datos = [...D.obesidad].sort((a, b) => b[k] - a[k]);
+    const { svg, g, w, h } = lienzo("#g-obesidad", 460, { t: 62, r: 70, b: 26, l: 130 });
+    titulo(svg, tit, sub);
+    const y = d3.scaleBand().domain(datos.map(d => d.pais)).range([0, h]).padding(0.24);
+    const x = d3.scaleLinear().domain([0, d3.max(datos, d => d[k])]).range([0, w]);
+    const medio = d => y(d.pais) + y.bandwidth() / 2;
+    conTip(g.append("g").selectAll("rect").data(datos).join("rect").attr("x", 0).attr("y", d => y(d.pais)).attr("height", y.bandwidth())
+      .attr("width", d => x(d[k])).style("fill", color),
+      d => `${d.pais}<br>${d.menores_obesidad_millones} millones · ${fmt1(d.prevalencia_pct)} de cada 100<br>Lugar mundial en proporción: ${d.lugar_prevalencia} de 195`);
+    g.append("g").selectAll("text").data(datos).join("text").attr("class", d => d.pais === "México" ? "anot" : "lbl").attr("x", -12)
+      .attr("y", medio).attr("dy", "0.35em").attr("text-anchor", "end").style("font-size", "15px").text((d, i) => `${i + 1}. ${d.pais}`);
+    g.append("g").selectAll("text").data(datos).join("text").attr("class", "anot").attr("x", d => x(d[k]) + 8)
+      .attr("y", medio).attr("dy", "0.35em").style("font-size", "15px").text(d => f(d[k]));
+    g.append("text").attr("class", "lbl").attr("x", -130).attr("y", h + 20).text(pie);
+  }
+  const vistas = {
+    conteo: () => ranking("menores_obesidad_millones", "Menores con obesidad, en millones", "Personas de 5 a 19 años, 2025. Lo que publicó el gobierno.", d => d + " M",
+      "Los diez países con más menores con obesidad."),
+    tasa: () => ranking("prevalencia_pct", "De cada 100 menores, cuántos viven con obesidad", "Personas de 5 a 19 años, 2025. Los mismos diez países.", fmt1,
+      "Entre 195 países y territorios, México ocupa el lugar 44."),
+    tiempo: () => {
+      const datos = D.obesidad_mx;
+      const { svg, g, w, h } = lienzo("#g-obesidad", 460, { t: 64, r: 90, b: 36, l: 40 });
+      titulo(svg, "México: menores con obesidad, en millones", "Personas de 5 a 19 años, 2000–2025, según el mismo Atlas");
+      const x = d3.scaleLinear().domain([2000, 2025]).range([0, w]);
+      const y = d3.scaleLinear().domain([0, 7]).range([h, 0]);
+      ejeY(g, y, w, fmt, 7); ejeX(g, x, h, [2000, 2005, 2010, 2015, 2018, 2025]);
+      g.append("path").datum(datos).attr("fill", "none").style("stroke", "var(--dato-enfasis)").attr("stroke-width", 4)
+        .attr("d", d3.line().x(d => x(d.anio)).y(d => y(d.menores_obesidad_millones)));
+      const hitos = datos.filter(d => [2000, 2018, 2025].includes(d.anio));
+      conTip(g.selectAll("circle").data(hitos).join("circle").attr("cx", d => x(d.anio)).attr("cy", d => y(d.menores_obesidad_millones)).attr("r", 7)
+        .style("fill", "var(--dato-enfasis)").style("stroke", "#fff").attr("stroke-width", 2), d => `${d.anio}: ${fmt1(d.menores_obesidad_millones)} millones`);
+      g.append("g").selectAll("text").data(hitos).join("text").attr("class", "anot").attr("x", d => x(d.anio)).attr("y", d => y(d.menores_obesidad_millones) - 16)
+        .attr("text-anchor", d => d.anio === 2000 ? "start" : "middle").style("font-size", "18px").text(d => fmt1(d.menores_obesidad_millones) + " M");
+    },
+  };
+  conmutador("#obesidad", "vista", v => vistas[v]());
+  vistas.conteo();
 }
 
 function barras(id, datos, y0, horizontal = false, f = fmt) {
@@ -590,5 +669,207 @@ function colorDemo() {
   dibujar("arcoiris");
 }
 
-arranque(); playfair(); nightingale(); minard(); pemex(); fuentes(); sexenios(); encig(); mapa();
-factorMentira(); tinta(); andamiaje(); colorDemo(); codigo(); detective(); votos();
+/* ── la era oscura: la tabla de 1934 y su gráfica ──────── */
+function oscura() {
+  const datos = D.mortalidad_eeuu;
+  function dibujar(vista) {
+    document.getElementById("n-oscura").hidden = vista === "tabla";
+    if (vista === "tabla") {
+      d3.select("#g-oscura").html('<img src="img/mortalidad_eeuu_1934_tabla.png" alt="Tabla de 1934: 36 renglones de causas de muerte por 15 columnas de años, sin ningún énfasis" style="display:block;width:100%;height:100%;object-fit:contain">');
+      return;
+    }
+    const { svg, g, w, h } = lienzo("#g-oscura", 465, { t: 74, r: 178, b: 34, l: 44 });
+    titulo(svg, "El corazón sube mientras la tuberculosis cae", "Muertes por cada 100 mil habitantes, Estados Unidos, 1900–1932");
+    const x = d3.scaleLinear().domain([1900, 1932]).range([0, w]);
+    const y = d3.scaleLinear().domain([0, 230]).range([h, 0]);
+    ejeY(g, y, w);
+    ejeX(g, x, h, [1900, 1910, 1920, 1932]);
+    g.append("rect").attr("x", x(1910)).attr("y", 0).attr("width", x(1920) - x(1910)).attr("height", h).style("fill", "var(--tinta)").style("opacity", 0.06);
+    g.append("text").attr("class", "anot").attr("x", x(1915)).attr("y", h - 26).attr("text-anchor", "middle").text("Sin datos en la tabla:");
+    g.append("text").attr("class", "anot").attr("x", x(1915)).attr("y", h - 8).attr("text-anchor", "middle").text("aquí cae 1918");
+    const series = [["influenza_neumonia", "Influenza y neumonía", "#8d857a", 2.5], ["cancer", "Cáncer", "#8d857a", 2.5],
+      ["tuberculosis", "Tuberculosis", "var(--azul-2)", 4], ["corazon", "Corazón", "var(--coral)", 5]];
+    series.forEach(([k, nombre, color, grosor]) => {
+      // los años que la tabla se salta van con línea punteada
+      d3.pairs(datos.filter(d => d.anio <= 1920)).forEach(([a, b]) => g.append("line").attr("x1", x(a.anio)).attr("y1", y(a[k])).attr("x2", x(b.anio)).attr("y2", y(b[k]))
+        .style("stroke", color).attr("stroke-width", grosor * 0.7).attr("stroke-dasharray", "3 6"));
+      g.append("path").datum(datos.filter(d => d.anio >= 1920)).attr("fill", "none").style("stroke", color).attr("stroke-width", grosor)
+        .attr("d", d3.line().x(d => x(d.anio)).y(d => y(d[k])));
+      conTip(g.append("g").selectAll("circle").data(datos).join("circle").attr("cx", d => x(d.anio)).attr("cy", d => y(d[k])).attr("r", 4).style("fill", color),
+        d => `${nombre}, ${d.anio}: ${fmt1(d[k])}`);
+      const fin = datos[datos.length - 1];
+      g.append("text").attr("class", "anot").attr("x", w + 10).attr("y", y(fin[k]) + (k === "cancer" ? 12 : k === "influenza_neumonia" ? -5 : 0)).attr("dy", "0.32em")
+        .style("fill", k === "corazon" ? "var(--coral-osc)" : k === "tuberculosis" ? "var(--azul)" : "var(--tinta-suave)").text(nombre);
+    });
+  }
+  conmutador("#oscura", "vista", dibujar);
+  dibujar("tabla");
+}
+
+/* ── Tufte: el Challenger, por fecha o por temperatura ─── */
+function tufte() {
+  const datos = D.challenger.map(d => ({ ...d, c: (d.temp_f - 32) * 5 / 9 }));
+  const conDato = datos.filter(d => d.dano !== null);
+  function dibujar(vista) {
+    const temp = vista === "temp";
+    const { svg, g, w, h } = lienzo("#g-tufte", 465, { t: 82, r: 20, b: 56, l: 44 });
+    titulo(svg, temp ? "Por debajo de 18 °C, todos los vuelos tuvieron daño" : "Vuelo por vuelo, no hay un patrón claro",
+      "Índice de daño en las juntas de los cohetes, vuelos anteriores al Challenger");
+    const x = temp ? d3.scaleLinear().domain([-2, 28]).range([0, w]) : d3.scaleLinear().domain([0.3, 24.7]).range([0, w]);
+    const y = d3.scaleLinear().domain([0, 12]).range([h, 0]);
+    ejeY(g, y, w, fmt, 4);
+    if (temp) {
+      ejeX(g, x, h + 4, [0, 5, 10, 15, 20, 25], d => d + " °C");
+      g.append("rect").attr("x", x(-1.4)).attr("y", 0).attr("width", x(0.2) - x(-1.4)).attr("height", h).style("fill", "var(--coral)").style("opacity", 0.28);
+      g.append("text").attr("class", "etq").attr("x", x(0.6)).attr("y", 16).text("−0.6 °C: el pronóstico para");
+      g.append("text").attr("class", "etq").attr("x", x(0.6)).attr("y", 35).text("el lanzamiento del Challenger");
+      g.append("text").attr("class", "anot").attr("x", x(5.6)).attr("y", h / 2 + 10).attr("text-anchor", "middle").text("Nunca se había volado");
+      g.append("text").attr("class", "anot").attr("x", x(5.6)).attr("y", h / 2 + 29).attr("text-anchor", "middle").text("con menos de 11.7 °C");
+    } else {
+      ejeX(g, x, h + 4, [1, 6, 12, 18, 24]);
+      g.append("text").attr("class", "lbl").attr("x", w / 2).attr("y", h + 48).attr("text-anchor", "middle").text("Orden de los vuelos, 1981–1986. Del cuarto no hay datos.");
+    }
+    conTip(g.append("g").selectAll("circle").data(conDato).join("circle").attr("cx", d => x(temp ? d.c : d.orden)).attr("cy", d => y(d.dano)).attr("r", 8)
+      .style("fill", d => d.dano > 0 ? "var(--coral)" : "var(--tinta)").style("fill-opacity", d => d.dano > 0 ? 0.85 : 0.45),
+      d => `Vuelo ${d.vuelo}: ${fmt1(d.c)} °C, índice de daño ${d.dano}`);
+  }
+  conmutador("#tufte", "vista", dibujar);
+  dibujar("fecha");
+}
+
+/* ── John Snow: el mapa, la bomba más cercana y los días ── */
+function snow() {
+  const { muertes, bombas, calles, fechas } = D.snow;
+  const broad = bombas.findIndex(b => b.bomba === "Broad St");
+  function mapa() {
+    d3.select("#g-snow").html('<img src="img/snow_mapa_1855.png" alt="Mapa original de Snow: barras negras apiladas en cada casa con muertes, concentradas alrededor de la bomba de Broad Street" style="display:block;width:100%;height:100%;object-fit:contain">');
+  }
+  function porBomba() {
+    const { svg, g, w, h } = lienzo("#g-snow", 465, { t: 58, r: 0, b: 2, l: 0 });
+    // escala igual en ambos ejes; recorte alrededor de las muertes
+    const k = h / 13.6, x = v => w / 2 + (v - 12.2) * k, y = v => h / 2 - (v - 11.6) * k;
+    const celdas = d3.Delaunay.from(bombas, b => x(b.x), b => y(b.y));
+    const cerca = muertes.map(m => celdas.find(x(m[0]), y(m[1])));
+    const n = cerca.filter(i => i === broad).length;
+    titulo(svg, `${n} de ${muertes.length} muertes, más cerca de Broad Street`, "Sombreada, el área donde esa bomba es la más cercana en línea recta");
+    const id = "recorte-snow";
+    svg.append("clipPath").attr("id", id).append("rect").attr("width", w).attr("height", h);
+    const c = g.append("g").attr("clip-path", `url(#${id})`);
+    c.append("path").attr("d", celdas.voronoi([0, 0, w, h]).renderCell(broad)).style("fill", "var(--coral)").style("opacity", 0.16);
+    c.append("g").selectAll("path").data(calles).join("path").attr("fill", "none").style("stroke", "var(--tinta)").style("stroke-opacity", 0.22).attr("stroke-width", 1)
+      .attr("d", d3.line().x(d => x(d[0])).y(d => y(d[1])));
+    c.append("g").selectAll("circle").data(muertes).join("circle").attr("cx", d => x(d[0])).attr("cy", d => y(d[1])).attr("r", 2.3)
+      .style("fill", (d, i) => cerca[i] === broad ? "var(--coral-osc)" : "var(--tinta-suave)");
+    const marcas = c.append("g").selectAll("g").data(bombas).join("g").attr("transform", d => `translate(${x(d.x)},${y(d.y)})`);
+    marcas.append("circle").attr("r", (d, i) => i === broad ? 9 : 7).style("fill", "var(--azul)").attr("stroke", "#fff").attr("stroke-width", 2);
+    conTip(marcas, d => `Bomba de ${d.bomba}: ${cerca.filter(i => bombas[i] === d).length} muertes en su área`);
+    const etq = c.append("text").attr("class", "etq").attr("x", x(bombas[broad].x) + 14).attr("y", y(bombas[broad].y) - 9).text("Broad Street");
+    etq.style("paint-order", "stroke").attr("stroke", "#fff").attr("stroke-width", 5);
+    const ley = g.append("g").attr("transform", "translate(8,20)");
+    ley.append("circle").attr("r", 7).style("fill", "var(--azul)");
+    ley.append("text").attr("class", "anot").attr("x", 14).attr("dy", "0.32em").text("Bomba de agua");
+    ley.append("circle").attr("cy", 24).attr("r", 4).style("fill", "var(--coral-osc)");
+    ley.append("text").attr("class", "anot").attr("x", 14).attr("y", 24).attr("dy", "0.32em").text("Muerte");
+    ley.selectAll("text").style("paint-order", "stroke").attr("stroke", "#fff").attr("stroke-width", 5);
+  }
+  function porDia() {
+    const { svg, g, w, h } = lienzo("#g-snow", 465, { t: 74, r: 10, b: 34, l: 44 });
+    titulo(svg, "Cuando quitan la palanca, el brote ya cedía", "Ataques mortales por día en que empezaron, agosto y septiembre de 1854");
+    const dia = f => +f.fecha.slice(8), x = d3.scaleBand().domain(fechas.map(f => f.fecha)).range([0, w]).padding(0.18);
+    const y = d3.scaleLinear().domain([0, 150]).range([h, 0]);
+    ejeY(g, y, w, fmt, 4);
+    ejeX(g, d => x(d) + x.bandwidth() / 2, h, ["1854-08-19", "1854-09-01", "1854-09-08", "1854-09-15", "1854-09-30"], d => `${+d.slice(8)} ${d.slice(5, 7) === "08" ? "ago" : "sep"}`);
+    conTip(g.append("g").selectAll("rect").data(fechas).join("rect").attr("x", f => x(f.fecha)).attr("width", x.bandwidth()).attr("y", f => y(f.ataques)).attr("height", f => h - y(f.ataques))
+      .style("fill", f => f.fecha < "1854-09-08" ? "var(--coral)" : "var(--dato-contexto)"),
+      f => `${dia(f)} de ${f.fecha.slice(5, 7) === "08" ? "agosto" : "septiembre"}: ${f.ataques} ataques, ${f.muertes} muertes`);
+    const xl = x("1854-09-08") - x.step() * 0.09;
+    g.append("line").attr("x1", xl).attr("x2", xl).attr("y1", 40).attr("y2", h).style("stroke", "var(--tinta)").attr("stroke-width", 2);
+    g.append("text").attr("class", "etq").attr("x", xl + 10).attr("y", 54).text("8 de septiembre:");
+    g.append("text").attr("class", "etq").attr("x", xl + 10).attr("y", 74).text("quitan la palanca");
+    g.append("text").attr("class", "anot").attr("x", x("1854-09-01") - 8).attr("y", y(143) + 12).attr("text-anchor", "end").text("143 ataques en un día");
+  }
+  const vistas = { mapa, bombas: porBomba, dias: porDia };
+  conmutador("#snow", "vista", v => {
+    document.getElementById("n-snow").hidden = v !== "dias";
+    document.getElementById("p-snow").hidden = v === "dias";
+    vistas[v]();
+  });
+  mapa();
+}
+
+/* ── García Cubas: la lámina completa o sus barras ─────── */
+function cubas() {
+  const img = document.querySelector("#g-cubas img");
+  conmutador("#cubas", "vista", v => {
+    const barras = v === "barras";
+    img.src = `img/garcia_cubas_etnografica${barras ? "_barras" : ""}.jpg`;
+    img.alt = barras ? "Detalle: barras de población total e indígena por estado, de Jalisco a California, dibujadas sobre el océano Pacífico"
+      : "Carta etnográfica de México rodeada de escenas costumbristas, con gráficas de barras sobre los océanos";
+  });
+}
+
+/* ── Vacunas: el mapa de calor del WSJ, un solo tono o línea ── */
+function vacunas() {
+  const { anios, estados, nacional } = D.sarampion;
+  const nombres = Object.keys(estados);
+  const VACUNA = 1963;
+  // tramos cortos abajo: las tasas bajas necesitan más resolución
+  const cortes = [0, 5, 20, 60, 150, 300, 600, 1000, 3000];
+  const paletas = {
+    wsj: ["#e7f0fa", "#c9e2f6", "#95cbee", "#0099dc", "#4ab04a", "#ffd73e", "#e29421", "#f05336", "#ce472e"],
+    tono: ["#fdf3ef", "#fbded5", "#f7bfb0", "#f09a87", "#e57361", "#cf4f44", "#a93431", "#7d1f24", "#4f1117"],
+  };
+  function lineaVacuna(g, xl, h) {
+    g.append("line").attr("x1", xl).attr("x2", xl).attr("y1", -6).attr("y2", h).style("stroke", "var(--tinta)").attr("stroke-width", 2.5);
+    g.append("text").attr("class", "etq").attr("x", xl + 6).attr("y", -10).text("1963: llega la vacuna");
+  }
+  function calor(cual) {
+    const { svg, g, w, h } = lienzo("#g-vacunas", 465, { t: 78, r: 6, b: 52, l: 92 });
+    titulo(svg, "Sarampión en Estados Unidos, estado por estado", "Casos reportados por cada 100 mil habitantes, 1928–2002");
+    const x = d3.scaleBand().domain(anios).range([0, w]), y = d3.scaleBand().domain(nombres).range([0, h]);
+    const color = d3.scaleLinear().domain(cortes).range(paletas[cual]).clamp(true);
+    const celdas = nombres.flatMap(e => estados[e].map((v, i) => ({ e, a: anios[i], v }))).filter(d => d.v !== null);
+    conTip(g.append("g").selectAll("rect").data(celdas).join("rect").attr("x", d => x(d.a)).attr("y", d => y(d.e))
+      .attr("width", x.bandwidth() - 0.6).attr("height", y.bandwidth() - 0.6).attr("fill", d => color(d.v)),
+      d => `${d.e}, ${d.a}: ${fmt1(d.v)} por 100 mil`);
+    g.append("g").attr("class", "eje").selectAll("text").data(nombres.filter((e, i) => i % 5 === 0)).join("text")
+      .attr("x", -8).attr("y", e => y(e) + y.bandwidth() / 2).attr("dy", "0.32em").attr("text-anchor", "end").text(d => d);
+    ejeX(g, a => x(a) + x.bandwidth() / 2, h - 3, [1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000]);
+    lineaVacuna(g, x(VACUNA), h);
+    const ley = g.append("g").attr("transform", `translate(${w - 330},${h + 30})`), a = 330 / cortes.length;
+    ley.selectAll("rect").data(cortes).join("rect").attr("x", (d, i) => i * a).attr("width", a).attr("height", 8).attr("fill", (d, i) => paletas[cual][i]);
+    ley.selectAll("text").data(cortes).join("text").attr("class", "eje").attr("x", (d, i) => (i + 0.5) * a).attr("y", 21).attr("text-anchor", "middle")
+      .style("font-size", "11px").style("fill", "var(--tinta-suave)").text(d => fmt(d));
+  }
+  function linea() {
+    const { svg, g, w, h } = lienzo("#g-vacunas", 465, { t: 92, r: 14, b: 34, l: 48 });
+    titulo(svg, "El país completo, en una sola línea", "Casos reportados de sarampión por cada 100 mil habitantes, 1928–2002");
+    const x = d3.scaleLinear().domain([1928, 2002]).range([0, w]), y = d3.scaleLinear().domain([0, 660]).range([h, 0]);
+    ejeY(g, y, w);
+    ejeX(g, x, h, [1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000]);
+    lineaVacuna(g, x(VACUNA), h);
+    const datos = anios.map((a, i) => ({ a, v: nacional[i] }));
+    g.append("path").datum(datos).attr("fill", "none").style("stroke", "var(--coral)").attr("stroke-width", 4).attr("d", d3.line().x(d => x(d.a)).y(d => y(d.v)));
+    conTip(g.append("g").selectAll("circle").data(datos).join("circle").attr("cx", d => x(d.a)).attr("cy", d => y(d.v)).attr("r", 7).attr("fill", "transparent"),
+      d => `${d.a}: ${fmt1(d.v)} por 100 mil`);
+    g.append("text").attr("class", "anot").attr("x", x(1990)).attr("y", y(nacional[1990 - 1928]) - 14).attr("text-anchor", "middle").text("Rebrote, 1989–1991");
+  }
+  conmutador("#vacunas", "vista", v => v === "linea" ? linea() : calor(v));
+  calor("wsj");
+}
+
+/* ── Bateman: cada miniatura cambia el par de gráficas ──── */
+function bateman() {
+  const botones = document.querySelectorAll("#bateman [data-par]");
+  botones.forEach(b => b.addEventListener("click", () => {
+    botones.forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    [["holmes", "jpg", "con adorno"], ["sencilla", "png", "sencilla"]].forEach(([v, ext, nombre]) => {
+      const img = document.getElementById("par-" + v);
+      img.src = `img/bateman_${b.dataset.par}_${v}.${ext}`;
+      img.alt = `Versión ${nombre}. ${b.dataset.desc}`;
+    });
+  }));
+}
+
+arranque(); playfair(); nightingale(); lineas(); minard(); pemex(); fuentes(); sexenios(); encig(); mapa(); obesidad();
+factorMentira(); tinta(); andamiaje(); colorDemo(); codigo(); detective(); votos(); bateman(); oscura(); tufte(); snow(); cubas(); vacunas();
